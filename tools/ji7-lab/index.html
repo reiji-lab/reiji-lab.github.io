@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="7-limit純正律をBigInt有理数比と整数位相で検証・試聴する実験室">
+  <title>7-limit Exact Phase Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">STRUCTURAL EXACTNESS / JI-7</p>
+      <h1>Exact Phase Lab</h1>
+      <p class="lede">音程と位相は整数のまま。浮動小数点に触れるのは、スピーカーへ渡す最後の一瞬だけ。</p>
+    </div>
+    <div class="clock-card">
+      <span>共通クロック</span>
+      <strong id="clock">0</strong>
+      <small id="sampleRate">AudioContext 未起動</small>
+    </div>
+  </header>
+
+  <main>
+    <section class="control-strip panel">
+      <div class="transport">
+        <button id="start" class="primary">試聴を開始</button>
+        <button id="stop" disabled>停止</button>
+      </div>
+      <label>基準 A (Hz)<input id="baseHz" type="number" value="438" min="1" step="1"></label>
+      <label>全体移調 Monzo<input id="transpose" type="text" value="0, 0, 0, 0" aria-label="全体移調Monzo"></label>
+      <label>出力レベル<input id="gain" type="range" min="0" max="0.25" value="0.08" step="0.005"><output id="gainOut">0.080</output></label>
+      <button id="addVoice">発振器を追加</button>
+    </section>
+
+    <section class="grid-main">
+      <div class="panel voices-panel">
+        <div class="section-head">
+          <div><p class="kicker">OSCILLATORS</p><h2>Monzo voices</h2></div>
+          <p>[a,b,c,d] = 2ᵃ · 3ᵇ · 5ᶜ · 7ᵈ</p>
+        </div>
+        <div class="preset-row" id="presets"></div>
+        <div class="voice-head"><span>ON</span><span>名称 / Monzo</span><span>厳密比</span><span>周波数*</span><span>位相（円分体表現）</span><span></span></div>
+        <div id="voices"></div>
+        <p class="fine">* 周波数表示はUI用近似。音程比・位相状態には戻りません。</p>
+      </div>
+
+      <div class="stack">
+        <section class="panel scope-panel">
+          <div class="section-head"><div><p class="kicker">OUTPUT ONLY</p><h2>PCM oscilloscope</h2></div><span class="badge">float32</span></div>
+          <canvas id="scope" width="800" height="260" aria-label="出力波形"></canvas>
+          <div class="scope-meta"><span>−1</span><span>0</span><span>+1</span></div>
+        </section>
+        <section class="panel invariant-panel">
+          <div class="section-head"><div><p class="kicker">INTEGER PROOFS</p><h2>不変条件</h2></div><button id="runTests">再検証</button></div>
+          <div id="testSummary" class="test-summary">未実行</div>
+          <div id="tests" class="tests"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="grid-bottom">
+      <section class="panel">
+        <div class="section-head"><div><p class="kicker">MEASURE HERE</p><h2>BigIntベンチマーク</h2></div><button id="benchmark">この端末で測定</button></div>
+        <div class="metric-grid">
+          <div><span>更新回数</span><strong id="benchOps">—</strong></div>
+          <div><span>ns / voice-sample</span><strong id="benchNs">—</strong></div>
+          <div><span>リアルタイム倍率</span><strong id="benchRt">—</strong></div>
+        </div>
+        <p id="benchNote" class="fine">値は未測定です。端末・ブラウザ・比の大きさで変化します。</p>
+      </section>
+      <section class="panel limits">
+        <div class="section-head"><div><p class="kicker">BOUNDARIES</p><h2>厳密なのはどこまでか</h2></div></div>
+        <ul>
+          <li><b>厳密：</b>Monzo→有理数、基準周波数/標本化周波数の有理増分、整数位相、移調。</li>
+          <li><b>近似：</b>正弦の評価とFloat32 PCM、DAC、アンプ、スピーカー、物理クロック。</li>
+          <li><b>負荷：</b>任意精度整数は比・演奏時間・声数でコストが増える。下の実測値で判断。</li>
+          <li><b>帯域：</b>Nyquistを越える声は折り返す。この試作は自動ローパス処理をしない。</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="panel api-panel">
+      <div class="section-head"><div><p class="kicker">REUSABLE CORE</p><h2>APIの最小例</h2></div><button id="copyApi">コピー</button></div>
+      <pre><code id="apiCode">import { Monzo, ExactPhase } from './exact-core.js';
+const ratio = Monzo.from([-1, 1, 0, 0]).ratio(); // 3/2
+const phase = ExactPhase.fromFrequencyRatio(438n, 1n, ratio, BigInt(sampleRate));
+const zeta = phase.symbolAt(sampleIndex); // { order: D, exponent: N }</code></pre>
+    </section>
+  </main>
+
+  <footer><span>Exact Phase Lab</span><span>構造上の厳密性を観察するためのテストエンジン</span></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
