@@ -138,7 +138,7 @@
 </div>
 </div>
 <section class="rts-article" id="main_contents">
-<p class="p-overview_txt"><b>概要：</b><br/>Reiji Tuning System 05（RTS-05）は、禮司（10歳）が考案した7-limit純正律の鍵盤楽器の試作である。調や調律の切替を行わず、単一の鍵盤配置で長調13・短調12の計25調と、5種類の減七和音を演奏できることを設計目標とした。Prototype 21は3オクターブ・143鍵を備える。さらに、純正比の数学的厳密性を音響生成のどこまで維持できるかを調べるため、4種類のExact波形を実装した。</p>
+<p class="p-overview_txt"><b>概要：</b><br/>Reiji Tuning System 05（RTS-05）は、禮司（10歳）が考案した7-limit純正律の鍵盤楽器の試作である。調や調律の切替を行わず、単一の鍵盤配置で長調13・短調12の計25調と、5種類の減七和音を演奏できることを設計目標とした。Prototype 21は3オクターブ・143鍵を備える。<br/><br/>音響生成については、2進数と3進数を併用すれば、循環小数となる有理数も整数の組として厳密に保持できるのではないか、という禮司の着想から検討が始まった。純正比を音響合成の途中で浮動小数点の近似値に置き換えることに疑問を持ち、整数・有理数演算と保証付き区間演算を用いて、最終的なFloat32出力まで数学的モデルに忠実な計算を行う4種類のExact波形を試験的に実装した。</p>
 <p class="disclaimer"><b>注記：</b> 音律・鍵盤設計の着想および研究上の問いは禮司本人による。保護者が資料を整理し、AIがコード作成と技術解説を支援した。以下では本人の設計要件、ソースコードの確認結果、過去の試験記録および今後の検証課題を区別する。</p>
 <div class="rts-facts"><div><b>143</b><span>鍵 / 3オクターブ</span></div><div><b>25</b><span>調 / 切替不要</span></div><div><b>7-limit</b><span>整数比</span></div><div><b>4</b><span>Exact波形</span></div></div>
 <section aria-labelledby="rts-app-heading" class="rts-app">
