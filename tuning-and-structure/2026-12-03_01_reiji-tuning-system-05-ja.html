@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reiji Tuning System 05 — 7-limit純正律鍵盤と厳密音響演算</title>
+<meta content="禮司が考案した7-limit純正律鍵盤RTS-05。143鍵・25調・5種類の減七和音と、厳密有理位相・保証付き最終丸めによる4波形の音響生成を解説。" name="description"/>
+<meta content="noindex,follow" name="robots"/>
+<link href="../css/reset.css" rel="stylesheet"/>
+<link href="../css/style_pc.css" media="screen and (min-width: 1025px)" rel="stylesheet"/>
+<link href="../css/style_sp.css" media="screen and (max-width: 1024px)" rel="stylesheet"/>
+<style>
+
+#main_contents.rts-article {overflow-wrap:anywhere;}
+.rts-article .rts-paragraph {margin:0 0 1.2em;line-height:1.85;}
+.rts-article .rts-subtitle {font-size:1.08em;font-weight:700;margin:2.3em 0 .8em;line-height:1.5;}
+.rts-article .p-wide_ttl {scroll-margin-top:24px;}
+.rts-article .rts-facts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #ccc;margin:2em 0;}
+.rts-article .rts-facts div {padding:1em .5em;text-align:center;}
+.rts-article .rts-facts div+div {border-left:1px solid #ddd;}
+.rts-article .rts-facts b {display:block;font-size:clamp(20px,3vw,34px);font-weight:600;line-height:1.3;}
+.rts-article .rts-facts span {font-size:.82em;display:block;margin-top:.3em;}
+.rts-article .rts-link {margin:1.5em 0;}
+.rts-article .rts-toc {border-block:1px solid #ddd;margin:2em 0;padding:1.1em 0;}
+.rts-article .rts-toc ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em 2em;margin:.6em 0 0;padding-left:1.6em;list-style:decimal;}
+.rts-article .rts-photo-grid {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start;margin:1.5em 0;}
+.rts-article .rts-figure {margin:2em auto;max-width:900px;}
+.rts-article .rts-photo-grid .rts-figure {margin:0 0 1.5em;}
+.rts-article .rts-figure .p-img_wrap {display:block;width:100%;margin:0 auto;text-align:center;}
+.rts-article .rts-figure img {width:100%;height:auto;display:block;object-fit:contain;margin:0 auto;}
+.rts-article .rts-layout {max-width:620px;}
+.rts-article .rts-figure svg {display:block;width:100%;height:auto;background:#fff;}
+.rts-article .rts-figure figcaption {margin:.8em 0 0;line-height:1.6;}
+.rts-article .rts-figure .p-img_cp_ttl {font-weight:700;margin:.35em 0;}
+.rts-article .rts-figure .p-img_cp_txt {margin:0;color:#555;font-size:.9em;}
+.rts-article .rts-table-wrap {overflow-x:auto;margin:1.2em 0 1.8em;}
+.rts-article .rts-table {border-collapse:collapse;width:100%;font-size:.92em;line-height:1.6;min-width:430px;}
+.rts-article .rts-table th,.rts-article .rts-table td {border-bottom:1px solid #d5d5d5;text-align:left;padding:.68em .75em;vertical-align:top;}
+.rts-article .rts-table thead th {background:#ededed;border-top:1px solid #bbb;font-weight:700;}
+.rts-article .rts-table tbody th {font-weight:600;}
+.rts-article .rts-math {overflow-x:auto;margin:1.3em 0 1.5em;padding:1em .6em;background:#f7f7f7;text-align:center;}
+.rts-article .rts-math math {font-size:1.15em;min-width:max-content; margin:auto;}
+.rts-article .rts-flow-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.6em 0;}
+.rts-article .rts-flow-column h4 {font-size:.92em;font-weight:700;margin:0 0 .7em;text-align:center;}
+.rts-article .rts-flow-step {border:1px solid #d0d0d0;padding:.8em .5em;text-align:center;line-height:1.5;background:#f8f8f8;min-height:3.3em;display:flex;align-items:center;justify-content:center;}
+.rts-article .rts-flow-column:nth-child(2) .rts-flow-step {border-color:#a8b6bf;background:#f0f4f6;}
+.rts-article .rts-down {text-align:center;color:#888;padding:.15em;}
+.rts-article .rts-references {list-style:decimal;padding-left:1.6em;margin:1em 0 2em;}
+.rts-article .rts-references li {margin:.7em 0;line-height:1.6;}
+@media(max-width:640px){.rts-article .rts-facts{grid-template-columns:repeat(2,minmax(0,1fr));}.rts-article .rts-facts div:nth-child(3){border-left:0;}.rts-article .rts-facts div:nth-child(n+3){border-top:1px solid #ddd;}.rts-article .rts-photo-grid,.rts-article .rts-toc ol{grid-template-columns:1fr;}.rts-article .rts-flow-grid{gap:8px;font-size:.86em;}.rts-article .rts-table{font-size:.85em;}}
+
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8BWCJ4H4HD');
+  </script>
+<style>
+/* RTS-05 only: fit the existing fixed-width desktop layout and keep figures within their grid tracks. */
+.rts-page main {max-width:calc(100% - 60px);}
+.rts-page .p-title_bg_inner {width:auto;max-width:100%;}
+.rts-page .p-wide_ttl_head_single {word-break:normal;overflow-wrap:anywhere;}
+.rts-article {font-size:20px;}
+.rts-article .rts-figure {width:100%;max-width:900px;min-width:0;}
+.rts-article .rts-layout {max-width:620px;}
+.rts-article .rts-photo-grid > * {min-width:0;}
+.rts-article .rts-photo-grid .rts-figure {width:100%;}
+.rts-article .rts-figure .p-img_cp_ttl {font-size:1em;}
+.rts-article .rts-figure .p-img_cp_txt {font-size:.85em;}
+.rts-article .rts-toc li {margin-bottom:0;word-break:normal;}
+.rts-article .rts-subtitle {font-size:1.15em;word-break:normal;}
+.rts-article .rts-table-wrap,.rts-article .rts-math {max-width:100%;}
+.rts-article .rts-flow-step {overflow-wrap:anywhere;min-width:0;}
+@media screen and (max-width:1024px) {
+  .rts-page main {max-width:100%;}
+  .rts-article {font-size:18px;}
+}
+@media screen and (max-width:640px) {
+  .rts-page main {padding-inline:20px;}
+  .rts-article {font-size:16px;}
+  .rts-article .rts-paragraph {font-size:18px;}
+  .rts-article .p-wide_ttl span {overflow-wrap:anywhere;}
+}
+</style><style>
+
+/* RTS-05: application preview and link styling. */
+.rts-article a:link,.rts-article a:visited {color:#1d9bb1;text-decoration:underline;text-underline-offset:.16em;}
+.rts-article a:hover {color:#116f80;}
+.rts-article a:focus-visible {outline:2px solid #1d9bb1;outline-offset:4px;}
+.rts-article .rts-app {margin:1.8em 0 2.2em;padding:0 0 1.5em;border-bottom:1px solid #bfbfbf;}
+.rts-article .rts-app .rts-app-heading {font-family:Verdana,sans-serif;font-size:1.25em;line-height:1.4;margin:0 0 .9em;word-break:normal;}
+.rts-article .rts-app-figure {width:100%;max-width:none;margin:0 auto 1.1em;}
+.rts-article .rts-app-figure .p-img_wrap {border:1px solid #bfbfbf;}
+.rts-article .rts-app-figure .p-img_cp_ttl {margin:.65em 0 .25em;}
+.rts-article .rts-app-action {display:flex;align-items:center;flex-wrap:wrap;gap:.65em 1em;margin:1.2em 0 .5em;}
+.rts-article .rts-app-action .rts-app-open {display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:.85em 1.25em;background:#14798b;border:1px solid #14798b;color:#fff;text-decoration:none;font-family:Verdana,sans-serif;font-size:1em;font-weight:700;line-height:1.45;word-break:normal;}
+.rts-article .rts-app-action .rts-app-open:hover {background:#105e6d;color:#fff;opacity:1;}
+.rts-article .rts-app-note {font-size:.82em;color:#555;margin:0;line-height:1.65;}
+@media screen and (max-width:640px) {.rts-article .rts-app-action .rts-app-open{width:100%;padding:.85em .75em;}.rts-article .rts-app-heading{font-size:1.1em;}}
+</style>
+<link href="https://reiji-lab.org/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html" hreflang="en" rel="alternate"/><link href="https://reiji-lab.org/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05-ja.html" hreflang="ja" rel="alternate"/><link href="https://reiji-lab.org/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html" hreflang="x-default" rel="alternate"/><link href="https://reiji-lab.org/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05-ja.html" rel="canonical"/><style>
+/* Article-specific language navigation. */
+.rts-page .rts-language {display:flex;justify-content:flex-end;align-items:center;gap:.45em;margin:24px 0 12px;font:14px/1.4 Verdana,sans-serif;}
+.rts-page .rts-language a,.rts-page .rts-language span {display:inline-block;padding:.45em .75em;border:1px solid #bfbfbf;font-size:14px;text-decoration:none;white-space:nowrap;}
+.rts-page .rts-language a {color:#1d9bb1;}
+.rts-page .rts-language span[aria-current] {color:#fff;background:#14798b;border-color:#14798b;}
+.rts-page .rts-language a:focus-visible {outline:2px solid #1d9bb1;outline-offset:3px;}
+.rts-page .rts-language + .p-cont_date {margin-top:12px;}
+.rts-article .rts-flow-step {padding:.75em .5em;min-height:4.2em;}
+@media(max-width:640px){.rts-page .rts-language{margin:12px 0;}.rts-article .rts-flow-step{font-size:.9em;min-height:5.1em;}}
+</style></head>
+<body class="rts-page">
+<header class="p-sub_head">
+<div class="p-headline_bg">
+<div class="p-top_mainTtl">
+<span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound &amp; Structure</span>
+</div>
+</div>
+</header>
+<main>
+<nav aria-label="Breadcrumb" class="breadcrumb">
+<ul class="breadcrumb_inner">
+<li><a href="/">Home</a> &gt; </li>
+<li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a> &gt; </li>
+<li><span>Reiji Tuning System 05 — 7-limit純正律鍵盤と厳密音響演算</span></li>
+</ul>
+</nav>
+<nav aria-label="言語選択" class="rts-language"><a href="2026-12-03_01_reiji-tuning-system-05.html" hreflang="en" lang="en">English</a><span aria-current="page" lang="ja">日本語</span></nav><p class="p-cont_date">2026年12月3日</p>
+<div class="p-title_bg">
+<div class="p-title_bg_inner">
+<h1 class="p-wide_ttl_head_single">
+          Reiji Tuning System 05 — 7-limit純正律鍵盤と厳密音響演算
+        </h1>
+</div>
+</div>
+<section class="rts-article" id="main_contents">
+<p class="p-overview_txt"><b>概要：</b><br/>Reiji Tuning System 05（RTS-05）は、禮司（10歳）が考案した7-limit純正律の鍵盤楽器の試作である。調や調律の切替を行わず、単一の鍵盤配置で長調13・短調12の計25調と、5種類の減七和音を演奏できることを設計目標とした。Prototype 21は3オクターブ・143鍵を備える。さらに、純正比の数学的厳密性を音響生成のどこまで維持できるかを調べるため、4種類のExact波形を実装した。</p>
+<p class="disclaimer"><b>注記：</b> 音律・鍵盤設計の着想および研究上の問いは禮司本人による。保護者が資料を整理し、AIがコード作成と技術解説を支援した。以下では本人の設計要件、ソースコードの確認結果、過去の試験記録および今後の検証課題を区別する。</p>
+<div class="rts-facts"><div><b>143</b><span>鍵 / 3オクターブ</span></div><div><b>25</b><span>調 / 切替不要</span></div><div><b>7-limit</b><span>整数比</span></div><div><b>4</b><span>Exact波形</span></div></div>
+<section aria-labelledby="rts-app-heading" class="rts-app">
+<h2 class="rts-app-heading" id="rts-app-heading">成果物 — RTS-05 Prototype 21</h2>
+<figure class="p-img_mod rts-figure rts-app-figure">
+<span class="p-img_wrap"><img alt="RTS-05 Prototype 21の実装画面。3オクターブ143鍵、純正比表示、Exact波形選択とMODEL PREVIEWを備える。" class="contents_img" decoding="async" height="861" src="../images/rts05/prototype21-interface.webp" width="1908"/></span>
+<figcaption><p class="p-img_cp_ttl">Reiji Tuning System 05 — Exact / 7-limit</p><p class="p-img_cp_txt">実装版の演奏画面。各鍵に音名と整数比を表示し、基準周波数、オクターブ、波形、音量を設定できる。</p></figcaption>
+</figure>
+<p class="p-def_txt rts-paragraph">マウスでは鍵盤をクリックして単音を発音できる。iPadや10点マルチタッチ対応のタッチモニターでは、画面上の複数の鍵を同時に押さえ、最大10点のタッチ入力による和音演奏が可能である。同時入力数は端末とブラウザの対応状況に依存する。</p>
+<div class="rts-app-action"><a class="rts-app-open" href="https://reiji-lab.org/tools/reiji-tuning-system-05-exact/" rel="noopener noreferrer" target="_blank">RTS-05 Exact を開く <span aria-hidden="true">↗</span></a><span class="rts-app-note">Webアプリケーション / 別タブで開く</span></div>
+</section>
+<nav aria-label="目次" class="rts-toc"><b>目次</b><ol><li><a href="#background">研究の背景</a></li><li><a href="#design">設計過程</a></li><li><a href="#keyboard">鍵盤構造</a></li><li><a href="#keys">25調と減七和音</a></li><li><a href="#exact">厳密音響演算エンジン</a></li><li><a href="#prior">既存技術との比較</a></li><li><a href="#validation">検証と今後の課題</a></li><li><a href="#open-research">研究成果の共有について</a></li><li><a href="#references">参考資料</a></li></ol></nav>
+<h2 class="p-wide_ttl" id="background"><span>研究の背景</span></h2>
+<p class="p-def_txt rts-paragraph">純正律では、音程を周波数の整数比として定義する。固定された12鍵のオクターブでは、異なる調や和音に必要な近接音程を同じ鍵に割り当てることが難しい。RTS-05では、異なる整数比を別個の鍵として配置し、演奏中の調律切替を必要としない構造を検討した。</p>
+<p class="p-def_txt rts-paragraph">もう一つの問いは、音程比を厳密に定義しても、音響生成でその値を近似してしまうなら、数学的な純正律をどこまで維持できるのか、というものである。鍵盤構造と音響演算を別々の研究対象として扱いながら、一つの試作楽器に統合した。</p>
+<h2 class="p-wide_ttl" id="design"><span>設計過程</span></h2>
+<div class="rts-photo-grid"><figure class="p-img_mod rts-figure rts-tall"><span class="p-img_wrap"><img alt="図1　初期設計スケッチ" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/initial.webp"/></span><figcaption><p class="p-img_cp_ttl">図1　初期設計スケッチ</p><p class="p-img_cp_txt">ホワイトボードに記された音程比、音の関係図、鍵盤構想。原画の内容は改変せず、明るさとコントラストを調整した。</p></figcaption></figure><div><figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図2　音の関係図（部分拡大）" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/lattice.webp"/></span><figcaption><p class="p-img_cp_ttl">図2　音の関係図（部分拡大）</p><p class="p-img_cp_txt">オイラー格子に基づく関係の整理。手描きの記号と線を保持している。</p></figcaption></figure><figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図3　初期鍵盤構想（部分拡大）" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/keyboard-detail.webp"/></span><figcaption><p class="p-img_cp_ttl">図3　初期鍵盤構想（部分拡大）</p><p class="p-img_cp_txt">音の関係を分割鍵の配置へ展開した初期案。</p></figcaption></figure></div></div>
+<figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図4　中期設計スケッチ" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/middle.webp"/></span><figcaption><p class="p-img_cp_ttl">図4　中期設計スケッチ</p><p class="p-img_cp_txt">具体的な分割鍵の配置を検討した中間段階。本人によれば誤りも含まれており、設計過程の資料としてそのまま掲載する。</p></figcaption></figure>
+<figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図5　最終設計スケッチ" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/final.webp"/></span><figcaption><p class="p-img_cp_ttl">図5　最終設計スケッチ</p><p class="p-img_cp_txt">追加音を含む現段階の最終手描き配置。図1〜5は禮司による設計記録。</p></figcaption></figure>
+<h2 class="p-wide_ttl" id="keyboard"><span>鍵盤構造</span></h2>
+<p class="p-def_txt rts-paragraph">鍵盤には、中央の基幹音、上段の分割鍵、下段の拡張鍵を配置する。Prototype 21のソースには47・47・49鍵の合計143鍵が定義されている。オクターブ終端の鍵を含むため最終区画は2鍵多い。</p>
+<figure class="p-img_mod rts-figure rts-layout"><span class="p-img_wrap"><img alt="図6　鍵盤配置の清書図" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/layout.png"/></span><figcaption><p class="p-img_cp_ttl">図6　鍵盤配置の清書図</p><p class="p-img_cp_txt">提供された最終配置資料。各鍵の音名と基準音に対する周波数比を示す。</p></figcaption></figure>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">追加音</th><th scope="col">Monzo (2, 3, 5, 7)</th><th scope="col">設計上の変更</th></tr></thead><tbody><tr><th scope="row">35/24</th><td>(−3, −1, 1, 1)</td><td>G付近の拡張鍵</td></tr><tr><th scope="row">256/135</th><td>(8, −3, −1, 0)</td><td>右端上段の分割鍵</td></tr><tr><th scope="row">27/20</th><td>(−2, 3, −1, 0)</td><td>Fの下段拡張鍵</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">E₀（81/64）とE₋₁（5/4）の配色は、C基準の純正長三度を優先する設計に変更した。音名の添字は本記事における本人の音律表記であり、一般的なオクターブ番号ではない。</p>
+<h2 class="p-wide_ttl" id="keys"><span>25調と減七和音</span></h2>
+<p class="p-def_txt rts-paragraph">通常の七音音階に加え、和声上必要な補助音も含めて基準音集合を定義する。長調はC₀、短調はA₋₁を基準とする。短調の導音は純正長七度15/8とし、A₋₁基準ではG♯₋₂ = 25/16に相当する。</p>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">基準</th><th scope="col">構成音</th><th scope="col">主音に対する比</th></tr></thead><tbody><tr><th scope="row">長調</th><td>C₀, D₋₁, D₀, E₋₁, F₀, F♯₋₁, G₀, A₋₁, B₋₁</td><td>1, 10/9, 9/8, 5/4, 4/3, 45/32, 3/2, 5/3, 15/8</td></tr><tr><th scope="row">短調</th><td>A₋₁, B₋₁, C₀, D₋₁, E₋₁, F₀, G₀, G♯₋₂</td><td>1, 9/8, 6/5, 4/3, 3/2, 8/5, 9/5, 15/8</td></tr></tbody></table></div>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>5</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>15</mn><mn>8</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>25</mn><mn>16</mn></mfrac></mrow></math></div>
+<h3 class="rts-subtitle">演奏可能な主音と検証方法</h3>
+<p class="p-def_txt rts-paragraph">以下の各主音比に基準音集合の相対比を掛け、2の整数乗で1以上2未満に正規化する。得られるすべての比が現行ソースの鍵盤比集合に存在するかを、浮動小数点ではなく分数で照合した。長調13・短調12の全25ケースで不足はなかった。これは音高クラスの集合としての検証であり、すべてのボイシング・運指・楽曲を実演した結果ではない。</p>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">長調の主音</th><th scope="col">比</th><th scope="col">短調の主音</th><th scope="col">比</th></tr></thead><tbody><tr><th scope="row">C₀</th><td>1</td><td>C₀</td><td>1</td></tr><tr><th scope="row">D♭₊₁</th><td>16/15</td><td>D₋₁</td><td>10/9</td></tr><tr><th scope="row">D₋₁</th><td>10/9</td><td>E♭₀</td><td>32/27</td></tr><tr><th scope="row">D₀</th><td>9/8</td><td>E₋₁</td><td>5/4</td></tr><tr><th scope="row">E♭₊₁</th><td>6/5</td><td>F₀</td><td>4/3</td></tr><tr><th scope="row">E₋₁</th><td>5/4</td><td>F♯₋₁</td><td>45/32</td></tr><tr><th scope="row">F₀</th><td>4/3</td><td>G₋₁</td><td>40/27</td></tr><tr><th scope="row">G♭₊₁</th><td>64/45</td><td>G₀</td><td>3/2</td></tr><tr><th scope="row">G₀</th><td>3/2</td><td>A₋₁</td><td>5/3</td></tr><tr><th scope="row">A♭₊₁</th><td>8/5</td><td>B♭₀</td><td>16/9</td></tr><tr><th scope="row">A₋₁</th><td>5/3</td><td>B₋₁</td><td>15/8</td></tr><tr><th scope="row">B♭₀</th><td>16/9</td><td>C₋₁</td><td>80/81</td></tr><tr><th scope="row">B₋₁</th><td>15/8</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h3 class="rts-subtitle">5種類の減七和音</h3>
+<p class="p-def_txt rts-paragraph">短三度6/5を3回積み上げる。根音からの相対比は1 : 6/5 : 36/25 : 216/125。平均律の等間隔な短三度と異なり、4回積んだ値は2とは一致しない。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mfrac><mn>6</mn><mn>5</mn></mfrac><mo>)</mo><mo>×</mo><mfrac><mn>6</mn><mn>5</mn></mfrac><mo>×</mo><mfrac><mn>6</mn><mn>5</mn></mfrac><mo>=</mo><mfrac><mn>216</mn><mn>125</mn></mfrac></mrow></math></div>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">根音</th><th scope="col">第2音</th><th scope="col">第3音</th><th scope="col">第4音</th><th scope="col">実装比（オクターブ正規化）</th></tr></thead><tbody><tr><th scope="row">E₋₂</th><td>G₋₁</td><td>B♭₀</td><td>D♭₊₁</td><td>100/81, 40/27, 16/9, 16/15</td></tr><tr><th scope="row">B₋₂</th><td>D₋₁</td><td>F₀</td><td>A♭₊₁</td><td>50/27, 10/9, 4/3, 8/5</td></tr><tr><th scope="row">F♯₋₂</th><td>A₋₁</td><td>C₀</td><td>E♭₊₁</td><td>25/18, 5/3, 1, 6/5</td></tr><tr><th scope="row">C♯₋₂</th><td>E₋₁</td><td>G₀</td><td>B♭₊₁</td><td>25/24, 5/4, 3/2, 9/5</td></tr><tr><th scope="row">G♯₋₂</th><td>B₋₁</td><td>D₀</td><td>F₊₁</td><td>25/16, 15/8, 9/8, 27/20</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">5種類とも、必要な4音の比が鍵盤集合に存在することを確認した。7-limitは各比の素因数が2・3・5・7に限定されることを意味し、任意の鍵を同時に押したときに必ず協和するという意味ではない。</p>
+<h2 class="p-wide_ttl" id="exact"><span>厳密音響演算エンジン</span></h2>
+<p class="p-def_txt rts-paragraph">純正律を扱う際、音程の定義だけを厳密にしても、その後の計算で近似値に置き換えるなら、本来の数学的モデルから離れるのではないか。この疑問を出発点として、Prototype 19で導入されたExact系エンジンをPrototype 21にも継承した。対象はExact Sine、Exact Square、Exact Saw、Exact Triangleの4波形である。</p>
+<h3 class="rts-subtitle">1. 通常の音響合成との違い</h3>
+<div class="rts-flow-grid"><div class="rts-flow-column"><h4>一般的な浮動小数点方式の例</h4><div class="rts-flow-step">純正比・周波数</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">有限精度の位相増分</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">ボイスごとに振幅を数値化</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">音量調整・多声音の有限精度合成</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">PCMへ変換</div></div><div class="rts-flow-column"><h4>RTS-05 Exact</h4><div class="rts-flow-step">整数比を保持</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">整数の剰余による位相</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">全ボイスの数学モデルを定義</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">真値を含む区間を合成</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">正しいFloat32丸めを判定</div></div></div>
+<p class="p-def_txt rts-paragraph">一般的な発振器には多様な方式があるため、左は比較用の一例である。Exactでは中間の評価にも数値近似を利用するが、近似値だけを確定値として採用せず、真値を含む区間を使って最終PCMの丸めを判定する。丸めが決まらない場合は精度を上げ、それでも決まらなければ停止する。</p>
+<h3 class="rts-subtitle">2. 7-limitの素因数表現</h3>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><msup><mn>3</mn><mi>b</mi></msup><msup><mn>5</mn><mi>c</mi></msup><msup><mn>7</mn><mi>d</mi></msup><mo>,</mo><mtext>(a, b, c, d) ∈ ℤ⁴</mtext></mrow></math></div>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">比</th><th scope="col">Monzo</th><th scope="col">意味</th></tr></thead><tbody><tr><th scope="row">9/8</th><td>(−3, 2, 0, 0)</td><td>長二度</td></tr><tr><th scope="row">81/64</th><td>(−6, 4, 0, 0)</td><td>ピタゴラス長三度</td></tr><tr><th scope="row">5/4</th><td>(−2, 0, 1, 0)</td><td>純正長三度</td></tr><tr><th scope="row">3/2</th><td>(−1, 1, 0, 0)</td><td>完全五度</td></tr><tr><th scope="row">7/4</th><td>(−2, 0, 0, 1)</td><td>ハーモニックセブンス</td></tr><tr><th scope="row">63/64</th><td>(−6, 2, 0, 1)</td><td>セプティマル・コンマの逆比</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">Monzoは素因数指数のベクトルであり、音程の積・商は指数の加算・減算に対応する。実際の発音経路では、鍵盤の比の文字列を直接BigIntの分子・分母に変換する。Monzoの表現だけを使用することで厳密性を実現するのではなく、以後の位相計算も有理数で定義する。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>81</mn><mn>64</mn></mfrac><mo>÷</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>81</mn><mn>80</mn></mfrac></mrow></math></div>
+<h3 class="rts-subtitle">3. 共通クロックと整数位相</h3>
+<p class="p-def_txt rts-paragraph">基準周波数Cは初期値261.625565 Hzを有限小数として厳密に扱う。これはA=440 Hzから導く12平均律のCの無理数そのものではない。鍵jの比をrⱼ、オクターブをoⱼ、全体のシフトをs、サンプルレートをFₛとする。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>j</mi></msub><mo>=</mo><mi>C</mi><msub><mi>r</mi><mi>j</mi></msub><msup><mn>2</mn><mrow><msub><mi>o</mi><mi>j</mi></msub><mo>+</mo><mi>s</mi></mrow></msup><mo>,</mo><mfrac><msub><mi>f</mi><mi>j</mi></msub><msub><mi>F</mi><mi>s</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>P</mi><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub></mfrac></mrow></math></div>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>k</mi><mi>j</mi></msub><mo>[</mo><mi>n</mi><mo>]</mo><mo>=</mo><mo>(</mo><mi>n</mi><msub><mi>P</mi><mi>j</mi></msub><mo>)</mo><mo>mod</mo><msub><mi>D</mi><mi>j</mi></msub></mrow></math></div>
+<p class="p-def_txt rts-paragraph">AudioWorkletの共通フレーム番号nを時刻の基準とし、ブロック先頭の位相を整数で再計算する。その後も整数剰余で更新する。発音開始の時刻が異なっても共通時刻原点を参照する。ただし、発音開始・離鍵に伴うエンベロープや実際の物理クロックの誤差は別の問題である。</p>
+<figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図7　4:5:6:7の共通周期" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/cycles.svg"/></span><figcaption><p class="p-img_cp_ttl">図7　4:5:6:7の共通周期</p><p class="p-img_cp_txt">理想的な連続時間モデルの図。周波数が4f、5f、6f、7fであれば共通周期1/fの間に整数回振動する。実際のPCMや録音ではない。</p></figcaption></figure>
+<h3 class="rts-subtitle">4. 正弦項を数学的対象として保持</h3>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ζ</mi><mi>D</mi></msub><mo>=</mo><msup><mi>e</mi><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><mi>D</mi></mfrac></msup><mo>,</mo><mi>sin</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi></mrow><mi>D</mi></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><msup><msub><mi>ζ</mi><mi>D</mi></msub><mi>k</mi></msup><mo>−</mo><msup><msub><mi>ζ</mi><mi>D</mi></msub><mrow><mo>−</mo><mi>k</mi></mrow></msup></mrow><mrow><mn>2</mn><mi>i</mi></mrow></mfrac></mrow></math></div>
+<p class="p-def_txt rts-paragraph">ζは1の原始D乗根である。有理数角の正弦は代数的数として表現できる。例えばD=8、k=1の値は√2/2であり、有限小数へ展開する必要はない。実装では円分多項式を完全展開せず、対称性で第1象限へ移した正弦項と有理数係数の疎な和として管理する。0、±1、±1/2などを厳密に抽出し、同じ項を結合する。一般の代数的等価性を網羅的に判定する実装ではない。</p>
+<h3 class="rts-subtitle">5. 4種類の帯域制限付き波形</h3>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>w</mi><mi>s</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi>a</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mi>sin</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>h</mi><mi>x</mi><mo>)</mo></mrow></math></div>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">波形</th><th scope="col">係数 aₛ,ₕ</th><th scope="col">条件</th></tr></thead><tbody><tr><th scope="row">Exact Sine</th><td>1</td><td>h = 1、その他0</td></tr><tr><th scope="row">Exact Square</th><td>4/(πh)</td><td>奇数h、偶数0</td></tr><tr><th scope="row">Exact Saw</th><td>2(−1)⁽ʰ⁺¹⁾/(πh)</td><td>全h</td></tr><tr><th scope="row">Exact Triangle</th><td>8(−1)⁽ʰ⁻¹⁾⁄²/(π²h²)</td><td>奇数h、偶数0</td></tr></tbody></table></div>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo>=</mo><mi>min</mi><mo>(</mo><mn>63</mn><mo>,</mo><mo>⌈</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><mrow><mn>2</mn><msub><mi>f</mi><mi>j</mi></msub></mrow></mfrac><mo>⌉</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math></div>
+<p class="p-def_txt rts-paragraph">基本波が帯域内にある場合、第63倍音を上限に、ナイキスト周波数未満の倍音のみを採用する。正弦波は基本波のみ。係数は有理数とπの整数べきで定義するため、Square等を含む全モデルは一般に円分体のみでは閉じない。有限フーリエ級数による波形であり、理想的な無限級数の矩形波などとは異なる。</p>
+<figure class="p-img_mod rts-figure"><span class="p-img_wrap"><img alt="図8　4波形の有限フーリエ級数" class="contents_img" decoding="async" loading="lazy" src="../images/rts05/waveforms.svg"/></span><figcaption><p class="p-img_cp_ttl">図8　4波形の有限フーリエ級数</p><p class="p-img_cp_txt">説明用として第15倍音までで計算した図。矩形波などのリンギングは有限項の性質による。実装の上限は63であり、実際の出力計測ではない。</p></figcaption></figure>
+<h3 class="rts-subtitle">6. 全ボイス・音量・エンベロープの一括合成</h3>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>[</mo><mi>n</mi><mo>]</mo><mo>=</mo><mfrac><mn>12</mn><mn>12500</mn></mfrac><mi>L</mi><msub><mi>E</mi><mi>j</mi></msub><mo>[</mo><mi>n</mi><mo>]</mo></mrow></math></div>
+<p class="p-def_txt rts-paragraph">LはLevelスライダーの整数値、Eⱼ[n]は線形アタック・リリースの有理数エンベロープである。48 kHzでは18 msのアタックは864サンプル、155 msのリリースは7440サンプルとなる。離鍵時のゲインを保存して減衰させる。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>[</mo><mi>n</mi><mo>]</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>g</mi><mi>j</mi></msub><mo>[</mo><mi>n</mi><mo>]</mo><msub><mi>w</mi><mi>s</mi></msub><mo>(</mo><mfrac><msub><mi>k</mi><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub></mfrac><mo>)</mo></mrow></math></div>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Y</mi><mo>[</mo><mi>n</mi><mo>]</mo><mo>=</mo><msub><mi>R</mi><mn>32</mn></msub><mo>(</mo><mi>clip</mi><mo>(</mo><mi>X</mi><mo>[</mo><mi>n</mi><mo>]</mo><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></math></div>
+<p class="p-def_txt rts-paragraph">全ボイスの振幅を合成した後、±1へクリップし、最後にbinary32へ最近接・偶数丸めすることを目標とする。クリッピングはモデルで定義された非線形処理で、丸め誤差とは異なる。通常経路のGainNodeやコンプレッサーをExact経路に含めない。</p>
+<h3 class="rts-subtitle">7. 高速経路：保証付きテーブル補間</h3>
+<p class="p-def_txt rts-paragraph">各波形の部分和を事前計算する。1周期を8192分割し、対称性を使って前半4097点を保持する。128行（Sine 1、Square 32、Saw 63、Triangle 32）の合計4,195,328 bytes。格子値は2⁵⁰倍した整数として保存し、Float64で格納されても整数の表現可能範囲内であれば値は正確に保持される。旧版の資料によれば生成側は88 bit整数区間評価を用いた。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>≈</mo><msup><mn>2</mn><mn>50</mn></msup><mi>w</mi><mo>(</mo><mfrac><mi>i</mi><mn>8192</mn></mfrac><mo>)</mo></mrow></math></div>
+<p class="p-def_txt rts-paragraph">実行時は10点のNewton前進差分補間で任意位相を評価する。格子値の量子化、補間剰余、区間演算自身の丸めを誤差上界に含め、真値が入る範囲を外向き丸めで維持する設計である。各ボイスの区間を有理ゲインでスケールして加算する。テーブルの全点再生成と誤差上界の独立証明は今後の課題である。</p>
+<figure class="rts-figure"><svg aria-label="10点の格子から位相の真値の包含区間を求める模式図" role="img" viewbox="0 0 800 180" xmlns="http://www.w3.org/2000/svg"><path d="M35 145H765" stroke="#aaa"></path><path d="M65 130 Q330 -15 735 100" fill="none" stroke="#255c78" stroke-width="2"></path><circle cx="65" cy="130.0" fill="#255c78" r="4"></circle><circle cx="138" cy="107.5" fill="#255c78" r="4"></circle><circle cx="211" cy="89.7" fill="#255c78" r="4"></circle><circle cx="284" cy="76.6" fill="#255c78" r="4"></circle><circle cx="357" cy="68.2" fill="#255c78" r="4"></circle><circle cx="430" cy="64.5" fill="#255c78" r="4"></circle><circle cx="503" cy="65.5" fill="#255c78" r="4"></circle><circle cx="576" cy="71.2" fill="#255c78" r="4"></circle><circle cx="649" cy="81.5" fill="#255c78" r="4"></circle><circle cx="722" cy="96.5" fill="#255c78" r="4"></circle><path d="M390 38V94" stroke="#a65444" stroke-width="3"></path><path d="M380 38H400 M380 94H400" stroke="#a65444"></path><text fill="#333" font-size="15" x="410" y="62">真値を含む区間</text><text fill="#555" font-size="14" x="35" y="169">10点の格子（模式図）</text></svg><figcaption><p class="p-img_cp_ttl">図9　補間と包含区間</p><p class="p-img_cp_txt">誤差幅は説明のために誇張している。</p></figcaption></figure>
+<h3 class="rts-subtitle">8. 最終丸めの確定と適応的再評価</h3>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>≤</mo><mi>X</mi><mo>≤</mo><mi>U</mi><mo>,</mo><msub><mi>R</mi><mn>32</mn></msub><mo>(</mo><mi>L</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi><mn>32</mn></msub><mo>(</mo><mi>U</mi><mo>)</mo><mo>⇒</mo><msub><mi>R</mi><mn>32</mn></msub><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi><mn>32</mn></msub><mo>(</mo><mi>L</mi><mo>)</mo></mrow></math></div>
+<p class="p-def_txt rts-paragraph">この式ではL、Uはクリップ後の区間の下限・上限を表す。上下端が同じbinary32値に丸められるなら、区間内の真値も同じ値に丸められる。符号付きゼロの扱いもコード上で区別する。高速経路で確定しない場合、正弦項を記号和として構築し直し、Machinの公式と交代級数の剰余上界を利用した整数区間評価を80、128、192、256 bitへ段階的に引き上げる。</p>
+<div class="rts-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>=</mo><mn>4</mn><mi>arctan</mi><mo>(</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>)</mo><mo>−</mo><mi>arctan</mi><mo>(</mo><mfrac><mn>1</mn><mn>239</mn></mfrac><mo>)</mo></mrow></math></div>
+<figure class="rts-figure"><svg aria-label="同じ丸め区間内にあれば確定し、境界をまたげば再評価する図" role="img" viewbox="0 0 800 220" xmlns="http://www.w3.org/2000/svg"><rect fill="#e9eef1" height="150" width="360" x="40" y="35"></rect><rect fill="#f4f0eb" height="150" width="360" x="400" y="35"></rect><path d="M400 25V195" stroke="#555" stroke-dasharray="5 5"></path><text font-size="14" text-anchor="middle" x="400" y="18">丸め境界</text><path d="M110 85H310 M110 77V93 M310 77V93" stroke="#255c78" stroke-width="3"></path><text font-size="15" text-anchor="middle" x="210" y="70">確定</text><path d="M345 145H515 M345 137V153 M515 137V153" stroke="#a65444" stroke-width="3"></path><text font-size="15" text-anchor="middle" x="430" y="130">再評価</text><text font-size="13" text-anchor="middle" x="220" y="207">丸め先 A</text><text font-size="13" text-anchor="middle" x="580" y="207">丸め先 B</text></svg><figcaption><p class="p-img_cp_ttl">図10　正しい丸めの判定</p><p class="p-img_cp_txt">境界をまたぐ区間では出力値を確定しない。256 bitでも未確定なら近似経路へ逃げずエラー停止する。</p></figcaption></figure>
+<p class="p-def_txt rts-paragraph">高速経路では、クリップ済みの2⁻⁵⁰格子の整数端点はbinary64で厳密に表現できるため、Numberへの変換と2⁵⁰による除算の後にMath.froundでbinary32に丸める。低速経路は整数によるfloatBits関数を用いる。この設計は、包含区間の正当性が成立することを前提とした丸め保証であり、すべての入力で必ず確定するという保証ではない。</p>
+<h3 class="rts-subtitle">9. 実装経路と波形表示</h3>
+<div class="rts-flow-grid"><div class="rts-flow-column"><h4>通常音色</h4><div class="rts-flow-step">OscillatorNode / PeriodicWave</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">個別Gain / Analyser</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">Master / Compressor</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">Destination</div></div><div class="rts-flow-column"><h4>Exact音色</h4><div class="rts-flow-step">単一AudioWorklet</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">全ボイスの区間評価</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">最終Float32 PCM</div><div aria-hidden="true" class="rts-down">↓</div><div class="rts-flow-step">Destination</div></div></div>
+<p class="p-def_txt rts-paragraph">Exact系は単一AudioWorkletNodeからDestinationへ接続する。通常音色は従来のWeb Audio経路を維持する。Exact間で波形を切り替える場合は専用エンジンへshapeを送信する。MODEL PREVIEWは位相0からの10 msの理論波形を描画するため静止して見えるが、発音の内部位相は進行している。表示に使用するMath.sinは音響生成経路とは独立し、測定波形ではない。</p>
+<h2 class="p-wide_ttl" id="prior"><span>既存技術との比較</span></h2>
+<p class="p-def_txt rts-paragraph">有理数による音程表現、整数位相発振、波形テーブル補間、区間演算による正しい丸めは、それぞれ既存の技術である。RTS-05では、それらを7-limitの鍵盤楽器の全ボイス音響モデルに統合することを研究対象とする。</p>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">関連技術</th><th scope="col">既知の内容</th><th scope="col">RTS-05との比較</th></tr></thead><tbody><tr><th scope="row">SonicWeave [1]</th><td>有理数・Monzoによる音程記述</td><td>音程表現自体は既知</td></tr><tr><th scope="row">Jird [2]</th><td>比による音楽記述と外部合成</td><td>楽譜・音程の記述とPCM丸めは別の問題</td></tr><tr><th scope="row">Analog Devices DDS [3]</th><td>可変モジュラスで有理数周波数を生成</td><td>整数位相・有理数周波数合成の先例</td></tr><tr><th scope="row">Faust [4]</th><td>整数／固定小数点位相発振器</td><td>位相精度と全合成値の丸め保証を区別</td></tr><tr><th scope="row">Dannenberg [5]</th><td>テーブル補間の誤差・性能評価</td><td>補間の誤差分析は既知</td></tr><tr><th scope="row">Ziv / MPFR / FLINT [6–8]</th><td>正しい丸めと適応的評価</td><td>丸め保証の原理は既知</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">本方式の比較上の特徴は、厳密有理位相、帯域制限された波形、全ボイスのゲイン・クリッピング、包含区間による最終丸めを一つの音響経路として設計した点にある。引用資料の範囲は限定的であり、同等の先例が存在しないことや世界初であることを主張しない。</p>
+<h2 class="p-wide_ttl" id="validation"><span>検証と今後の課題</span></h2>
+<h3 class="rts-subtitle">現時点での検証</h3>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">検証項目</th><th scope="col">結果・範囲</th></tr></thead><tbody><tr><th scope="row">現行143鍵の分数・素因数</th><td>143鍵すべてが7-limit</td></tr><tr><th scope="row">長調・短調</th><td>13/13・12/12。オクターブを同一視した比集合</td></tr><tr><th scope="row">減七和音</th><td>5/5。6/5を3回積む4音の比集合</td></tr><tr><th scope="row">Prototype 19からの継承</th><td>専用演算コアの該当範囲をソース文字列で照合し一致</td></tr><tr><th scope="row">Prototype 19の過去の試験記録</th><td>内部・模擬Worklet 616/616、高精度mpmath照合520/520（旧技術解説書から再掲。今回の再試験ではない）</td></tr><tr><th scope="row">実演奏・物理出力</th><td>本記事作成時点では実機測定なし</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">旧技術解説書に記載されたNode.jsでの48 kHz・4声・1秒の生成時間は、Sine 407 ms、Square 509 ms、Saw 513 ms、Triangle 879 msである。96 kHz Triangleでは1792 msの記録もある。これらはブラウザの実時間性能や音切れを保証する結果ではなく、再現条件を整えたベンチマークが必要である。</p>
+<h3 class="rts-subtitle">数学的定義と物理的な出力の境界</h3>
+<div class="rts-table-wrap"><table class="rts-table"><thead><tr><th scope="col">段階</th><th scope="col">厳密性の範囲</th></tr></thead><tbody><tr><th scope="row">音程比・整数位相</th><td>有理数で厳密に定義</td></tr><tr><th scope="row">全ボイスの合成モデル</th><td>有限フーリエ級数、記号係数、有理ゲイン</td></tr><tr><th scope="row">数値評価</th><td>真値を含む区間から最終丸めを判定する設計</td></tr><tr><th scope="row">Web Audio PCM</th><td>Float32の有限精度</td></tr><tr><th scope="row">OS / DAC / 発振装置 / 空気</th><td>リサンプリング、クロック精度、歪み等の影響。未測定</td></tr></tbody></table></div>
+<p class="p-def_txt rts-paragraph">Web Audio APIのAudioWorklet出力はFloat32Arrayである [9]。より高精度な出力形式や別のAPI、PCMを介さない制御方式も検討対象にする。ただし、Float64や高ビット深度のPCMでも一般の正弦値を完全に表現できるわけではない。整数比による周波数制御と物理的な波形の厳密性は区別する。</p>
+<p class="p-def_txt rts-paragraph">今後は、テーブル生成・補間剰余の独立検証、丸め境界と相殺のテスト、ブラウザでのリアルタイム性能、既存エンジンとの同条件比較、デジタルループバック・DAC以降の計測を行う。さらに、信号を受け取り物理的に発振させる装置自体を研究対象とし、共通クロックと整数カウンタによる周期制御やアナログ波形形成の可能性を検討する。</p>
+<h2 class="p-wide_ttl" id="open-research"><span>研究成果の共有について</span></h2>
+<p class="p-def_txt">この研究が、音律や数学、音響、楽器設計に興味を持つ方々にとって、新たな発見や実験のきっかけになれば幸いです。</p>
+<p class="p-def_txt">教育、研究、創作、製品開発など、さまざまな分野での活用や改良、独自の実装を歓迎します。</p>
+<p class="p-def_txt">多くの人の知識や発想が加わることで、この研究が自由に発展し続けていくことを願っています。</p>
+
+<h2 class="p-wide_ttl" id="references"><span>参考資料</span></h2>
+<ol class="rts-references"><li><a href="https://xenharmonic-devs.github.io/sonic-weave/classes/TimeMonzo.html" rel="noopener">SonicWeave — TimeMonzo class reference</a></li><li><a href="https://jird.readthedocs.io/en/latest/quick_start.html" rel="noopener">Jird — Quick start</a></li><li><a href="https://www.analog.com/en/resources/app-notes/an-953.html" rel="noopener">Ken Gentile / Analog Devices — AN-953: Direct Digital Synthesis (DDS) with a Programmable Modulus</a></li><li><a href="https://faustlibraries.grame.fr/libs/oscillators/" rel="noopener">GRAME — Faust Libraries: Oscillators</a></li><li><a href="https://www.cs.cmu.edu/~rbd/papers/tlu98/tlu.html" rel="noopener">Roger B. Dannenberg (1998) — Interpolation Error in Waveform Table Lookup</a></li><li><a href="https://doi.org/10.1145/114697.116813" rel="noopener">Abraham Ziv (1991) — Fast Evaluation of Elementary Mathematical Functions with Correctly Rounded Last Bit</a></li><li><a href="https://mpfr.org/mpfr-current/mpfr.html" rel="noopener">GNU MPFR — Manual</a></li><li><a href="https://flintlib.org/doc/algorithms/floating-point/correct-rounding.html" rel="noopener">FLINT — Correctly rounded elementary functions</a></li><li><a href="https://www.w3.org/TR/webaudio-1.0/#AudioWorkletProcessor" rel="noopener">W3C — Web Audio API, AudioWorkletProcessor</a></li></ol>
+<p class="p-def_txt rts-paragraph">内部資料：RTS-05 Prototype 19 技術解説書（改訂版、2026年12月3日）、Prototype 21 HTMLソース、本人の初期・中期・最終設計スケッチ。</p>
+</section>
+</main>
+<footer>
+<div class="footer-categories_outer">
+<dl class="footer-categories_wrap">
+<dt>Categories</dt>
+<dd>
+<ul class="footer-categories">
+<li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
+<li><a href="/performance/">Performance and Interpretation</a></li>
+<li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
+<li><a href="/composition/">Composition and Microtonality</a></li>
+<li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
+<li><a href="/tools/">Apps and Experimental Tools</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+<p class="copy">© 2026 禮司 — 本記事の利用方針は本文を参照</p>
+</footer>
+<script defer="" src="../js/common.js"></script>
+</body>
+</html>
