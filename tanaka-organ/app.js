@@ -86,7 +86,7 @@
     // F♯への平均律的な異名同音変換を防ぐ。別調での同一比率には流用しない。
     if(state.tonic===9 && state.p && key==='7' && ratio==='64/45')return 'G♭+1';
     // この6音はG−1調の通常モードだけで確定。移調先全体には流用しない。
-    if(state.tonic===0 && !state.p && !state.o &&
+    if(state.tonic===0 && !state.p && !effectiveO() &&
        Object.prototype.hasOwnProperty.call(G_MINUS_ONE_CONFIRMED,ratio)){
       return G_MINUS_ONE_CONFIRMED[ratio];
     }
@@ -106,6 +106,9 @@
   const WHITE_COUNT = HIGH_WHITE_OFFSET - LOW_WHITE_OFFSET + 1;
   const el = id => document.getElementById(id);
   const state = {tonic:9, p:false,o:false,octave:0,sustain:false,equal:false};
+  // state.o は画面ボタンによる保持状態。ペダルは独立した一時入力。
+  let pedalHeld=false;
+  const effectiveO=()=>state.o||pedalHeld;
   const keyElements = new Map();
   const pointerNotes = new Map();
   const heldCounts = new Map();
@@ -115,7 +118,7 @@
   const parseRatio = text => { const [n,d] = text.split('/').map(Number);return n/d; };
   const minorMode = () => TONICS[state.tonic][2];
   function ratioFor(key) {
-    if (state.o && Object.prototype.hasOwnProperty.call(O,key)) return O[key];
+    if (effectiveO() && Object.prototype.hasOwnProperty.call(O,key)) return O[key];
     if (minorMode() && state.p && Object.prototype.hasOwnProperty.call(MINOR_P,key))return MINOR_P[key];
     if (state.p && Object.prototype.hasOwnProperty.call(P,key) && !(minorMode() && Object.prototype.hasOwnProperty.call(MINOR,key)))return P[key];
     if (minorMode() && Object.prototype.hasOwnProperty.call(MINOR,key))return MINOR[key];
@@ -448,7 +451,8 @@
   }
   function updateUI(){
     el('toggle-p').setAttribute('aria-pressed',String(state.p));
-    el('toggle-o').setAttribute('aria-pressed',String(state.o));
+    el('toggle-o').setAttribute('aria-pressed',String(effectiveO()));
+    el('toggle-o').querySelector('span').textContent=pedalHeld?'PEDAL':'7th';
     el('toggle-p').disabled=state.equal;
     el('toggle-o').disabled=state.equal;
     const toggle=el('toggle-tuning');
@@ -475,11 +479,44 @@
   }
   function changeTuning(){
     stopAll();
+    pedalHeld=false; // 平均律への切替で一時入力を解除（画面Oの保持状態は維持）。
     state.equal=!state.equal;
     renderTuning();renderKeyboard();updateUI();updateRatios();
     el('note-status').textContent=state.equal?'12平均律に切替（100¢刻み）':'純正調に戻しました';
   }
-  function changeMode(which){if(state.equal)return;stopAll();state[which]=!state[which];updateUI();updateRatios();}
+  function changeMode(which){
+    if(state.equal)return;
+    // 画面ボタンは従来の全消音動作を維持。ただしペダルON中に
+    // Oの保持状態だけ変わる場合は実効比率が変わらないので消音しない。
+    if(which!=='o'||!pedalHeld)stopAll();
+    state[which]=!state[which];updateUI();updateRatios();
+  }
+  function setPedal(pressed){
+    if(pressed&&state.equal)return;
+    if(pedalHeld===pressed)return;
+    const before=effectiveO();
+    pedalHeld=pressed;
+    updateUI();
+    // DOMの再構築やstopAllを避け、押鍵・サステイン中の発音を維持する。
+    // 音高の変更は新規発音から適用。既存の発音は発音開始時の周波数を保持。
+    if(before!==effectiveO()&&!state.equal)updateRatios();
+  }
+  const isPedalKey=e=>e.code==='KeyB';
+  function installPedal(){
+    window.addEventListener('keydown',e=>{
+      if(!isPedalKey(e)||e.ctrlKey||e.altKey||e.metaKey||state.equal)return;
+      e.preventDefault();
+      if(!e.repeat)setPedal(true);
+    });
+    window.addEventListener('keyup',e=>{
+      if(!isPedalKey(e))return;
+      if(pedalHeld||!state.equal)e.preventDefault();
+      setPedal(false);
+    });
+  }
+  function resetOnFocusLoss(){
+    stopAll();setPedal(false);
+  }
   function octaveStep(n){
     const next=Math.max(MIN_SHIFT,Math.min(MAX_SHIFT,n));
     if(next!==state.octave){stopAll();state.octave=next;updateUI();}
@@ -538,8 +575,9 @@
   el('octave-down').addEventListener('click',()=>octaveStep(state.octave-1));
   el('octave-up').addEventListener('click',()=>octaveStep(state.octave+1));
   el('octave-reset').addEventListener('click',()=>octaveStep(0));
-  window.addEventListener('blur',()=>stopAll());
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
+  window.addEventListener('blur',resetOnFocusLoss);
+  window.addEventListener('pagehide',resetOnFocusLoss);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOnFocusLoss();});
   // iPad Safari: 複数指で弾いてもWebページ自体を拡大させない。
   // Web AudioやPointerEventによるマルチタッチ演奏には触れない。
   for (const eventName of ['gesturestart','gesturechange']) {
@@ -550,7 +588,7 @@
   document.addEventListener('touchmove', event => {
     if (event.touches.length > 1 && event.cancelable) event.preventDefault();
   }, {passive:false});
-  installPointers();renderTuning();renderKeyboard();updateUI();updateRatios();
+  installPointers();installPedal();renderTuning();renderKeyboard();updateUI();updateRatios();
   // GitHub Pages (HTTPS) 配置時のみ、舞台での回線途絶に備えて静的資材を保存。
   // 初回閲覧後、機内モードでの再起動テストが必要（キャッシュ動作は保証しない）。
   if('serviceWorker' in navigator && location.protocol==='https:') {
@@ -560,7 +598,7 @@
   window.TanakaInspect=Object.freeze({
     tonics:()=>TONICS.map(x=>({label:x[0],ratio:x[1],minor:x[2]})),
     ratioFor:key=>ratioFor(key),displayedRatio:(oct,key)=>displayedRatio(oct,key),frequency:(oct,key)=>frequency(oct,key),
-    state:()=>({...state}),activeVoices:()=>voices.size,whiteCount:()=>el('keyboard').querySelectorAll('.white-key').length,
+    state:()=>({...state,o:effectiveO(),oLatched:state.o,pedalHeld}),activeVoices:()=>voices.size,whiteCount:()=>el('keyboard').querySelectorAll('.white-key').length,
     noteCount:()=>el('keyboard').querySelectorAll('.play-key').length,
     equalTonicSemitones:()=>equalTonicSemitones(),equalFrequency:semitone=>equalFrequency(semitone),
     equalWhiteSemitone:position=>equalWhiteSemitone(position)
