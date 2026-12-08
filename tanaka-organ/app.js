@@ -218,7 +218,8 @@
     osc.frequency.setValueAtTime(freq,at);
     return osc;
   }
-  function attackEcho(freq,now) {
+  function attackEcho(voice,now) {
+    const freq=voice.freq;
     // 1.3の起音エコー：最初のアタックと85ms/170msの2回の短い反射
     [1,.18,.18*.42].forEach((amp,i)=>{
       const at=now+i*.085;
@@ -228,7 +229,7 @@
       gain.gain.exponentialRampToValueAtTime(.00006,at+.36);
       gain.gain.setValueAtTime(0,at+.37);
       osc.connect(gain);gain.connect(master);
-      const echoNode={osc,gain};echoNodes.add(echoNode);
+      const echoNode={osc,gain,voice};echoNodes.add(echoNode);
       osc.start(at);osc.stop(at+.38);
       osc.onended=()=>{echoNodes.delete(echoNode);try{osc.disconnect();gain.disconnect();}catch(_){}};
     });
@@ -260,12 +261,45 @@
     osc.connect(gain);gain.connect(master);
     osc.start(now);
     osc.onended=()=>{try{osc.disconnect();gain.disconnect();}catch(_){}};
-    voices.set(id,{osc,gain,freq});
-    attackEcho(freq,now);
+    const voice={osc,gain,freq};
+    voices.set(id,voice);
+    attackEcho(voice,now);
+    updateNoteStatus(id,freq);
+    updateKeyVisual(id);
+  }
+  function updateNoteStatus(id,freq){
+    const edo=id.startsWith('edo:');
+    const semitone=edo?Number(id.slice(4)):null;
+    const {oct,key}=edo?{oct:null,key:null}:noteFromId(id);
     el('note-status').textContent=edo
       ? `${equalName(semitone)} · 12平均律 · 基準主音から ${equalCents(semitone)} · ${freq.toFixed(3)} Hz`
       : `${nameFor(oct,key)} · ${TONICS[state.tonic][0]} ${minorMode()?'短調':'長調'} · 比率 ${ratioFor(key)} · ${freq.toFixed(3)} Hz`;
-    updateKeyVisual(id);
+  }
+  // ペダルによる実効O変更時のみ、鳴っている音を同一時刻で再調律する。
+  // オシレータ・ゲイン・押鍵情報は保持し、再アタックやグライドを加えない。
+  function retuneActiveVoices(){
+    if(!context||state.equal)return;
+    const now=context.currentTime;
+    const changed=new Map();
+    let lastId=null;
+    for(const [id,voice] of voices){
+      if(id.startsWith('edo:'))continue;
+      const {oct,key}=noteFromId(id);
+      const freq=frequency(oct,key);
+      if(freq===voice.freq)continue;
+      voice.osc.frequency.setValueAtTime(freq,now);
+      voice.freq=freq;
+      changed.set(voice,freq);
+      lastId=id;
+    }
+    // 現在の発音に属する起音エコーも追従。まだ始まっていない反射の
+    // 旧周波数予約を取り消す。離鍵済みの残響は従来どおり減衰させる。
+    for(const node of echoNodes){
+      if(!changed.has(node.voice))continue;
+      node.osc.frequency.cancelScheduledValues(now);
+      node.osc.frequency.setValueAtTime(changed.get(node.voice),now);
+    }
+    if(lastId!==null)updateNoteStatus(lastId,voices.get(lastId).freq);
   }
   function updateKeyVisual(id){
     const elem=keyElements.get(id);if(elem)elem.classList.toggle('pressed',voices.has(id));
@@ -496,10 +530,10 @@
     if(pedalHeld===pressed)return;
     const before=effectiveO();
     pedalHeld=pressed;
+    const changed=before!==effectiveO()&&!state.equal;
+    if(changed)retuneActiveVoices();
     updateUI();
-    // DOMの再構築やstopAllを避け、押鍵・サステイン中の発音を維持する。
-    // 音高の変更は新規発音から適用。既存の発音は発音開始時の周波数を保持。
-    if(before!==effectiveO()&&!state.equal)updateRatios();
+    if(changed)updateRatios();
   }
   const isPedalKey=e=>e.code==='KeyB';
   function installPedal(){
