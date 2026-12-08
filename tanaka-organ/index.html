@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#173c36">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>田中正平博士 純正調オルガン風｜iPad版</title>
+  <title>田中正平博士 純正調オルガンシミュレーター｜iPad版</title>
 <meta name="robots" content="noindex,follow">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
@@ -14,7 +14,7 @@
 <body>
   <main id="app" class="app">
     <header class="head">
-      <div class="heading"><span class="eyebrow" id="keyboard-mode-caption">JUST INTONATION · EXTENDED 80 KEYS</span><h1>田中正平博士 <span>純正調オルガン風</span></h1></div>
+      <div class="heading"><span class="eyebrow" id="keyboard-mode-caption">JUST INTONATION · EXTENDED 80 KEYS</span><h1>田中正平博士 <span>純正調オルガンシミュレーター</span></h1></div>
       <div class="status"><span class="status-light" id="audio-light"></span><span id="audio-status">音声を有効にしてください</span><button type="button" id="sound-on" class="enable-btn">♪ 音を有効にする</button></div>
     </header>
 
@@ -45,9 +45,28 @@
     <section id="instrument" class="instrument" aria-label="純正調・白鍵27本・80鍵">
       <div class="keyboard-heading"><span>−7 WHITE</span><span>LOWER OCTAVE</span><span>UPPER OCTAVE</span><span>+5 WHITE</span></div>
       <div id="keyboard" class="keyboard" role="group" aria-label="マルチタッチ演奏鍵盤"></div>
-      <div class="keyboard-foot"><span id="note-status">鍵盤に触れるか、マウスでクリックして演奏</span><span>複数の指で和音 · サステインONで音を保持</span></div>
+      <div class="keyboard-foot"><span id="note-status">鍵盤に触れるか、マウスでクリックして演奏</span><span class="keyboard-foot-right">複数の指で和音 · サステインONで音を保持 <button type="button" class="credits-link" id="credits-open" aria-haspopup="dialog">Credits</button></span></div>
     </section>
   </main>
+  <dialog id="credits-dialog" class="credits-dialog" aria-labelledby="credits-title">
+    <div class="credits-head"><h2 id="credits-title">Credits</h2><button type="button" id="credits-close" class="credits-close" aria-label="閉じる" autofocus>×</button></div>
+    <section class="credits-section">
+      <p class="credits-role">研究・設計 / Research &amp; Design</p>
+      <h3>Reiji</h3>
+      <a href="https://reiji-lab.org/" target="_blank" rel="noopener noreferrer">reiji-lab.org ↗</a>
+    </section>
+    <section class="credits-section">
+      <p class="credits-role">協力・技術支援 / Cooperation &amp; Technical Support</p>
+      <h3>田中 佐</h3>
+      <p>田中正平博士ご令孫・理学博士</p>
+      <p>EORC初代センター長（現JAXA地球観測研究センター）</p>
+      <a href="https://www.satnavi.jaxa.jp/ja/news/2026/02/16/11930/index.html" target="_blank" rel="noopener noreferrer">JAXA公式インタビュー ↗</a>
+    </section>
+    <section class="credits-section credits-development">
+      <p class="credits-role">Development</p>
+      <p>Developed with <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> by <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a></p>
+    </section>
+  </dialog>
   <div class="portrait-hint" aria-hidden="true"><span class="rotate-glyph">↻</span><strong>iPadを横向きにしてください</strong><span>12.9インチ・ランドスケープ表示用</span></div>
 </body>
 </html>

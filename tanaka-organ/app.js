@@ -504,7 +504,7 @@
   const isPedalKey=e=>e.code==='KeyB';
   function installPedal(){
     window.addEventListener('keydown',e=>{
-      if(!isPedalKey(e)||e.ctrlKey||e.altKey||e.metaKey||state.equal)return;
+      if(!isPedalKey(e)||e.ctrlKey||e.altKey||e.metaKey||state.equal||el('credits-dialog').open)return;
       e.preventDefault();
       if(!e.repeat)setPedal(true);
     });
@@ -566,6 +566,19 @@
     area.addEventListener('pointercancel',up);
     area.addEventListener('lostpointercapture',up);
   }
+  // Credits閲覧時は演奏入力を解除し、閉じた後に通常の演奏へ戻る。
+  const creditsDialog=el('credits-dialog');
+  el('credits-open').addEventListener('click',()=>{
+    if(creditsDialog.open)return;
+    resetOnFocusLoss();
+    creditsDialog.showModal();
+  });
+  el('credits-close').addEventListener('click',()=>creditsDialog.close());
+  creditsDialog.addEventListener('click',e=>{
+    if(e.target!==creditsDialog)return;
+    const r=creditsDialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)creditsDialog.close();
+  });
   el('sound-on').addEventListener('click',ensureAudio);
   el('toggle-tuning').addEventListener('click',changeTuning);
   el('toggle-p').addEventListener('click',()=>changeMode('p'));
