@@ -1,0 +1,42 @@
+/* Workshop only. The site-wide header, typography, breadcrumb and footer
+   continue to use reset.css, style_pc.css and style_sp.css. */
+.workshop-page main {max-width:calc(100% - 60px);}
+.workshop-page .p-title_bg_inner {width:auto;max-width:100%;}
+.workshop-page .p-wide_ttl_head_single {word-break:normal;overflow-wrap:anywhere;}
+.workshop-page .p-title_sub {line-height:1.6;}
+.workshop-page .p-headline_bg {background-color:#e7e8e6;}
+.workshop-page .breadcrumb_inner li {margin-bottom:0;}
+.workshop-page .ws-article {font-size:20px;overflow-wrap:anywhere;}
+.workshop-page .p-overview_txt {line-height:1.85;}
+.workshop-page .ws-section {margin:2.2em 0;}
+.workshop-page .ws-section .p-wide_ttl {margin:0 0 1.2em;font-size:1.25em;line-height:1.5;word-break:normal;}
+.workshop-page .ws-section .p-wide_ttl span {max-width:calc(100% - 12px);}
+.workshop-page .ws-material {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,52px);align-items:start;}
+.workshop-page .ws-material > * {min-width:0;}
+.workshop-page .ws-figure {width:100%;max-width:520px;margin:0;}
+.workshop-page .ws-preview {display:block;border:1px solid #bfbfbf;}
+.workshop-page .ws-preview img {display:block;width:100%;height:auto;}
+.workshop-page .ws-description .p-def_txt,.workshop-page .ws-ack .p-def_txt {font-size:1em;line-height:1.85;margin:0 0 .9em;}
+.workshop-page .ws-action {display:flex;align-items:center;flex-wrap:wrap;gap:.65em 1em;margin:1em 0 .5em;}
+.workshop-page .ws-note {font-size:.82em;color:#555;margin:0;line-height:1.65;}
+.workshop-page .ws-action .ws-open {display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:48px;padding:.85em 1.25em;background:#14798b;border:1px solid #14798b;color:#fff;text-decoration:none;font-family:Verdana,sans-serif;font-size:.9em;font-weight:700;line-height:1.45;word-break:normal;text-align:center;}
+.workshop-page .ws-action .ws-open:hover {background:#105e6d;color:#fff;opacity:1;}
+.workshop-page .ws-download {color:#14798b;text-decoration:underline;text-underline-offset:.16em;font-size:.85em;word-break:normal;min-height:44px;display:inline-flex;align-items:center;}
+.workshop-page a:focus-visible {outline:2px solid #1d9bb1;outline-offset:4px;}
+.workshop-page footer .footer-categories li {word-break:normal;}
+@media screen and (max-width:1024px) {
+  .workshop-page main {max-width:100%;}
+  .workshop-page .ws-article {font-size:18px;}
+}
+@media screen and (max-width:640px) {
+  .workshop-page main {padding-inline:20px;}
+  .workshop-page .ws-article {font-size:16px;}
+  .workshop-page .p-wide_ttl_head_single {font-size:26px;}
+  .workshop-page .p-title_sub {font-size:16px;}
+  .workshop-page .ws-section .p-wide_ttl {font-size:20px;margin-bottom:1.1em;}
+  .workshop-page .ws-material {grid-template-columns:1fr;gap:17px;}
+  .workshop-page .ws-figure {max-width:100%;}
+  .workshop-page .ws-action .ws-open {width:100%;font-size:1em;padding:.85em .75em;}
+  .workshop-page .ws-section {margin:2em 0;}
+  .workshop-page footer {margin-top:45px;}
+}
