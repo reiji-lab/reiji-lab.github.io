@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料と田中正平博士純正調オルガンシミュレーターのご案内。">
+<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料、田中正平博士純正調オルガンシミュレーター、演奏動画のご案内。">
 <title>国立音楽大学ワークショップ｜田中正平博士純正調オルガンシミュレーター</title>
 <link rel="stylesheet" href="../../css/reset.css">
 <link rel="stylesheet" href="../../css/style_pc.css" media="screen and (min-width: 1025px)">
 <link rel="stylesheet" href="../../css/style_sp.css" media="screen and (max-width: 1024px)">
 <link rel="stylesheet" href="workshop.css">
+<style>
+/* Video previews — local to this page; no changes to workshop.css. */
+.workshop-page .ws-video + .ws-video {margin-top:1.7em;}
+.workshop-page .ws-video .ws-preview {position:relative;aspect-ratio:16/9;overflow:hidden;background:#263c3f;}
+.workshop-page .ws-video .ws-preview img {width:100%;height:100%;object-fit:cover;object-position:center;}
+.workshop-page .ws-video .ws-play {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:40px;border-radius:7px;background:rgba(0,0,0,.72);color:#fff;font:20px/1 Verdana,sans-serif;pointer-events:none;}
+.workshop-page .ws-video .ws-preview:hover .ws-play {background:#14798b;}
+.workshop-page .ws-video-title {font-size:1.05em;line-height:1.55;margin:0 0 .65em;font-weight:700;word-break:normal;}
+</style>
 </head>
 <body class="workshop-page">
 <header class="p-sub_head">
@@ -34,7 +43,7 @@
     </div>
   </div>
   <section id="main_contents" class="ws-article" aria-label="ワークショップ資料">
-    <p class="p-overview_txt">本ワークショップで使用する純正調オルガンシミュレーターの開発経緯や機能について、発表資料を掲載しています。シミュレーターもブラウザからご利用いただけます。</p>
+    <p class="p-overview_txt">本ワークショップで使用する純正調オルガンシミュレーターの開発経緯や機能について、発表資料を掲載しています。シミュレーターもブラウザからご利用いただけます。あわせて、演奏動画をご紹介します。</p>
     <section class="ws-section" aria-labelledby="materials">
       <h2 class="p-wide_ttl" id="materials"><span>発表資料</span></h2>
       <div class="ws-material">
@@ -57,6 +66,35 @@
         <div class="ws-description">
           <p class="p-def_txt">移調、純正調と12平均律の切替、実機の膝板に対応した音程切替などを備えたWebアプリケーションです。</p>
           <div class="ws-action"><a class="ws-open" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener">シミュレーターを開く <span aria-hidden="true">↗</span></a><span class="ws-note">Webアプリケーション / 別タブで開く</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="ws-section" aria-labelledby="videos">
+      <h2 class="p-wide_ttl" id="videos"><span>演奏動画</span></h2>
+      <div class="ws-material ws-video">
+        <figure class="p-img_mod ws-figure">
+          <a class="p-img_wrap ws-preview" href="https://youtu.be/SmNfN6YrQcA" target="_blank" rel="noopener noreferrer" aria-label="G線上のアリアの演奏動画をYouTubeで開く">
+            <img class="contents_img" src="https://i.ytimg.com/vi/SmNfN6YrQcA/mqdefault.jpg" width="320" height="180" alt="G線上のアリアの演奏動画のサムネイル" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <span class="ws-play" aria-hidden="true">▶</span>
+          </a>
+        </figure>
+        <div class="ws-description">
+          <h3 class="ws-video-title">J. S. バッハ｜G線上のアリア</h3>
+          <p class="p-def_txt">純正調オルガンシミュレーターによる演奏。</p>
+          <div class="ws-action"><a class="ws-open" href="https://youtu.be/SmNfN6YrQcA" target="_blank" rel="noopener noreferrer">演奏動画を見る <span aria-hidden="true">↗</span></a><span class="ws-note">YouTube / 限定公開</span></div>
+        </div>
+      </div>
+      <div class="ws-material ws-video">
+        <figure class="p-img_mod ws-figure">
+          <a class="p-img_wrap ws-preview" href="https://youtu.be/Tk4y1YmN09k" target="_blank" rel="noopener noreferrer" aria-label="純正調と12平均律の比較演奏をYouTubeで開く">
+            <img class="contents_img" src="https://i.ytimg.com/vi/Tk4y1YmN09k/mqdefault.jpg" width="320" height="180" alt="純正調と12平均律の比較演奏動画のサムネイル" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <span class="ws-play" aria-hidden="true">▶</span>
+          </a>
+        </figure>
+        <div class="ws-description">
+          <h3 class="ws-video-title">純正調と12平均律の比較演奏</h3>
+          <p class="p-def_txt">音律による響きの違いを演奏で比較しています。</p>
+          <div class="ws-action"><a class="ws-open" href="https://youtu.be/Tk4y1YmN09k" target="_blank" rel="noopener noreferrer">比較演奏を見る <span aria-hidden="true">↗</span></a><span class="ws-note">YouTube / 限定公開</span></div>
         </div>
       </div>
     </section>
