@@ -18,6 +18,70 @@
 .workshop-page .ws-video .ws-play {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:40px;border-radius:7px;background:rgba(0,0,0,.72);color:#fff;font:20px/1 Verdana,sans-serif;pointer-events:none;}
 .workshop-page .ws-video .ws-preview:hover .ws-play {background:#14798b;}
 .workshop-page .ws-video-title {font-size:1.05em;line-height:1.55;margin:0 0 .65em;font-weight:700;word-break:normal;}
+
+/* Listening guide in the simulator section. */
+.workshop-page .ws-dflat {
+  margin-top:1.2em;
+  border-block:1px solid #bdd4d8;
+  color:#333;
+  line-height:1.8;
+  word-break:normal;
+}
+.workshop-page .ws-dflat summary {
+  display:flex;
+  align-items:center;
+  gap:.8em;
+  min-height:48px;
+  padding:.85em 1em;
+  font-family:Verdana,sans-serif;
+  font-weight:700;
+  line-height:1.6;
+  color:#105e6d;
+  background:#f1f7f8;
+  cursor:pointer;
+  list-style:none;
+}
+.workshop-page .ws-dflat summary::-webkit-details-marker {display:none;}
+.workshop-page .ws-dflat summary::before {
+  content:"";
+  flex:none;
+  border-block:.32em solid transparent;
+  border-left:.5em solid currentColor;
+}
+.workshop-page .ws-dflat[open] summary::before {transform:rotate(90deg);}
+.workshop-page .ws-dflat summary:hover {background:#e6f2f4;}
+.workshop-page .ws-dflat summary:focus-visible {outline:3px solid #14798b;outline-offset:3px;}
+.workshop-page .ws-dflat-body {padding:1.1em 1em 1.2em;font-size:.95em;}
+.workshop-page .ws-dflat-body p {margin:0;font-size:inherit;line-height:inherit;}
+.workshop-page .ws-dflat-body p + p {margin-top:.65em;}
+.workshop-page .ws-dflat-body table {width:100%;border-collapse:collapse;margin:1em 0 .6em;color:inherit;font:inherit;}
+.workshop-page .ws-dflat-body th,
+.workshop-page .ws-dflat-body td {padding:.7em .9em;border-bottom:1px solid #c9dadd;text-align:left;vertical-align:middle;}
+.workshop-page .ws-dflat-body th {background:#edf4f5;color:#164e58;font:700 .92em/1.6 Verdana,sans-serif;}
+.workshop-page .ws-dflat-body tr > :last-child {width:9em;text-align:center;white-space:nowrap;}
+.workshop-page .ws-dflat-body td:last-child {font:700 1em/1.55 Verdana,sans-serif;color:#105e6d;font-variant-numeric:tabular-nums;}
+.workshop-page .ws-dflat-body td strong {display:block;font-family:Verdana,sans-serif;line-height:1.7;}
+.workshop-page .ws-dflat .ws-dflat-key {white-space:nowrap;}
+.workshop-page .ws-dflat .ws-c-over {text-decoration:overline;}
+.workshop-page .ws-dflat-body h3 {
+  margin:1.1em 0 .5em;
+  padding-top:1em;
+  border-top:1px solid #c9dadd;
+  font-size:1.04em;
+  line-height:1.6;
+  word-break:normal;
+}
+.workshop-page .ws-dflat-body .ws-dflat-note {font-size:.9em;color:#555;}
+.workshop-page .ws-dflat-body .ws-dflat-link {display:inline-block;margin-top:.85em;color:#116c7d;font-size:.92em;line-height:1.7;text-decoration:underline;text-underline-offset:.18em;word-break:normal;}
+@media screen and (max-width:640px) {
+  .workshop-page .ws-dflat summary {gap:.65em;padding:.8em .75em;}
+  .workshop-page .ws-dflat summary span {text-wrap:balance;}
+  .workshop-page .ws-dflat-body {padding:1em 0;font-size:1em;}
+  .workshop-page .ws-dflat-body th,
+  .workshop-page .ws-dflat-body td {padding:.65em .4em;}
+  .workshop-page .ws-dflat-body tr > :last-child {width:6.5em;}
+  .workshop-page .ws-dflat-body .ws-dflat-link {padding-block:.45em;margin-top:.45em;}
+}
 </style>
 </head>
 <body class="workshop-page">
@@ -74,6 +138,32 @@
           <div class="ws-action"><a class="ws-open" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener">シミュレーターを開く <span aria-hidden="true">↗</span></a><span class="ws-note">Webアプリケーション / 別タブで開く</span></div>
         </div>
       </div>
+      <details class="ws-dflat" id="d-flat">
+        <summary><span>鍵盤のCと調表示板の<wbr><span class="ws-dflat-key">「Cオーバー」</span></span></summary>
+        <div class="ws-dflat-body">
+          <p>鍵盤のCの位置で鳴る音は、調表示板の<span class="ws-dflat-key">「<span class="ws-c-over">C</span>」（Cオーバー）</span>と同じなのか。それとも、調表示板の表記に誤りがあり、すべてCを基準にしているのか。実機の資料を読んだときの疑問です。</p>
+          <a class="ws-dflat-link" href="20261222-workshop.pdf#page=8" target="_blank" rel="noopener">発表資料 07「実機の移調機構に関する考察」（PDF 8ページ）<span class="visually-hidden">を別タブで開く</span><span aria-hidden="true"> ↗</span></a>
+          <h3>二つのレ♭（D♭）を聴き比べる</h3>
+          <p>「音を有効にする」を押し、初期設定（純正調、オクターブ <span class="ws-dflat-key">+0</span>、P・Oともにオフ）で始めます。</p>
+          <table aria-label="二つのレ♭の弾き方と基準のドに対する周波数比">
+            <thead>
+              <tr><th scope="col">弾き方</th><th scope="col">基準Cとの比</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① D♭長調のレ♭</strong>「移調」で「D♭」を選び、<span class="ws-dflat-key">1/1</span> と表示された白鍵「D♭」を弾きます。</td>
+                <td>256/243</td>
+              </tr>
+              <tr>
+                <td><strong>② C長調のレ♭</strong>「移調」で「C」に戻し、「P切替」をオンにします。白鍵の<span class="ws-dflat-key">「C」（1/1）</span>と「D」の間に並ぶ鍵のうち、いちばん奥の<span class="ws-dflat-key">「D♭+1」</span><wbr><span class="ws-dflat-key">（16/15）</span>を弾きます。</td>
+                <td>16/15</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="ws-dflat-note">鍵盤に表示される比は、選んだ調の主音を基準にしています。表の右列は、どちらもド（C）を基準にした比です。</p>
+          <p>②のレ♭は①より約21.51セント高くなります。この音程差を<strong>シントニック・コンマ</strong>と呼び、周波数比で表すと <span class="ws-dflat-key">81/80</span> です。</p>
+        </div>
+      </details>
     </section>
     <section class="ws-section" aria-labelledby="videos">
       <h2 class="p-wide_ttl" id="videos"><span>演奏動画</span></h2>
