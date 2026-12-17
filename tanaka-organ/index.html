@@ -14,12 +14,12 @@
 <body>
   <main id="app" class="app">
     <header class="head">
-      <div class="heading"><span class="eyebrow" id="keyboard-mode-caption">JUST INTONATION · EXTENDED 80 KEYS</span><h1>田中正平博士 <span>純正調オルガンシミュレーター</span></h1></div>
+      <div class="heading"><span class="eyebrow" id="keyboard-mode-caption">JUST INTONATION · EXTENDED 80 KEYS</span><h1>田中正平博士 <span>純正調オルガンシミュレーター</span></h1><span class="model-tag">研究用検証モデル</span></div>
       <div class="status"><span class="status-light" id="audio-light"></span><span id="audio-status">音声を有効にしてください</span><button type="button" id="sound-on" class="enable-btn">♪ 音を有効にする</button></div>
     </header>
 
-    <section class="tuning" aria-label="18調の選択">
-      <div class="section-caption"><strong>移調</strong><span id="mode-description">18の固定調名から選択 · 調名を押すと移調 · 鍵盤の比率は調の主音基準</span></div>
+    <section class="tuning" aria-label="移調の選択">
+      <div class="section-caption"><strong>移調</strong><span id="mode-description">純正調 · 18調から選択 · 鍵盤の分数は選択した主音を基準とするモデル上の比率</span><span class="model-c">モデル基準C　261.625565 Hz</span></div>
       <div class="tonic-grid" id="tonic-grid"></div>
     </section>
 
@@ -27,7 +27,7 @@
       <div class="controls-left">
         <button type="button" class="switch switch-tuning" id="toggle-tuning" aria-pressed="false" aria-label="12平均律に切り替える"><span class="tuning-switch-name">12平均律へ</span><span class="tuning-switch-sub">切り替え</span></button>
         <button type="button" class="switch switch-p" id="toggle-p" aria-pressed="false">P <span>切替</span></button>
-        <button type="button" class="switch switch-o" id="toggle-o" aria-pressed="false" title="画面タップで保持 / USBペダル（Bキー）は踏んでいる間のみ">O <span>7th</span></button>
+        <button type="button" class="switch switch-o" id="toggle-o" aria-pressed="false" aria-describedby="o-explanation" title="自然7度（7/4）の5-limit近似 · 画面タップで保持 / USBペダル（Bキー）は踏んでいる間のみ">O <span>7th</span></button>
         <button type="button" class="switch switch-sustain" id="toggle-sustain" aria-pressed="false">SUSTAIN <span>OFF</span></button>
         <button type="button" class="switch switch-panic" id="panic">全消音</button>
       </div>
@@ -36,37 +36,56 @@
           <button type="button" id="octave-down" aria-label="1オクターブ下へ">−1 oct</button>
           <span id="octave-text">±0</span>
           <button type="button" id="octave-up" aria-label="1オクターブ上へ">+1 oct</button>
-          <button type="button" id="octave-reset">基準に戻す</button>
+          <button type="button" id="octave-reset" aria-label="オクターブ移動をゼロに戻す">±0 oct</button>
         </div>
-        <div class="tuning-info"><strong id="mode-label">C 長調</strong><span id="tuning-value">固定基準比 1/1</span></div>
+        <div class="tuning-info"><strong id="mode-label">C 長調</strong><span id="tuning-value">主音比（対モデル基準C） 1/1</span></div>
       </div>
     </section>
 
     <section id="instrument" class="instrument" aria-label="純正調・白鍵27本・80鍵">
       <div class="keyboard-heading"><span>−7 WHITE</span><span>LOWER OCTAVE</span><span>UPPER OCTAVE</span><span>+5 WHITE</span></div>
       <div id="keyboard" class="keyboard" role="group" aria-label="マルチタッチ演奏鍵盤"></div>
-      <div class="keyboard-foot"><span id="note-status">鍵盤に触れるか、マウスでクリックして演奏</span><span class="keyboard-foot-right">複数の指で和音 · サステインONで音を保持 <button type="button" class="credits-link" id="credits-open" aria-haspopup="dialog">Credits</button></span></div>
+      <div class="keyboard-foot"><span id="note-status">鍵盤に触れるか、マウスでクリックして演奏</span><span class="keyboard-foot-right"><span class="portrait-hint" aria-hidden="true"><span class="rotate-glyph">↻</span><strong>iPadを横向きにしてください</strong><span>12.9インチ・ランドスケープ表示用</span></span><span class="play-tip">複数の指で和音 · サステインONで音を保持</span>
+        <button type="button" class="credits-link" id="usage-open" aria-haspopup="dialog" aria-controls="credits-dialog">ご利用にあたって</button>
+        <button type="button" class="credits-link" id="credits-open" aria-haspopup="dialog">Credits</button></span></div>
     </section>
   </main>
   <dialog id="credits-dialog" class="credits-dialog" aria-labelledby="credits-title">
     <div class="credits-head"><h2 id="credits-title">Credits</h2><button type="button" id="credits-close" class="credits-close" aria-label="閉じる" autofocus>×</button></div>
-    <section class="credits-section">
-      <p class="credits-role">研究・設計 / Research &amp; Design</p>
-      <h3>Reiji</h3>
-      <a href="https://reiji-lab.org/" target="_blank" rel="noopener noreferrer">reiji-lab.org ↗</a>
-    </section>
-    <section class="credits-section">
-      <p class="credits-role">協力・技術支援 / Cooperation &amp; Technical Support</p>
-      <h3>田中 佐</h3>
-      <p>田中正平博士ご令孫・理学博士</p>
-      <p>EORC初代センター長（現JAXA地球観測研究センター）</p>
-      <a href="https://www.satnavi.jaxa.jp/ja/news/2026/02/16/11930/index.html" target="_blank" rel="noopener noreferrer">JAXA公式インタビュー ↗</a>
-    </section>
-    <section class="credits-section credits-development">
-      <p class="credits-role">Development</p>
-      <p>Developed with <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> by <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a></p>
-    </section>
+    <div id="usage-content" hidden>
+      <p>本シミュレーターは、田中正平博士の純正調オルガンに関する資料および田中佐博士からのご教示をもとに、音程構造や移調原理を数理的に考察し、演奏を通じて検証するために制作した研究用モデルです。</p>
+      <p>基準音の選択、調表示板の記号の解釈、オイラー格子上の音程配置、移調および音程切替の計算規則には、研究上の仮説や推定が含まれています。</p>
+      <p>現在のWeb版では、基準Cを261.625565 Hzとし、純正調モードでは5-limitの音程比を採用しています。</p>
+      <p>表示される周波数は本モデルの計算値であり、実機の測定値ではありません。また、実機の音程構造、調律状態および歴史的な設計意図の完全な再現を保証するものではありません。</p>
+      <p>音色はWeb Audioによる合成音であり、実機の録音音源は使用していません。</p>
+      <p>実機との照合および設計上の仮説の検証は、今後の研究課題としています。</p>
+      <section class="usage-controls">
+        <h3>音程表示とO切替</h3>
+        <p>純正調の鍵盤の分数は、選んだ調の主音からの比率です。発音情報欄では、オクターブの違いを反映する前の鍵盤比を示します。音名も本モデルの表記で、≈ は近似音名を示します。</p>
+        <p id="o-explanation">O（7th）は、自然7度（7/4）に近い音程を5-limitの音程比で作るための切替です。厳密な7/4にはなりません。</p>
+        <p>画面のOはタップでオンとオフを切り替えます。USBペダルは踏んでいる間だけOを有効にします。画面のOがオンの場合は、ペダルを離してもオンのままです。</p>
+      </section>
+      <a class="reference-link" href="https://reiji-lab.org/workshops/20261222/tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener noreferrer">技術説明資料（PDF・別タブで開く） ↗</a>
+    </div>
+    <div id="credits-content">
+      <section class="credits-section">
+        <p class="credits-role">研究・設計 / Research &amp; Design</p>
+        <h3>Reiji</h3>
+        <a href="https://reiji-lab.org/" target="_blank" rel="noopener noreferrer">reiji-lab.org ↗</a>
+      </section>
+      <section class="credits-section">
+        <p class="credits-role">協力・技術支援 / Cooperation &amp; Technical Support</p>
+        <h3>田中 佐</h3>
+        <p>田中正平博士ご令孫・理学博士</p>
+        <p>EORC初代センター長（現JAXA地球観測研究センター）</p>
+        <a href="https://www.satnavi.jaxa.jp/ja/news/2026/02/16/11930/index.html" target="_blank" rel="noopener noreferrer">JAXA公式インタビュー ↗</a>
+      </section>
+      <section class="credits-section credits-development">
+        <p class="credits-role">Development</p>
+        <p>Developed with <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> by <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a></p>
+      </section>
+    </div>
   </dialog>
-  <div class="portrait-hint" aria-hidden="true"><span class="rotate-glyph">↻</span><strong>iPadを横向きにしてください</strong><span>12.9インチ・ランドスケープ表示用</span></div>
+
 </body>
 </html>

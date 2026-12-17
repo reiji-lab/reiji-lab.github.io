@@ -272,8 +272,8 @@
     const semitone=edo?Number(id.slice(4)):null;
     const {oct,key}=edo?{oct:null,key:null}:noteFromId(id);
     el('note-status').textContent=edo
-      ? `${equalName(semitone)} · 12平均律 · 基準主音から ${equalCents(semitone)} · ${freq.toFixed(3)} Hz`
-      : `${nameFor(oct,key)} · ${TONICS[state.tonic][0]} ${minorMode()?'短調':'長調'} · 比率 ${ratioFor(key)} · ${freq.toFixed(3)} Hz`;
+      ? `${equalName(semitone)} · 12平均律 · 基準主音から ${equalCents(semitone)} · 計算値 ${freq.toFixed(3)} Hz`
+      : `${nameFor(oct,key)} · ${TONICS[state.tonic][0]} ${minorMode()?'短調':'長調'} · モデル比率 ${ratioFor(key)} · 計算値 ${freq.toFixed(3)} Hz`;
   }
   // ペダルによる実効O変更時のみ、鳴っている音を同一時刻で再調律する。
   // オシレータ・ゲイン・押鍵情報は保持し、再アタックやグライドを加えない。
@@ -499,14 +499,14 @@
     if(state.equal){
       const nearest=((equalTonicSemitones()%12)+12)%12;
       el('mode-label').textContent=`${CHROMATIC_GERMAN[nearest]} · 12平均律`;
-      el('tuning-value').textContent='C基準 261.625565Hz · 100¢刻み';
-      el('mode-description').textContent='12平均律：12音の移調（100¢刻み） · P/Oは純正調専用';
+      el('tuning-value').textContent='半音間隔 100¢';
+      el('mode-description').textContent='12平均律 · 12音から選択 · 鍵盤の数値は主音からのセント値 · P/Oは純正調専用';
       el('keyboard-mode-caption').textContent='12-TONE EQUAL TEMPERAMENT · 46 KEYS';
       el('instrument').setAttribute('aria-label','12平均律・白鍵27本・46鍵');
     }else{
       el('mode-label').textContent=`${tonicName} ${minorMode()?'短調':'長調'}`;
-      el('tuning-value').textContent=`固定基準比 ${TONICS[state.tonic][1]}`;
-      el('mode-description').textContent='18の固定調名から選択 · 調名を押すと移調 · 鍵盤の比率は調の主音基準';
+      el('tuning-value').textContent=`主音比（対モデル基準C） ${TONICS[state.tonic][1]}`;
+      el('mode-description').textContent='純正調 · 18調から選択 · 鍵盤の分数は選択した主音を基準とするモデル上の比率';
       el('keyboard-mode-caption').textContent='JUST INTONATION · EXTENDED 80 KEYS';
       el('instrument').setAttribute('aria-label','純正調・白鍵27本・80鍵');
     }
@@ -600,13 +600,20 @@
     area.addEventListener('pointercancel',up);
     area.addEventListener('lostpointercapture',up);
   }
-  // Credits閲覧時は演奏入力を解除し、閉じた後に通常の演奏へ戻る。
+  // どちらの説明も同じダイアログを使い、従来の全消音・ペダル入力制御を共有する。
   const creditsDialog=el('credits-dialog');
-  el('credits-open').addEventListener('click',()=>{
+  function openInfo(showUsage){
     if(creditsDialog.open)return;
     resetOnFocusLoss();
+    el('credits-title').textContent=showUsage?'ご利用にあたって':'Credits';
+    el('usage-content').hidden=!showUsage;
+    el('credits-content').hidden=showUsage;
+    creditsDialog.classList.toggle('show-usage',showUsage);
     creditsDialog.showModal();
-  });
+    creditsDialog.scrollTop=0;
+  }
+  el('usage-open').addEventListener('click',()=>openInfo(true));
+  el('credits-open').addEventListener('click',()=>openInfo(false));
   el('credits-close').addEventListener('click',()=>creditsDialog.close());
   creditsDialog.addEventListener('click',e=>{
     if(e.target!==creditsDialog)return;

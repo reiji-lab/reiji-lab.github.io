@@ -128,3 +128,51 @@ html, body, .app, .keyboard { touch-action: none; -webkit-user-select: none; use
 .credits-development{font-size:12px;}
 
 .credits-development a{display:inline;margin-top:0;}
+
+/* v18-ui1　説明は既存のヘッダー・移調欄・フッターに収める。 */
+.heading{align-items:center;flex-wrap:nowrap}
+.model-tag{flex:none;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.045em;color:#f4da9e;border:1px solid #e5bd6980;border-radius:5px;padding:3px 8px;white-space:nowrap}
+.model-c{margin-left:auto;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:#f3dfaf}
+.keyboard-foot-right{gap:16px}
+.keyboard-foot-right button{min-height:30px}
+#usage-open{color:#f5dfad;font-size:12px}
+.credits-dialog.show-usage{width:min(716px,calc(100% - 32px));padding:0 26px 22px;line-height:1.75;font-size:14px}
+.show-usage .credits-head{position:sticky;top:0;background:#20483e;padding:16px 0 12px;border-bottom:1px solid #72988266;z-index:1}
+.show-usage h2{font-size:20px}
+#usage-content p{margin:12px 0 0}
+.usage-controls{margin-top:16px;border-top:1px solid #72988266;padding-top:14px;font-size:13px;color:#deece0}
+.usage-controls h3{font-size:15px;color:#f3dfaf;margin:0}
+#usage-content .usage-controls p{margin-top:6px}
+.reference-link{display:inline-block;color:#c0e5ce;text-underline-offset:4px;padding:10px 0 4px;margin-top:6px}
+@media(max-width:1199px){
+  .heading .eyebrow{display:none}
+}
+@media(max-width:960px){
+  .controls,.controls-right,.controls-left{gap:4px}
+  .switch{min-width:54px;padding-inline:6px}
+  .switch-tuning{min-width:92px}
+  .switch-sustain{min-width:80px}
+  .octave-control button{padding-inline:6px}
+  .keyboard-foot-right .play-tip{display:none}
+  .heading{gap:7px}
+  .model-tag{font-size:11px;padding:3px 6px}
+}
+@media(max-width:820px){
+  .status{font-size:10px;gap:6px}
+  .enable-btn{padding-inline:8px}
+  .switch{min-width:44px;padding-inline:4px}
+  .switch-tuning{min-width:84px}
+  .tuning-info span{font-size:9px}
+  .octave-control button{font-size:11px}
+  .heading h1{font-size:17px}
+  .section-caption{gap:7px;font-size:10px}
+  .model-c{font-size:11px}
+}
+@media(max-height:690px) and (orientation:landscape){
+  .keyboard-foot-right button{min-height:22px}
+}
+@media(orientation:portrait) and (max-width:1080px){
+  .keyboard-foot-right .play-tip{display:none}
+  .portrait-hint{position:static;transform:none;padding:3px 6px;border:none;background:none}
+  .portrait-hint .rotate-glyph{font-size:15px}
+}
