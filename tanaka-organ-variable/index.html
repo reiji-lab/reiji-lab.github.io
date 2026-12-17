@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=contain">
+  <meta name="theme-color" content="#173c36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>田中正平博士 純正調オルガンシミュレーター｜基準周波数可変版（実験版）</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="head">
+      <div class="heading"><h1><span data-en="Shōhei Tanaka">田中正平博士</span> <span data-en="Just Intonation Organ Simulator">純正調オルガンシミュレーター</span></h1>
+        <div class="edition"><span data-en="Research model">研究用検証モデル</span><span class="model-tag" data-en="Variable Reference (Experimental)">基準周波数可変版（実験版）</span></div></div>
+      <div class="status"><span class="status-light" id="audio-light"></span><span id="audio-status">音声を有効にしてください</span><button type="button" id="sound-on" class="enable-btn" data-en="♪ Enable sound">♪ 音を有効にする</button>
+        <button id="language" type="button" lang="en" aria-label="Switch to English">EN</button></div>
+    </header>
+
+    <section class="tuning" aria-label="移調の選択" data-en-label="Tonic selection">
+      <div class="section-caption"><strong data-en="Transpose">移調</strong><span id="mode-description">純正調 · 18調から選択 · 鍵盤の分数は選択した主音を基準とするモデル上の比率</span><button id="pitch-open" type="button" class="model-c" aria-haspopup="dialog" aria-controls="pitch-dialog"><span data-en="Model C">モデル基準C</span> <b id="current-c">261.625565</b> Hz <span class="edit" data-en="Edit">変更</span></button></div>
+      <div class="tonic-grid" id="tonic-grid"></div>
+    </section>
+
+    <section class="controls" aria-label="演奏コントロール" data-en-label="Performance controls">
+      <div class="controls-left">
+        <button type="button" class="switch switch-tuning" id="toggle-tuning" aria-pressed="false" aria-label="12平均律に切り替える"><span class="tuning-switch-name">12平均律へ</span><span class="tuning-switch-sub">切り替え</span></button>
+        <button type="button" class="switch switch-p" id="toggle-p" aria-pressed="false">P <span data-en="Switch">切替</span></button>
+        <button type="button" class="switch switch-o" id="toggle-o" aria-pressed="false" aria-describedby="o-explanation" title="自然7度（7/4）の5-limit近似 · 画面タップで保持 / USBペダル（Bキー）は踏んでいる間のみ">O <span>7th</span></button>
+        <button type="button" class="switch switch-sustain" id="toggle-sustain" aria-pressed="false">SUSTAIN <span>OFF</span></button>
+        <button type="button" class="switch switch-panic" id="panic" data-en="All off">全消音</button>
+      </div>
+      <div class="controls-right">
+        <div class="octave-control" role="group" aria-label="オクターブの移動" data-en-label="Octave shift">
+          <button type="button" id="octave-down" aria-label="1オクターブ下へ" data-en-label="Down one octave">−1 oct</button>
+          <span id="octave-text">±0</span>
+          <button type="button" id="octave-up" aria-label="1オクターブ上へ" data-en-label="Up one octave">+1 oct</button>
+          <button type="button" id="octave-reset" aria-label="オクターブ移動をゼロに戻す" data-en-label="Reset octave shift">±0 oct</button>
+        </div>
+        <div class="tuning-info"><strong id="mode-label">C 長調</strong><span id="tuning-value">主音比（対モデル基準C） 1/1</span></div>
+      </div>
+    </section>
+
+    <section id="instrument" class="instrument" aria-label="純正調・白鍵27本・80鍵">
+      <div class="keyboard-heading"><span>−7 WHITE</span><span>LOWER OCTAVE</span><span>UPPER OCTAVE</span><span>+5 WHITE</span></div>
+      <label class="pan"><span data-en="Keyboard view">鍵盤の表示位置</span><input type="range" id="pan" min="0" max="100" value="30"></label>
+      <div class="key-window"><div id="keyboard" class="keyboard" role="group" aria-label="マルチタッチ演奏鍵盤" data-en-label="Multitouch keyboard"></div></div>
+      <div class="keyboard-foot"><span id="note-status">鍵盤に触れるか、マウスでクリックして演奏</span><span class="keyboard-foot-right"><a class="credits-link" id="standard" href="https://reiji-lab.org/tanaka-organ/" data-en="← Standard version">← 現行公開版へ</a>
+        <button type="button" class="credits-link" id="usage-open" aria-haspopup="dialog" aria-controls="credits-dialog" data-en="User notes">ご利用にあたって</button>
+        <button type="button" class="credits-link" id="credits-open" aria-haspopup="dialog">Credits</button></span></div>
+    </section>
+  </main>
+  <dialog id="pitch-dialog" class="credits-dialog" aria-labelledby="pitch-title">
+    <form id="pitch-form" novalidate autocomplete="off">
+      <div class="credits-head">
+        <h2 id="pitch-title" data-en="Model reference C">モデル基準Cの変更</h2>
+        <button class="credits-close" type="button" id="pitch-close" aria-label="閉じる" data-en-label="Close">×</button>
+      </div>
+      <p class="applied"><span data-en="Applied">適用中</span>　<strong id="active-c"></strong> Hz</p>
+      <label for="pitch" data-en="Reference C in Hz">基準Cの周波数（Hz）</label>
+      <input id="pitch" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required aria-describedby="pitch-range pitch-error">
+      <p id="pitch-range" data-en="220–400 Hz · Up to 6 decimal places">220〜400 Hz・小数点以下6桁まで</p>
+      <p id="pitch-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="pitch-reset" type="button" data-en="Reset to 261.625565 Hz">初期値 261.625565 Hz に戻す</button>
+        <button id="pitch-apply" type="submit" data-en="Apply">適用</button>
+      </div>
+      <p class="compare" data-en="Just intonation and 12-tone equal temperament share the same C. In other keys their tonics can differ. The lattice and interval ratios stay fixed.">純正調と12平均律で同じ基準Cを使います。移調先の主音の周波数は音律によって異なる場合があります。格子構造と音程比は変わりません。</p>
+      <p data-en="Opening this panel silences all notes and releases the pedal. Apply and Reset also turn off sustain. Reloading restores the default.">設定を開くと全消音し、ペダルの一時入力を解除します。適用・初期値へのリセットでSUSTAINもオフになります。再読み込みで初期値に戻ります。</p>
+    </form>
+  </dialog>
+  <dialog id="credits-dialog" class="credits-dialog" aria-labelledby="credits-title">
+    <div class="credits-head"><h2 id="credits-title">Credits</h2><button type="button" id="credits-close" class="credits-close" aria-label="閉じる" data-en-label="Close" autofocus>×</button></div>
+    <div id="usage-content" hidden>
+      <p data-en="This research model explores pitch relationships and transposition through performance and calculation. It draws on documents about Shōhei Tanaka’s just intonation organ and guidance from Dr. 田中 佐.">本シミュレーターは、田中正平博士の純正調オルガンに関する資料および田中佐博士からのご教示をもとに、音程構造や移調原理を数理的に考察し、演奏を通じて検証するために制作した研究用モデルです。</p>
+      <p data-en="The choice of reference pitch, interpretation of the markings, placement on the Euler lattice, transposition and interval switches involve hypotheses and estimates.">基準音の選択、調表示板の記号の解釈、オイラー格子上の音程配置、移調および音程切替の計算規則には、研究上の仮説や推定が含まれています。</p>
+      <p data-en="This experiment varies only the reference C of model v18 (default 261.625565 Hz). Just intonation uses 5-limit ratios.">実験版では、数理モデル v18 の基準C（初期値 261.625565 Hz）だけを変更できます。純正調は5-limitの音程比を使用します。</p>
+      <p data-en="Reference pitch and lattice structure are separate research questions. The lattice is unchanged. The historical reference frequency and lattice origin are undetermined.">基準周波数と格子構造の変更は別の研究課題です。本版は格子構造を変えていません。田中正平博士の設計上の基準周波数と格子上の基準点は未確定です。</p>
+      <p data-en="The frequencies shown are calculated, not measurements. The model does not establish the original pitches, tuning or historical design intent.">表示される周波数は本モデルの計算値であり、実機の測定値ではありません。また、実機の音程構造、調律状態および歴史的な設計意図の完全な再現を保証するものではありません。</p>
+      <p data-en="Web Audio synthesizes the sound. No recordings of the instrument are used.">音色はWeb Audioによる合成音であり、実機の録音音源は使用していません。</p>
+      <p data-en="Comparison with the instrument and verification of historical specifications and hypotheses remain future work.">実機との照合や歴史的な設計仕様・仮説の検証は今後の研究課題です。</p>
+      <section class="usage-controls">
+        <h3 data-en="Intervals and the O switch">音程表示とO切替</h3>
+        <p data-en="In just intonation, key labels show ratios to the selected tonic. The status line shows the key ratio before octave shifts. Note names are model labels. ≈ denotes an approximate name.">純正調の鍵盤の分数は、選んだ調の主音からの比率です。発音情報欄では、オクターブの違いを反映する前の鍵盤比を示します。音名も本モデルの表記で、≈ は近似音名を示します。</p>
+        <p id="o-explanation" data-en="O (7th) approximates the harmonic seventh using 5-limit intervals. It does not produce an exact 7/4.">O（7th）は、自然7度（7/4）に近い音程を5-limitの音程比で作るための切替です。厳密な7/4にはなりません。</p>
+        <p data-en="Tap O to latch it. A USB pedal activates O while held. If O is latched, releasing the pedal leaves it on.">画面のOはタップでオンとオフを切り替えます。USBペダルは踏んでいる間だけOを有効にします。画面のOがオンの場合は、ペダルを離してもオンのままです。</p>
+      </section>
+      <a class="reference-link" href="https://reiji-lab.org/workshops/20261222/tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener noreferrer" data-en="Standard version technical reference (Japanese PDF, new tab) ↗">現行公開版の技術説明資料（PDF・別タブで開く） ↗</a>
+    </div>
+    <div id="credits-content">
+      <section class="credits-section">
+        <p class="credits-role">研究・設計 / Research &amp; Design</p>
+        <h3>Reiji</h3>
+        <a href="https://reiji-lab.org/" target="_blank" rel="noopener noreferrer">reiji-lab.org ↗</a>
+      </section>
+      <section class="credits-section">
+        <p class="credits-role">協力・技術支援 / Cooperation &amp; Technical Support</p>
+        <h3>田中 佐</h3>
+        <p data-en="Grandson of Shōhei Tanaka · Doctor of Science">田中正平博士ご令孫・理学博士</p>
+        <p data-en="First director of EORC (now JAXA Earth Observation Research Center)">EORC初代センター長（現JAXA地球観測研究センター）</p>
+        <a href="https://www.satnavi.jaxa.jp/ja/news/2026/02/16/11930/index.html" target="_blank" rel="noopener noreferrer" data-en="JAXA interview (Japanese) ↗">JAXA公式インタビュー ↗</a>
+      </section>
+      <section class="credits-section credits-development">
+        <p class="credits-role">Development</p>
+        <p>Developed with <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> by <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a></p>
+      </section>
+    </div>
+  </dialog>
+
+</body>
+</html>
