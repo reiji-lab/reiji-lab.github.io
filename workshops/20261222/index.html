@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料、田中正平博士純正調オルガンシミュレーター、技術説明資料、演奏動画のご案内。">
+<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料、田中正平博士純正調オルガンシミュレーター（研究用検証モデル）、技術説明資料、演奏動画のご案内。">
 <title>国立音楽大学ワークショップ｜田中正平博士純正調オルガンシミュレーター</title>
 <link rel="stylesheet" href="../../css/reset.css">
 <link rel="stylesheet" href="../../css/style_pc.css" media="screen and (min-width: 1025px)">
@@ -108,9 +108,9 @@
   </div>
   <section id="main_contents" class="ws-article" aria-label="ワークショップ資料">
 <p class="p-overview_txt">
-田中正平博士の純正調オルガンについて、鍵盤配置、移調機構、膝板操作による音程変化を資料から読み解き、ブラウザ上で演奏・検証できるシミュレーターを開発しました。<br>
+本シミュレーターは、田中正平博士の純正調オルガンに関する資料と田中佐博士のご教示をもとに、音程構造や移調の仕組みを演奏と計算で確かめるための<strong>研究用検証モデル</strong>です。<br>
 <br>
-現在のシミュレーターでは、数理的に算出した音程比に基づいて音を合成しています。実機の各音の周波数との照合は今後の課題です。<br>
+基準音の選択、調表示板の記号の解釈、オイラー格子上の音程配置、移調や音程切替の計算規則には、仮説や推定が含まれます。画面の周波数はモデルの計算値です。実機の各音との照合は今後の課題です。<br>
 <br>
 本ページでは、ワークショップの発表資料、シミュレーター、演奏動画、技術説明資料を公開しています。
 </p>
@@ -122,7 +122,7 @@
         </figure>
         <div class="ws-description">
           <p class="p-def_txt">田中正平博士の純正調オルガンとの接点から、実機の構造や移調機構の考察、シミュレーターの開発、今後の課題までをまとめた資料です。</p>
-          <p class="ws-note">PDF / 全14ページ / 約4.8 MB</p>
+          <p class="ws-note">PDF / 全14ページ / 約5.4 MB</p>
           <div class="ws-action"><a class="ws-open" href="20261222-workshop.pdf" target="_blank" rel="noopener">発表資料を見る <span aria-hidden="true">↗</span></a><a class="ws-download" href="20261222-workshop.pdf" download>PDFをダウンロード</a></div>
         </div>
       </div>
@@ -131,21 +131,22 @@
       <h2 class="p-wide_ttl" id="simulator"><span>純正調オルガンシミュレーター</span></h2>
       <div class="ws-material">
         <figure class="p-img_mod ws-figure">
-          <a class="p-img_wrap ws-preview" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener" aria-label="シミュレーターを別タブで開く"><img class="contents_img" src="simulator.webp" width="1200" height="577" alt="純正調オルガンシミュレーターの演奏画面" decoding="async"></a>
+          <a class="p-img_wrap ws-preview" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener" aria-label="シミュレーターを別タブで開く"><img class="contents_img" src="simulator.webp" width="1200" height="577" alt="純正調オルガンシミュレーター（研究用検証モデル）で基準Cを発音した画面" decoding="async"></a>
         </figure>
         <div class="ws-description">
-          <p class="p-def_txt">移調、純正調と12平均律の切替、実機の膝板に対応した音程切替などを備えたWebアプリケーションです。</p>
+          <p class="p-def_txt">Web版では基準Cを261.625565 Hzに設定し、純正調には5-limitの固定比率を使っています。移調や、膝板を参考にした音程切替を試し、12平均律との響きの違いを聴き比べられます。</p>
           <div class="ws-action"><a class="ws-open" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener">シミュレーターを開く <span aria-hidden="true">↗</span></a><span class="ws-note">Webアプリケーション / 別タブで開く</span></div>
         </div>
       </div>
       <details class="ws-dflat" id="d-flat">
         <summary><span>鍵盤のCと調表示板の<wbr><span class="ws-dflat-key">「Cオーバー」</span></span></summary>
         <div class="ws-dflat-body">
-          <p>鍵盤のCの位置で鳴る音は、調表示板の<span class="ws-dflat-key">「<span class="ws-c-over">C</span>」（Cオーバー）</span>と同じなのか。それとも、調表示板の表記に誤りがあり、すべてCを基準にしているのか。実機の資料を読んだときの疑問です。</p>
+          <p>鍵盤のCと、調表示板の<span class="ws-dflat-key">「<span class="ws-c-over">C</span>」（Cオーバー）</span>は、どのような関係にあるのでしょうか。記号の意味や実機の音高との対応は未確定です。表記を誤りと判断できる根拠も確認できていません。</p>
           <a class="ws-dflat-link" href="20261222-workshop.pdf#page=8" target="_blank" rel="noopener">発表資料 07「実機の移調機構に関する考察」（PDF 8ページ）<span class="visually-hidden">を別タブで開く</span><span aria-hidden="true"> ↗</span></a>
           <h3>二つのレ♭（D♭）を聴き比べる</h3>
+          <p>ここでは、現行モデルで採用した二つの音程比を比較します。この比較は、実機の音程配置や「Cオーバー」の意味を立証するものではありません。</p>
           <p>「音を有効にする」を押し、初期設定（純正調、オクターブ <span class="ws-dflat-key">+0</span>、P・Oともにオフ）で始めます。</p>
-          <table aria-label="二つのレ♭の弾き方と基準のドに対する周波数比">
+          <table aria-label="二つのレ♭の弾き方とモデルの基準Cに対する周波数比">
             <thead>
               <tr><th scope="col">弾き方</th><th scope="col">基準Cとの比</th></tr>
             </thead>
@@ -160,7 +161,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="ws-dflat-note">鍵盤に表示される比は、選んだ調の主音を基準にしています。表の右列は、どちらもド（C）を基準にした比です。</p>
+          <p class="ws-dflat-note">鍵盤に表示される比は、選んだ調の主音を基準にしています。表の右列は、どちらもモデルの基準Cに対する比です。</p>
           <p>②のレ♭は①より約21.51セント高くなります。この音程差を<strong>シントニック・コンマ</strong>と呼び、周波数比で表すと <span class="ws-dflat-key">81/80</span> です。</p>
         </div>
       </details>
@@ -198,11 +199,11 @@
       <h2 class="p-wide_ttl" id="technical-reference"><span>技術説明資料</span></h2>
       <div class="ws-material">
         <figure class="p-img_mod ws-figure">
-          <a class="p-img_wrap ws-preview" href="tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener" aria-label="技術説明資料PDFを別タブで開く"><img class="contents_img" src="technical-cover.webp" width="1200" height="849" alt="技術説明資料の表紙" loading="lazy" decoding="async"></a>
+          <a class="p-img_wrap ws-preview" href="tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener" aria-label="技術説明資料PDFを別タブで開く"><img class="contents_img" src="technical-cover.webp" width="1200" height="849" alt="技術説明資料の表紙（Web版 v18-ui1）" loading="lazy" decoding="async"></a>
         </figure>
         <div class="ws-description">
-          <p class="p-def_txt">純正調オルガンシミュレーターの移調・短調変換の計算方法、音程切替、自然7度の近似、足ペダルによる操作、音源生成および数理的な検証についてまとめた技術資料です。</p>
-          <p class="ws-note">PDF / 全19ページ / 2026年12月13日改訂版（Web版 v18）</p>
+          <p class="p-def_txt">移調・短調変換、音程切替、自然7度の近似、足ペダル操作、音源生成の仕組みを解説します。28,800件の検査では、モデル内部の周波数と音程比が所定の条件を満たすことを確認しました。実機の測定値との比較は含みません。</p>
+          <p class="ws-note">PDF / 全19ページ / 2026年12月18日改訂版（Web版 v18-ui1・数理モデル v18）</p>
           <div class="ws-action"><a class="ws-open" href="tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener">技術説明資料を見る <span aria-hidden="true">↗</span></a><a class="ws-download" href="tanaka-organ_technical-reference_20261213.pdf" download>PDFをダウンロード</a></div>
         </div>
       </div>
