@@ -19,6 +19,10 @@
 .workshop-page .ws-video .ws-preview:hover .ws-play {background:#14798b;}
 .workshop-page .ws-video-title {font-size:1.05em;line-height:1.55;margin:0 0 .65em;font-weight:700;word-break:normal;}
 
+.workshop-page .ws-test-version {margin-top:.8em;padding-top:.4em;border-top:1px solid #c9dadd;}
+.workshop-page .ws-test-version .ws-download {font-weight:700;line-height:1.6;color:#105e6d;}
+.workshop-page .ws-test-version .ws-note {word-break:normal;line-height:1.75;}
+
 /* Listening guide in the simulator section. */
 .workshop-page .ws-dflat {
   margin-top:1.2em;
@@ -134,8 +138,12 @@
           <a class="p-img_wrap ws-preview" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener" aria-label="シミュレーターを別タブで開く"><img class="contents_img" src="simulator.webp" width="1200" height="577" alt="純正調オルガンシミュレーター（研究用検証モデル）で基準Cを発音した画面" decoding="async"></a>
         </figure>
         <div class="ws-description">
-          <p class="p-def_txt">Web版では基準Cを261.625565 Hzに設定し、純正調には5-limitの固定比率を使っています。移調や、膝板を参考にした音程切替を試し、12平均律との響きの違いを聴き比べられます。</p>
+          <p class="p-def_txt">通常版では基準Cを261.625565 Hzに設定し、純正調には5-limitの固定比率を使っています。移調や、膝板を参考にした音程切替を試し、12平均律との響きの違いを聴き比べられます。</p>
           <div class="ws-action"><a class="ws-open" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener">シミュレーターを開く <span aria-hidden="true">↗</span></a><span class="ws-note">Webアプリケーション / 別タブで開く</span></div>
+          <div class="ws-test-version">
+            <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-variable/" target="_blank" rel="noopener">基準周波数可変版（テスト版）を開く<span class="visually-hidden">（別タブ）</span><span aria-hidden="true"> ↗</span></a>
+            <p class="ws-note">通常版の音程比と格子構造を保ったまま、基準Cの周波数を220〜400&nbsp;Hzの範囲で変えて、響きを聴き比べられます。実機の設計上の基準周波数は未確定です。</p>
+          </div>
         </div>
       </div>
       <details class="ws-dflat" id="d-flat">
