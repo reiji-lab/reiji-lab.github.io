@@ -432,3 +432,38 @@ html, body, .app, .keyboard { touch-action: none; -webkit-user-select: none; use
  #note-status{min-height:2.6em}
  .instrument{min-height:200px}
 }
+
+/* v18-exp2 · two views of the same reference pitch. */
+#pitch-a-open{margin-left:0}
+.model-c{flex:none}
+.model-c b{padding-left:0}
+.model-c .pitch-kind{color:#f5dfad}
+#pitch-dialog .applied{display:flex;flex-wrap:wrap;gap:2px 12px;margin:7px 0 14px}
+#pitch-dialog .applied strong{white-space:nowrap;font-size:14px}
+#pitch-dialog #pitch-preview{font-size:16px;line-height:1.4;color:#f5dfad;font-variant-numeric:tabular-nums;margin:0}
+#pitch-dialog #pitch-range{margin-block:5px}
+#pitch-dialog .actions{margin-top:12px}
+#pitch-reset{padding:6px 12px}
+@media(max-width:1040px){
+ .section-caption{gap:6px}
+ .model-c{padding-inline:6px}
+ .model-c .edit{padding-inline:5px 0}
+}
+@media(max-width:600px){
+ .section-caption{gap:4px}
+ .model-c{padding-inline:5px;font-size:11px}
+ .model-c b{font-size:12px;letter-spacing:0}
+ .model-c .edit{padding-left:4px;margin-left:4px;font-size:10px}
+ .pitch-kind{display:none}
+ #pitch-dialog .applied{gap:2px 10px}
+ #pitch-dialog .applied strong{font-size:13px}
+ #pitch-dialog .applied span{width:100%}
+}
+@media(max-width:460px){
+ .section-caption>strong{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .model-c{flex:1;min-width:0;min-height:36px;padding-inline:1px}
+}
+@media(max-width:359px){
+ .model-c,.model-c b{font-size:11px}
+ .model-c .edit{margin-left:2px;padding-left:2px}
+}

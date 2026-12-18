@@ -21,7 +21,10 @@
     </header>
 
     <section class="tuning" aria-label="移調の選択" data-en-label="Tonic selection">
-      <div class="section-caption"><strong data-en="Transpose">移調</strong><span id="mode-description">純正調 · 18調から選択 · 鍵盤の分数は選択した主音を基準とするモデル上の比率</span><button id="pitch-open" type="button" class="model-c" aria-haspopup="dialog" aria-controls="pitch-dialog"><span data-en="Model C">モデル基準C</span> <b id="current-c">261.625565</b> Hz <span class="edit" data-en="Edit">変更</span></button></div>
+      <div class="section-caption"><strong data-en="Transpose">移調</strong><span id="mode-description">純正調 · 18調から選択 · 鍵盤の分数は選択した主音を基準とするモデル上の比率</span>
+        <button id="pitch-open" type="button" class="model-c" aria-haspopup="dialog" aria-controls="pitch-dialog"><span class="pitch-kind" data-en="Ref.">基準</span> C₀ <span id="approx-c"></span><b id="current-c"></b> Hz<span class="edit" data-en="Edit">変更</span></button>
+        <button id="pitch-a-open" type="button" class="model-c" aria-haspopup="dialog" aria-controls="pitch-dialog"><span class="pitch-kind" data-en="JI">純正調</span> A₋₁ <span id="approx-a"></span><b id="current-a"></b> Hz<span class="edit" data-en="Edit">変更</span></button>
+      </div>
       <div class="tonic-grid" id="tonic-grid"></div>
     </section>
 
@@ -56,19 +59,21 @@
   <dialog id="pitch-dialog" class="credits-dialog" aria-labelledby="pitch-title">
     <form id="pitch-form" novalidate autocomplete="off">
       <div class="credits-head">
-        <h2 id="pitch-title" data-en="Model reference C">モデル基準Cの変更</h2>
+        <h2 id="pitch-title"></h2>
         <button class="credits-close" type="button" id="pitch-close" aria-label="閉じる" data-en-label="Close">×</button>
       </div>
-      <p class="applied"><span data-en="Applied">適用中</span>　<strong id="active-c"></strong> Hz</p>
-      <label for="pitch" data-en="Reference C in Hz">基準Cの周波数（Hz）</label>
+      <p class="applied"><span data-en="Applied">適用中</span>　<strong id="active-c"></strong>　<strong id="active-a"></strong></p>
+      <label for="pitch" id="pitch-label"></label>
       <input id="pitch" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required aria-describedby="pitch-range pitch-error">
-      <p id="pitch-range" data-en="220–400 Hz · Up to 6 decimal places">220〜400 Hz・小数点以下6桁まで</p>
+      <p id="pitch-range"></p>
+      <p id="pitch-preview" aria-live="polite"></p>
       <p id="pitch-error" role="alert" hidden></p>
       <div class="actions">
-        <button id="pitch-reset" type="button" data-en="Reset to 261.625565 Hz">初期値 261.625565 Hz に戻す</button>
+        <button id="pitch-reset" type="button" data-en="Reset both">両方を初期値に戻す</button>
         <button id="pitch-apply" type="submit" data-en="Apply">適用</button>
       </div>
-      <p class="compare" data-en="Just intonation and 12-tone equal temperament share the same C. In other keys their tonics can differ. The lattice and interval ratios stay fixed.">純正調と12平均律で同じ基準Cを使います。移調先の主音の周波数は音律によって異なる場合があります。格子構造と音程比は変わりません。</p>
+      <p class="compare" data-en="A₋₁ is a lattice point in this just intonation model, at 5/3 of C₀. It is distinct from A4 in 12-tone equal temperament. ≈ marks a rounded display.">A₋₁は現行の純正調モデル上の格子点で、周波数はC₀の5/3倍です。12平均律のA4とは異なります。≈ は表示上の近似値です。</p>
+      <p data-en="Both tunings share C₀. Transposed tonics may differ. The lattice and interval ratios stay fixed.">両音律で同じ基準C₀を使います。移調先の主音の周波数は音律によって異なる場合があります。格子構造と音程比は変わりません。</p>
       <p data-en="Opening this panel silences all notes and releases the pedal. Apply and Reset also turn off sustain. Reloading restores the default.">設定を開くと全消音し、ペダルの一時入力を解除します。適用・初期値へのリセットでSUSTAINもオフになります。再読み込みで初期値に戻ります。</p>
     </form>
   </dialog>
@@ -77,7 +82,7 @@
     <div id="usage-content" hidden>
       <p data-en="This research model explores pitch relationships and transposition through performance and calculation. It draws on documents about Shōhei Tanaka’s just intonation organ and guidance from Dr. 田中 佐.">本シミュレーターは、田中正平博士の純正調オルガンに関する資料および田中佐博士からのご教示をもとに、音程構造や移調原理を数理的に考察し、演奏を通じて検証するために制作した研究用モデルです。</p>
       <p data-en="The choice of reference pitch, interpretation of the markings, placement on the Euler lattice, transposition and interval switches involve hypotheses and estimates.">基準音の選択、調表示板の記号の解釈、オイラー格子上の音程配置、移調および音程切替の計算規則には、研究上の仮説や推定が含まれています。</p>
-      <p data-en="This experiment varies only the reference C of model v18 (default 261.625565 Hz). Just intonation uses 5-limit ratios.">実験版では、数理モデル v18 の基準C（初期値 261.625565 Hz）だけを変更できます。純正調は5-limitの音程比を使用します。</p>
+      <p data-en="Set the single reference of model v18 via C₀ (default 261.625565 Hz) or A₋₁. A₋₁ is a 5-limit just intonation lattice point at 5/3 of C₀, distinct from A4 in 12-tone equal temperament. Both tunings share C₀.">実験版では、数理モデル v18 の基準周波数をC₀（初期値 261.625565 Hz）とA₋₁のどちらからでも設定できます。A₋₁は5-limit純正調モデルの格子点で、周波数はC₀の5/3倍です。12平均律のA4とは異なります。両音律で同じC₀を使います。</p>
       <p data-en="Reference pitch and lattice structure are separate research questions. The lattice is unchanged. The historical reference frequency and lattice origin are undetermined.">基準周波数と格子構造の変更は別の研究課題です。本版は格子構造を変えていません。田中正平博士の設計上の基準周波数と格子上の基準点は未確定です。</p>
       <p data-en="The frequencies shown are calculated, not measurements. The model does not establish the original pitches, tuning or historical design intent.">表示される周波数は本モデルの計算値であり、実機の測定値ではありません。また、実機の音程構造、調律状態および歴史的な設計意図の完全な再現を保証するものではありません。</p>
       <p data-en="Web Audio synthesizes the sound. No recordings of the instrument are used.">音色はWeb Audioによる合成音であり、実機の録音音源は使用していません。</p>

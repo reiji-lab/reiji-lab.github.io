@@ -624,35 +624,75 @@
     el('pitch-error').hidden=!message;
     pitch.setAttribute('aria-invalid',String(!!message));
   }
+  // The sole tuning state is referenceC. The A₋₁ lattice point is independent
+  // of the selected tonic, octave shift and tuning mode (including 12-TET).
+  const latticeA = c => c * 5 / 3;
+  const shown = n => String(Number(n.toFixed(6)));
+  const approx = n => Math.abs(n - Number(shown(n))) > 1e-10;
+  const reading = (name,n) => name + (approx(n) ? ' ≈ ' : ' = ') + shown(n) + ' Hz';
+  let editingA = false;
+  let pitchEdited = false;
+  function showReferences(){
+    const a=latticeA(referenceC);
+    el('current-c').textContent=shown(referenceC);
+    el('current-a').textContent=shown(a);
+    el('approx-c').textContent=approx(referenceC)?'≈':'';
+    el('approx-a').textContent=approx(a)?'≈':'';
+    el('active-c').textContent=reading('C₀',referenceC);
+    el('active-a').textContent=reading('A₋₁',a);
+  }
+  showReferences();
   function applyC(value){
     if(!fitsAudio(value)){setError(bandError());return;}
     resetOnFocusLoss();
     changeSustain(false);
     referenceC=value;
-    el('current-c').textContent=String(value);
+    showReferences();
     pitchDialog.close();
   }
-  el('pitch-open').addEventListener('click',()=>{
-    resetOnFocusLoss();
-    pitch.value=String(referenceC);
-    el('active-c').textContent=pitch.value;
+  function candidateC(){
+    const str=pitch.value.trim().replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
+    if(!/^[0-9]{3}(?:\.[0-9]{1,6})?$/.test(str))return null;
+    const value=Number(str);
+    // A rounded readout is never fed back as an edit. This also covers the
+    // repeating upper endpoint A₋₁ = 2000/3 at C₀ = 400.
+    if(!pitchEdited && value===Number(shown(editingA?latticeA(referenceC):referenceC)))return referenceC;
+    // Convert decimal microhertz through exact integers before a single division.
+    const [whole,frac='']=str.split('.');
+    const c=editingA ? Number(whole+frac.padEnd(6,'0'))*3/5e6 : value;
+    return c>=220 && c<=400 ? c : null;
+  }
+  function previewPitch(){
     setError();
+    const c=candidateC();
+    el('pitch-preview').textContent=c===null?'—':editingA?reading('C₀',c):reading('A₋₁',latticeA(c));
+  }
+  function openPitch(asA){
+    resetOnFocusLoss();
+    editingA=asA;
+    pitchEdited=false;
+    el('pitch-title').textContent=asA?text('純正調 A₋₁の変更','Edit JI A₋₁'):text('基準C₀の変更','Edit reference C₀');
+    el('pitch-label').textContent=(asA?'A₋₁':'C₀')+text('の周波数（Hz）',' frequency (Hz)');
+    el('pitch-range').textContent=text('入力範囲 ','Input ')+(asA?'366.666667–666.666666':'220–400')+text(' Hz・小数点以下6桁まで',' Hz · Up to 6 decimal places');
+    pitch.value=shown(asA?latticeA(referenceC):referenceC);
+    previewPitch();
     pitchDialog.showModal();
     pitchDialog.scrollTop=0;
     pitch.focus();
     pitch.select();
-  });
-  pitch.addEventListener('input',()=>setError());
+  }
+  el('pitch-open').addEventListener('click',()=>openPitch(false));
+  el('pitch-a-open').addEventListener('click',()=>openPitch(true));
+  pitch.addEventListener('input',()=>{pitchEdited=true;previewPitch();});
   el('pitch-form').addEventListener('submit',event=>{
     event.preventDefault();
-    const str=pitch.value.trim().replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
-    const value=Number(str);
-    if(!/^[0-9]{3}(?:\.[0-9]{1,6})?$/.test(str) || !Number.isFinite(value) || value<220 || value>400){
-      setError(text('220〜400の数値を入力してください（例 261.625565）。','Enter 220 to 400 using a decimal point, e.g. 261.625565.'));
+    const c=candidateC();
+    if(c===null){
+      setError(text('上記の範囲で数値を入力してください。','Enter a number within the range above.'));
       pitch.focus();
       return;
     }
-    applyC(value);
+    applyC(c);
   });
   el('pitch-reset').addEventListener('click',()=>applyC(DEFAULT_C));
   el('pitch-close').addEventListener('click',()=>pitchDialog.close());
@@ -746,7 +786,7 @@
   }
   // 開発者向け読み取り専用の比率検査（演奏時には使用しない）
   window.TanakaInspect=Object.freeze({
-    referenceC:()=>referenceC,tonics:()=>TONICS.map(x=>({label:x[0],ratio:x[1],minor:x[2]})),
+    referenceC:()=>referenceC,latticeA:()=>latticeA(referenceC),tonics:()=>TONICS.map(x=>({label:x[0],ratio:x[1],minor:x[2]})),
     ratioFor:key=>ratioFor(key),displayedRatio:(oct,key)=>displayedRatio(oct,key),frequency:(oct,key)=>frequency(oct,key),
     state:()=>({...state,o:effectiveO(),oLatched:state.o,pedalHeld}),activeVoices:()=>voices.size,whiteCount:()=>el('keyboard').querySelectorAll('.white-key').length,
     noteCount:()=>el('keyboard').querySelectorAll('.play-key').length,
