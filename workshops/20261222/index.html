@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料、田中正平博士純正調オルガンシミュレーター（研究用検証モデル）、技術説明資料、演奏動画のご案内。">
+<meta name="description" content="2026年12月22日 国立音楽大学ワークショップの発表資料、田中正平博士純正調オルガンシミュレーター（研究用検証モデル）、技術説明資料、演奏動画、テスト版と小長谷禮司の手書き資料のご案内。">
 <title>国立音楽大学ワークショップ｜田中正平博士純正調オルガンシミュレーター</title>
 <link rel="stylesheet" href="../../css/reset.css">
 <link rel="stylesheet" href="../../css/style_pc.css" media="screen and (min-width: 1025px)">
@@ -86,6 +86,77 @@
   .workshop-page .ws-dflat-body tr > :last-child {width:6.5em;}
   .workshop-page .ws-dflat-body .ws-dflat-link {padding-block:.45em;margin-top:.45em;}
 }
+
+/* v18-exp3 and the two handwritten studies */
+.workshop-page .ws-exp3 {margin-top:1.15em;padding-top:.72em}
+.workshop-page .ws-exp3 .ws-download,
+.workshop-page .ws-study-link {
+  display:inline-block;min-height:44px;padding:.55em 0;color:#105e6d;
+  font:700 .85em/1.6 Verdana,sans-serif;text-decoration:underline;
+  text-underline-offset:.2em;word-break:normal;overflow-wrap:anywhere;
+}
+.workshop-page .ws-exp3 p {max-width:68em}
+.workshop-page .ws-exp3-nav {display:flex;flex-wrap:wrap;column-gap:1.6em;margin-top:.18em}
+.workshop-page .ws-exp3-nav .ws-download {font-size:.82em;font-weight:400}
+.workshop-page .ws-exp3 a:hover,.workshop-page .ws-study-link:hover {color:#14798b;opacity:1}
+.workshop-page .ws-exp3 .ws-nowrap {white-space:nowrap}
+.workshop-page .ws-studies {display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);margin-bottom:1em}
+.workshop-page .ws-study {display:flex;flex-direction:column;align-items:start;min-width:0}
+.workshop-page .ws-study + .ws-study {position:relative}
+.workshop-page .ws-study + .ws-study::before {
+  content:"";position:absolute;inset-block:.28em .55em;left:clamp(-36px,-2.5vw,-16px);
+  width:1px;background:#c9dadd;
+}
+.workshop-page .ws-study h3 {font:700 1.06em/1.55 Verdana,sans-serif;margin:0 0 .52em;word-break:normal}
+.workshop-page .ws-study h3 small {display:block;font:700 .75em/1.6 Verdana,sans-serif;letter-spacing:.08em;color:#116c7d;margin-bottom:.35em}
+.workshop-page .ws-study p {margin:0 0 .22em;line-height:1.85;font-size:.92em;word-break:normal}
+.workshop-page .ws-study-link {margin-top:auto;font-size:.83em}
+.workshop-page .ws-board {width:100%;margin:0 auto}
+.workshop-page .ws-board a {display:block;cursor:zoom-in}
+.workshop-page .ws-board a:hover,.workshop-page .ws-board img:hover {opacity:1}
+.workshop-page .ws-board img {display:block;width:100%;height:auto;max-height:none}
+.workshop-page .ws-board figcaption {padding-top:.65em;font-size:.82em;line-height:1.65;color:#555;text-align:center;word-break:normal}
+.workshop-page .ws-board-view:not([open]) {display:none}
+.workshop-page .ws-board-view[open] {
+  box-sizing:border-box;position:fixed;inset:0;width:min(96vw,1880px);height:95vh;height:95dvh;
+  max-width:none;max-height:none;padding:0;margin:auto;border:none;background:#1c2b2e;
+  color:#fff;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;
+}
+.workshop-page .ws-board-view::backdrop {background:rgba(10,20,24,.83)}
+html:has(.ws-board-view[open]) {overflow:hidden}
+.workshop-page .ws-board-toolbar {display:flex;align-items:center;flex:none;gap:.5em;padding:.55em 1em;font:700 16px/1.45 Verdana,sans-serif}
+.workshop-page .ws-board-toolbar strong {margin-right:auto;word-break:normal}
+.workshop-page .ws-board-toolbar button {
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:44px;min-height:44px;
+  padding:0 .8em;border-radius:3px;border:1px solid #98b7bd;color:#fff;background:transparent;
+  font:700 15px/1.2 Verdana,sans-serif;cursor:pointer;
+}
+.workshop-page .ws-board-toolbar button:focus-visible {outline:3px solid #84e3f1;outline-offset:2px}
+.workshop-page .ws-board-toolbar button:hover {background:#32535b}
+.workshop-page .ws-board-toolbar button:disabled {opacity:.45;cursor:default}
+.workshop-page .ws-board-toolbar .ws-close {background:#fff;color:#164e58;border-color:white;margin-left:.5em}
+.workshop-page .ws-board-scroll {display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;background:#12191a}
+.workshop-page .ws-board-slice {margin:auto;flex:none;overflow:hidden}
+.workshop-page .ws-board-scroll img {display:block;width:100%;height:auto;max-width:none;max-height:none;user-select:none}
+@media screen and (max-width:760px) {
+  .workshop-page .ws-exp3-nav {display:block}
+  .workshop-page .ws-exp3-nav .ws-download {display:block}
+  .workshop-page .ws-studies {display:block;margin-bottom:.65em}
+  .workshop-page .ws-study + .ws-study {border-top:1px solid #c9dadd;margin-top:.7em;padding-top:1em}
+  .workshop-page .ws-study + .ws-study::before {content:none}
+  .workshop-page .ws-study h3 {font-size:1.12em}
+  .workshop-page .ws-study p {font-size:1em}
+  .workshop-page .ws-study-link,.workshop-page .ws-exp3 .ws-download {font-size:.94em}
+  .workshop-page .ws-board figcaption {font-size:.88em;text-align:left}
+  .workshop-page .ws-board-view[open] {width:100%;height:100vh;height:100dvh}
+  .workshop-page .ws-board-toolbar {padding:.4em;gap:.32em;font-size:14px;flex-wrap:wrap}
+  .workshop-page .ws-board-toolbar strong {width:100%;font-size:clamp(12px,3.8vw,15px)}
+  .workshop-page .ws-board-toolbar .ws-close {margin-left:auto}
+}
+@media print {
+  .workshop-page .ws-board-view[open],.workshop-page .ws-study-link {display:none}
+  .workshop-page .ws-board {break-inside:avoid;max-width:15cm}
+}
 </style>
 </head>
 <body class="workshop-page">
@@ -116,7 +187,7 @@
 <br>
 基準音の選択、調表示板の記号の解釈、オイラー格子上の音程配置、移調や音程切替の計算規則には、仮説や推定が含まれます。画面の周波数はモデルの計算値です。実機の各音との照合は今後の課題です。<br>
 <br>
-本ページでは、ワークショップの発表資料、シミュレーター、演奏動画、技術説明資料を公開しています。
+本ページでは、ワークショップの発表資料、シミュレーター、演奏動画、技術説明資料のほか、音律とコンマ位置を比較できるテスト版と小長谷禮司の手書き資料を公開しています。
 </p>
     <section class="ws-section" aria-labelledby="materials">
       <h2 class="p-wide_ttl" id="materials"><span>発表資料</span></h2>
@@ -145,6 +216,15 @@
             <p class="ws-note">基準C₀（220〜400&nbsp;Hz）またはA₋₁の周波数を入力すると、もう一方の周波数を自動計算します。通常版の音程比と格子構造を保ったまま、響きを聴き比べられます。<br>
             A₋₁は純正調モデル上の格子点で、周波数はC₀の5/3倍です。12平均律のA4とは異なります。実機の設計上の基準周波数は未確定です。</p>
           </div>
+        </div>
+      </div>
+      <div class="ws-test-version ws-exp3" id="simulator-exp3">
+        <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/index.html" target="_blank" rel="noopener">音律・コンマ切替版（テスト版 <span class="ws-nowrap">v18-exp3</span>）を開く<span class="visually-hidden">（別タブ）</span><span aria-hidden="true">&nbsp;↗</span></a>
+        <p class="ws-note">純正調、1/8スキスマ・テンペラメント、12平均律を同じ鍵盤で聴き比べられます。純正調と1/8スキスマでは、長調と短調のコンマ位置<span class="ws-nowrap">（−1・0・＋1）</span>を別々に選べます。<br>
+        音律やコンマ位置について複数の仮説を試すための機能です。実機での採用を示すものではありません。</p>
+        <div class="ws-exp3-nav">
+          <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/research-v18-exp3.html" target="_blank" rel="noopener">v18-exp3 技術解説書「音程構造とコンマ位置の比較」を読む<span class="visually-hidden">（別タブ）</span><span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="ws-download" href="#handwritten">小長谷禮司の手書き資料を見る<span aria-hidden="true">&nbsp;↓</span></a>
         </div>
       </div>
       <details class="ws-dflat" id="d-flat">
@@ -217,6 +297,37 @@
         </div>
       </div>
     </section>
+    <section class="ws-section ws-notes" aria-labelledby="handwritten">
+      <h2 class="p-wide_ttl" id="handwritten"><span>小長谷禮司の手書き資料</span></h2>
+      <div class="ws-studies">
+        <div class="ws-study">
+          <h3 id="chorale"><small>上半分</small>コラールの和音進行</h3>
+          <p>1996年の純正調オルガンレクチャーコンサートで第1曲として演奏されたコラールの和音進行を、小長谷禮司が書き出しました。一部に本人の解釈を含みます。</p>
+          <a class="ws-study-link" href="reiji-schisma.webp" data-board-part="top" target="_blank" rel="noopener">上半分を拡大して見る<span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+        <div class="ws-study">
+          <h3 id="schisma"><small>下半分</small>1/8スキスマ・テンペラメントの解説図</h3>
+          <p>小長谷禮司が、シントニック・コンマとピタゴラス・コンマの関係を五度の連なりで図解しました。純正な完全五度をスキスマの8分の1だけ狭める計算も記しています。</p>
+          <a class="ws-study-link" href="reiji-schisma.webp" data-board-part="bottom" target="_blank" rel="noopener">下半分を拡大して見る<span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+      </div>
+      <figure class="ws-board">
+        <a href="reiji-schisma.webp" data-board-part="point" target="_blank" rel="noopener" aria-label="ホワイトボードの写真を拡大する">
+          <img src="reiji-schisma-preview.webp" width="1536" height="2048" loading="lazy" decoding="async" alt="小長谷禮司のホワイトボード。上半分はコラールの和音進行と矢印による書き込み。横線を挟んで下半分は完全五度の計算式と、シントニック・コンマとピタゴラス・コンマを示した五度の連なり。">
+        </a>
+        <figcaption>小長谷禮司 自筆　｜　上半分はコラールの和音進行、下半分は1/8スキスマ・テンペラメントの解説図</figcaption>
+      </figure>
+      <dialog id="board-view" class="ws-board-view" aria-labelledby="board-title">
+        <div class="ws-board-toolbar">
+          <strong id="board-title">小長谷禮司の手書き資料</strong>
+          <button type="button" data-zoom="out" aria-label="縮小">−</button>
+          <button type="button" data-zoom="in" aria-label="拡大">＋</button>
+          <button type="button" data-zoom="fit">全体</button>
+          <button type="button" class="ws-close" autofocus>閉じる</button>
+        </div>
+        <div class="ws-board-scroll" tabindex="0" role="region" aria-label="拡大写真。上下左右にスクロールできます"></div>
+      </dialog>
+    </section>
     <section class="ws-section ws-ack" aria-labelledby="thanks">
       <h2 class="p-wide_ttl" id="thanks"><span>謝辞</span></h2>
       <p class="p-def_txt">本取り組みにあたり、貴重な資料をご提供いただいた国立音楽大学楽器学資料館の皆様、ならびに純正調オルガンの構造についてご指導いただいた田中佐博士に、心より感謝申し上げます。</p>
@@ -239,5 +350,92 @@
   </div>
   <p class="copy">&copy; 2025 Reiji. All rights reserved.</p>
 </footer>
+<script>
+/* The upper chorale study and lower tuning diagram share one uncropped photograph. */
+(() => {
+  const dialog = document.getElementById('board-view');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const pane = dialog.querySelector('.ws-board-scroll');
+  const thumb = document.querySelector('.ws-board img');
+  const full = new Image(4284, 5712);
+  full.alt = thumb.alt;
+  full.decoding = 'async';
+  const slice = document.createElement('div');
+  slice.className = 'ws-board-slice';
+  slice.appendChild(full);
+  pane.appendChild(slice);
+  const title = dialog.querySelector('#board-title');
+  const originalTitle = title.textContent;
+  // The hand-drawn horizontal rule is 46.7% down the photograph.
+  const parts = {
+    top: [0, .467, '上半分｜コラールの和音進行', '1996年のコラールの和音進行と小長谷禮司による書き込み'],
+    bottom: [.467, 1, '下半分｜1/8スキスマ・テンペラメント', '小長谷禮司による五度の連なりと1/8スキスマ・テンペラメントの計算式'],
+    point: [0, 1, originalTitle, thumb.alt]
+  };
+  let portion;
+  function selectPart(part) {
+    const [a,b,label,description] = parts[part];
+    title.textContent = label;
+    full.alt = description;
+    portion = (b - a) * 4 / 3;
+    full.style.transform = 'translateY(-' + (a * 100) + '%)';
+  }
+  const plus = dialog.querySelector('[data-zoom="in"]');
+  const minus = dialog.querySelector('[data-zoom="out"]');
+  const fit = dialog.querySelector('[data-zoom="fit"]');
+  const close = dialog.querySelector('.ws-close');
+  let opener, width, fitted = false;
+  function setSize(w, x, y) {
+    const min = Math.floor(Math.min(pane.clientWidth, pane.clientHeight / portion));
+    width = Math.max(min, Math.min(4284, Math.round(w)));
+    fitted = width === min;
+    slice.style.width = width + 'px';
+    slice.style.height = Math.round(width * portion) + 'px';
+    pane.scrollLeft = width * x - pane.clientWidth / 2;
+    pane.scrollTop = slice.offsetHeight * y - pane.clientHeight / 2;
+    plus.disabled = width >= 4284;
+    minus.disabled = fitted;
+  }
+  function rescale(multiplier) {
+    setSize(width * multiplier,
+      width <= pane.clientWidth ? .5 : (pane.scrollLeft + pane.clientWidth / 2) / width,
+      slice.offsetHeight <= pane.clientHeight ? .5 : (pane.scrollTop + pane.clientHeight / 2) / slice.offsetHeight);
+  }
+  for (const link of document.querySelectorAll('[data-board-part]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      opener = link;
+      const b = thumb.getBoundingClientRect();
+      if (!full.src) {
+        full.style.background = 'center / 100% 100% no-repeat url("' + thumb.src + '")';
+        full.onload = () => { full.style.background = ''; };
+        full.onerror = () => { full.onerror = null; full.src = thumb.src; };
+        full.src = link.href;
+      }
+      selectPart(link.dataset.boardPart);
+      dialog.showModal();
+      if (link.dataset.boardPart === 'point') {
+        const x = event.detail ? (event.clientX - b.left) / b.width : .5;
+        const y = event.detail ? (event.clientY - b.top) / b.height : .5;
+        setSize(Math.max(b.width * 1.9, 960), x, y);
+      } else {
+        const w = Math.max(800, Math.round(pane.clientWidth * 1.14));
+        setSize(w, .5, 0);
+        if (pane.clientWidth < 650) pane.scrollLeft = w * .085;
+      }
+    });
+  }
+  plus.addEventListener('click', () => rescale(1.5));
+  minus.addEventListener('click', () => rescale(1 / 1.5));
+  fit.addEventListener('click', () => { selectPart('point'); setSize(0, .5, .5); });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
+  window.addEventListener('resize', () => { if (dialog.open) rescale(fitted ? 0 : 1); });
+})();
+</script>
 </body>
 </html>
