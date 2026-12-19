@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>音程構造とコンマ位置の比較 ｜ 田中正平博士 純正調オルガンシミュレーター v18-exp3</title>
+<style>
+:root{--leaf:#17493e;--d:#13372f;--bg:#f9f9f5;--gold:#916325;--line:#d2ded5}*{box-sizing:border-box}
+html{scroll-padding-top:15px}body{font:15px/1.94 "Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:var(--bg);color:#243b35;margin:0;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+main,header>div,footer>div{width:min(1150px,92%);margin:auto}header{background:var(--d);color:#f9f4e4;border-top:6px solid #e9c579}
+header>div{padding:38px 0 40px}header p{margin:0;color:#bdd4c9;font-size:14px;letter-spacing:.04em}
+header p:first-child{display:flex;justify-content:space-between;align-items:center;color:#ffe1a5;gap:1em;flex-wrap:wrap}
+h1,h2{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;line-height:1.5;letter-spacing:.035em}
+h1{font-size:clamp(26px,4vw,41px);font-weight:600;margin:20px 0 9px}header b{font:600 12px/1.4 Arial;letter-spacing:.095em}
+main{display:grid;grid-template-columns:193px minmax(0,1fr);gap:4.2vw;padding-top:36px;padding-bottom:45px}
+aside{min-width:0}nav{position:sticky;top:22px;font-size:13px;line-height:1.55}nav a{display:flex;gap:11px;align-items:center;border-bottom:1px solid var(--line);padding:11px 3px;text-decoration:none;color:#27483e}nav span,h2 span{color:var(--gold);font:normal 13px/1.35 Georgia;font-variant-numeric:lining-nums}
+nav a:hover,nav a.selected{color:var(--d);font-weight:700;background:#edf2eb}
+nav button{border:1px solid #bacbc0;color:var(--leaf);border-radius:4px;padding:7px 12px;cursor:pointer;font:inherit;background:transparent;margin-top:22px}
+article{min-width:0;overflow-wrap:anywhere}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.1em;font-size:13px;margin-top:0}
+.lead{font:600 clamp(18px,2.5vw,23px)/1.8 'Yu Mincho',serif;color:var(--d);margin:0 0 20px}
+h2{border-top:2px solid var(--leaf);font-size:clamp(21px,2.8vw,28px);color:var(--d);margin:55px 0 22px;padding-top:19px}h2 span{font-size:20px;display:inline-block;margin-right:14px}
+h3{font-size:18px;color:var(--leaf);margin:32px 0 14px;line-height:1.65}strong{color:#143e31}li{margin:7px 0}ul,ol{padding-left:1.55em}
+blockquote{margin:18px 0;background:#e8f0ea;border-left:4px solid #497764;padding:14px 18px;font:17px/1.85 Georgia,"Yu Mincho",serif;letter-spacing:.01em}blockquote p{margin:0}
+.table{overflow:auto;border-top:1px solid #90ac9f;border-bottom:1px solid #a2bcaf;margin:18px 0 23px}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.7;background:#fff}
+th,td{padding:10px 13px;text-align:left;vertical-align:top}td{border-top:1px solid #dce6de;overflow-wrap:normal}
+th{background:#e3ece5;color:#214b3b;white-space:nowrap;font-weight:700}td:first-child{font-weight:600;min-width:7em;color:var(--d)}td[align=right],th[align=right]{text-align:right;white-space:nowrap}tr:nth-child(even){background:#f2f6f1}tbody tr:hover{background:#fff3d5}
+.table.wide table{min-width:685px}.table.wide td{white-space:nowrap}
+pre{padding:15px 20px;overflow:auto;font:13px/1.75 Consolas,monospace;background:#e8eee9;border-radius:3px}
+footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-size:13px}footer a{color:inherit;float:right}
+.demo{border-block:1px solid #beccbe;margin:26px 0 10px;padding:12px 0 18px}
+.demo legend{padding:0;font-size:13px;color:#536f61;font-weight:600}.demo fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}
+.demo input{accent-color:var(--leaf)}.demo label{padding:5px 14px 5px 5px;cursor:pointer;white-space:nowrap}
+.demo strong{display:block;color:#163b31;font:600 24px/1.6 Georgia,'Yu Gothic',sans-serif}.demo small{font-size:13px;color:#526960}
+@media(max-width:920px){main{display:block;padding-top:24px}nav{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-bottom:30px}nav button{display:none}header>div{padding-block:25px}}
+@media(max-width:600px){body{font-size:14px}th,td{padding:8px 10px}header p{font-size:12px}nav a{padding:9px 0;gap:6px}nav{font-size:12px}table{min-width:540px}h2{margin-top:39px}h3{font-size:16px}.demo label{font-size:13px}.demo strong{font-size:20px}}
+@media print{aside,.demo,footer{display:none}body{font-size:10pt;line-height:1.6;background:white;color:#222}header{background:#fff;color:var(--d)}header p,header p:first-child{color:var(--d)}main,header>div{display:block;width:100%;padding:8pt 0}h2,h3{break-after:avoid}h2{margin-top:22pt}tr,blockquote,pre{break-inside:avoid}.table{overflow:visible}table,.table.wide table{font-size:8pt;min-width:0}.table.wide td{white-space:normal}th,td{padding:4pt}pre{white-space:pre-wrap}}
+.report-headline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:20px}
+.report-headline h1{margin-top:0}
+.launch-organ{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:46px;padding:9px 18px;border-radius:6px;background:#f4d594;color:#143b30;font:700 15px/1.5 "Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;text-decoration:none;white-space:nowrap}
+.launch-organ:hover{background:#ffe8b7}.launch-organ:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:520px){.launch-organ{width:100%}}
+@media print{.launch-organ{display:none}}
+</style></head><body>
+<header id="top"><div><p><span>田中正平博士　純正調オルガンシミュレーター</span><b>v18-exp3　 /　2026.12.19</b></p>
+<div class="report-headline"><div><h1>音程構造とコンマ位置の比較</h1><p>研究用実験モデル　｜　数学的定義・演奏条件・検証記録</p></div>
+<a class="launch-organ" href="./index.html" target="_blank" rel="noopener noreferrer" aria-label="シミュレーターを開く（別タブ）">シミュレーターを開く<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h6v6m0-6-8 8M7 4H3v13h13v-4"/></svg></a>
+</div></div></header>
+<main><aside><nav aria-label="章の一覧"><a href="#s01"><span>01</span>変更点と依存関係</a><a href="#s02"><span>02</span>変換規則</a><a href="#s03"><span>03</span>五度・三度・七度</a><a href="#s04"><span>04</span>異名同音の全29組</a><a href="#s05"><span>05</span>コンマと主音Hz</a><a href="#s06"><span>06</span>検証報告</a><a href="#s07"><span>07</span>未確定事項</a><a href="#s08"><span>08</span>再実行とデータ</a><button type="button" onclick="window.print()">印刷する</button></nav></aside>
+<article><p class="kicker">主な結果</p><p class="lead">主音からの完全五度は18調とも701.711¢。<br>七度は、選んだ下声によって差が残ります。</p>
+<p>1/8スキスマ・テンペラメントでは、純正長三度 5/4 を保ったまま、スキスマ差のある29組がそれぞれ同じ音高に写ります。O切替の4組は長調で約976.049¢にそろい、短調で同じ下声鍵を使うと3組は約1046.966¢になります。</p>
+<div class="demo"><fieldset><legend>比較実験　｜　c−1 短調・コンマ＋1　　基準 C₀ = 261.625565 Hz</legend>
+<label><input type="radio" name="trial" value="0" checked>純正調</label><label><input type="radio" name="trial" value="1">スキスマ A</label><label><input type="radio" name="trial" value="2">スキスマ B</label></fieldset>
+<div aria-live="polite"><strong id="hz">261.625565 Hz</strong><small id="diff">基準 C₀ と一致。元の主音比 80/81 とシフト係数 81/80 が相殺します。</small></div></div>
+<p>ここに示す値は数理モデルの計算結果です。実機の測定値や田中正平博士の設計意図との一致は確認していません。</p>
+<h2 id="s01"><span>01</span>変更点と旧版の読み取り</h2>
+<p><strong>起動時の演奏条件は v18-exp2 と同じです。</strong> 数理モデル v18 の固定表から毎回音程を求めます。資料としての短調、基準音、格子原点、調表示板の記号の解釈は未確定です。研究用の設定を追加したことから、実機が同じ方式を採用していたとは結論できません。</p>
+<h3>変更の範囲</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th>v18-exp2</th>
+<th>v18-exp3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>音律</td>
+<td>純正調と12平均律を往復</td>
+<td>純正調・1/8スキスマ・テンペラメント・12平均律から直接選択</td>
+</tr>
+<tr>
+<td>鍵盤</td>
+<td>純正調80鍵・18調、平均律46鍵・12主音</td>
+<td>音律ボタンでは80鍵・18調を維持。平均律でのみ旧46鍵を明示選択可</td>
+</tr>
+<tr>
+<td>調全体のコンマ</td>
+<td>なし</td>
+<td>長調12種に1設定、短調6種に1設定。各−1・0・＋1。両初期値0</td>
+</tr>
+<tr>
+<td>A/B比較</td>
+<td>なし</td>
+<td>スキスマで変換後のコンマと81/80固定を比較。Aは起動時の試験条件</td>
+</tr>
+<tr>
+<td>基準</td>
+<td>C₀のみ保持。A₋₁入力から換算</td>
+<td>最後に入力した音の種別とHzを1件だけ保持。もう一方は都度計算</td>
+</tr>
+<tr>
+<td>音名</td>
+<td>比率辞書、特例、近似名</td>
+<td>純正調の表示を維持。スキスマのみ格子表記・括弧付きの別名・添字を追加</td>
+</tr>
+<tr>
+<td>発音</td>
+<td>7倍音からの合成、起音エコー、同時発音</td>
+<td>合成・保持・ペダル再調律の経路を継承。新設定変更時の全消音と帯域判定を追加</td>
+</tr>
+<tr>
+<td>配置</td>
+<td>tanaka-organ-variable</td>
+<td>tanaka-organ-exp3。専用キャッシュとスコープ。旧版への上書き不要</td>
+</tr>
+</tbody></table></div>
+<p>旧版の46鍵と「音律切替時に鍵数を維持」の両要件に合わせ、<strong>音律の変更と平均律の比較鍵盤の選択を分けました</strong>。鍵盤の追加や格子点の編集は行いません。平均律で従来比較を選んだ後に別音律を選ぶと80鍵に戻ります。従来比較で別の主音を選ぶと、旧版の代表調対応に従います。</p>
+<h3>ソースと依存関係</h3>
+<p>入力は保存されていた tanaka-organ-variable-v18-exp2.zip（47,941 バイト）です。3つのローカルコピーのSHA-256が一致し、展開後の配布5ファイルも同梱の照合表と一致しました。実装と比較の起点はこの展開物です。通常版・既存の実験版・公開サイトは編集していません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>処理</th>
+<th>旧版で確認した依存関係</th>
+<th>今回の扱い</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置</td>
+<td>WHITES と COLUMNS、白鍵位置 −7〜19。27白鍵と53上鍵。白鍵の上端側に特別なID「1:,」があり比は2/1</td>
+<td>位置・高さ・色分け・IDは継承。検証で実DOMの全IDを列挙</td>
+</tr>
+<tr>
+<td>調</td>
+<td>TONICS の順序、主音比と短調フラグ。独立した長短切替ボタンはない</td>
+<td>大文字と小文字の選択でコンマ記憶欄を切替。短調用の新しい調は増やさない</td>
+</tr>
+<tr>
+<td>5-limit格子</td>
+<td>任意編集できる格子座標は持たず、主音比と相対比の固定表が音高を決める</td>
+<td>有理数から整数指数を復元。両方の比に同一写像を適用</td>
+</tr>
+<tr>
+<td>比の優先順</td>
+<td>実効O → 短調かつPの MINOR_P → P（短調白鍵を除外）→ MINOR → BASE</td>
+<td>sourceRatio に同じ順序を集約。長調Pは 4/R/F/7/U/I、短調Pには R/U/I の専用値あり</td>
+</tr>
+<tr>
+<td>O・7th</td>
+<td>画面Oとペダル踏下の論理和。X/D/G/H のみ差替え。独立した7-limit生成器はない</td>
+<td>ペダル由来の変化なら押鍵・保持音と予約済みエコーを再調律。画面Oがオンなら離しても有効</td>
+</tr>
+<tr>
+<td>音名</td>
+<td>Zは主音名を優先。ほかは主音比×鍵盤比を1〜2未満に正規化。C調Pの特例、G−1通常の6特例、EXACT_NAMES、近似名の順</td>
+<td>音名は周波数の入力にしない。別名は到達可能な比を列挙して求める</td>
+</tr>
+<tr>
+<td>音域</td>
+<td>鍵自体のoctと全体のoctave（−2〜＋2）を加算</td>
+<td>比を評価する前後で2の整数倍を維持。シフトは音域や基準欄を書き換えない</td>
+</tr>
+<tr>
+<td>12平均律</td>
+<td>主音は旧比を最寄りの半音に投影。46鍵の位置は専用の白鍵・黒鍵規則。P/Oは停止</td>
+<td>旧比較を保持。80鍵表示は同一主音にP/O休止時の格子比を半音へ写して加算</td>
+</tr>
+<tr>
+<td>基準・表示</td>
+<td>初期C₀＝261.625565 Hz、入力上限6桁、比較欄A₋₁は純正調格子点</td>
+<td>設定Hzと主音・打鍵の計算Hzを分離。未編集の適用では固定音の種別も維持</td>
+</tr>
+<tr>
+<td>発音</td>
+<td>1声あたり主発振器1個と起音エコー3個。ポインター、保持数、SUSTAIN、発音Mapを連動</td>
+<td>新条件への変更前に全声とエコーを停止。ポインターを消去。再打鍵まで発音しない</td>
+</tr>
+</tbody></table></div>
+<h3>変更ファイル</h3>
+<ul>
+<li><strong>app.js</strong> に状態、基準換算、同音候補の列挙、画面更新、消音・帯域保護、読出し用APIを追加しました。</li>
+<li><strong>temperament.js</strong> に指数の分解、変換、同一性キー、コンマ倍率、格子の綴りを実装しました。</li>
+<li><strong>index.html / style.css</strong> に日英の操作部と説明、固定音表示、添字の組版、鍵幅に応じた音名調整を加えました。</li>
+<li><strong>sw.js / README.txt</strong> で独立配置と事前保存対象を変更しました。展開用フォルダーと試験用の旧版を混在させないでください。</li>
+</ul>
+<p>任意の生成比、任意の鍵対応、格子拡張、追加の移調先、7-limitの新規導入、実機の歴史的仕様の決定はいずれも範囲外です。</p>
+<h2 id="s02"><span>02</span>数学的定義と変換規則</h2>
+<h3>生成比と一意性</h3>
+<p>正式な定義を次の2式とします。実装もこの形で計算します。</p>
+<blockquote>
+<p><strong>s = 32805 / 32768 = 2⁻¹⁵ · 3⁸ · 5</strong><br><strong>g = (3/2) × s^(−1/8) = 1.49978841866491…</strong></p>
+</blockquote>
+<p>セント換算は c(r) = 1200 log₂(r) です。スキスマは 1.953720788¢、生成五度は <strong>701.710785767¢</strong>、純正五度との差は −0.244215098¢ です。g は周波数比なので正の値を取ります。</p>
+<p>オクターブを2に保ち、3/2をgに写し、5/4を変えない乗法的な写像を T とします。すると T(2)=2、T(3)=2g、T(5)=5 が決まります。旧表の全比は素数2、3、5だけからなり、素因数分解は一意です。したがってこの条件のもと、変換規則も一意です。</p>
+<blockquote>
+<p>r = 2ᵃ · 3ᵇ · 5ᶜ<br>T(r) = 2ᵃ · (2g)ᵇ · 5ᶜ = r · s^(−b/8)</p>
+</blockquote>
+<p>ここで a、b、c は分子の指数から分母の指数を引いた整数です。3の指数に注目する上式は、実装から独立した検算にも使えます。素因数7などが混入した場合は例外にします。音色合成に使う第7倍音は基音を置く格子とは別の処理です。</p>
+<h3>同じ音高を判定する整数表現</h3>
+<p>定義から g⁸ = (3/2)⁸ / s = 128/5。従って 5 = 2⁷ g⁻⁸ を代入できます。</p>
+<blockquote>
+<p><strong>T(r) = 2ˣ gʸ　　x = a + b + 7c　　y = b − 8c</strong></p>
+</blockquote>
+<p>整数対を足せば積、引けば商です。オクターブを1段上げると x が1増えます。2ˣ gʸ = 2ˣ′ gʸ′ の両辺を8乗して割り算すると 2^(8Δx + 7Δy) · 5^(−Δy) = 1。素因数分解から Δy = 0、続いて Δx = 0 が必要です。逆向きも成立します。同一音高は <strong>x と y の両方の一致</strong> で判定できます。音名、丸めたセント値、周波数の近さを使いません。</p>
+<p>異なる有理数の指数差に対して、Δy = 0 なら Δb = 8Δc、さらに Δx = 0 なら Δa = −15Δc。従って一致の必要十分条件は元の比の商が <strong>s の整数乗</strong> となることです。音域を区別する場合はオクターブ補正を x に含めます。別名一覧を作るときは元比を [1, 2) にそろえ、今回の集合では境界をまたぐ別の一致がないことも確認できます。</p>
+<p>実装は q = trunc(y/8)、r₀ = y − 8q として 2^(x+7q) · 5^(−q) · g^r₀ を評価します。trunc は絶対値を小さくする方向への整数化です。同じ整数対を同じ演算順で評価できます。5/4 では y = −8、r₀ = 0 となるので小数計算でも1.25を保ちます。計算値を音声デバイスに渡す段階では有限精度です。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>例</th>
+<th>(a, b, c)</th>
+<th>(x, y)</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3/2</td>
+<td>(−1, 1, 0)</td>
+<td>(0, 1)</td>
+<td>g</td>
+</tr>
+<tr>
+<td>5/4</td>
+<td>(−2, 0, 1)</td>
+<td>(5, −8)</td>
+<td>5/4</td>
+</tr>
+<tr>
+<td>2/1</td>
+<td>(1, 0, 0)</td>
+<td>(1, 0)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>32805/32768</td>
+<td>(−15, 8, 1)</td>
+<td>(0, 0)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>675/512＝E♯−2</td>
+<td>(−9, 3, 2)</td>
+<td>(8, −13)</td>
+<td>F−1 と同一</td>
+</tr>
+<tr>
+<td>320/243＝F−1</td>
+<td>(6, −5, 1)</td>
+<td>(8, −13)</td>
+<td>E♯−2 と同一</td>
+</tr>
+<tr>
+<td>81/80</td>
+<td>(−4, 4, −1)</td>
+<td>(−7, 12)</td>
+<td>g⁴/5</td>
+</tr>
+<tr>
+<td>5/3</td>
+<td>(0, −1, 1)</td>
+<td>(6, −9)</td>
+<td>5/(2g)</td>
+</tr>
+</tbody></table></div>
+<p>別の検証経路では正の比の8乗 T(r)⁸ = r⁸ / sᵇ を分数で保持します。分母を払った整数で等号を検証し、数値は50桁精度の十進数で平方根を3回取って求めました。</p>
+<h3>主音、移調、全体シフト</h3>
+<p>主音比を t、長短調・P/Oから選んだ鍵盤比を k、鍵固有のoctと全体のoctaveの和を h、選択位置を p ∈ {−1,0,1}、正方向のコンマを K とします。純正調では T を恒等写像とします。</p>
+<blockquote>
+<p><strong>f = C₀ · T(tk) · 2ʰ · Kᵖ</strong></p>
+</blockquote>
+<p>純正調は旧版の積の順序を保ち、末尾にだけ倍率を掛けます。スキスマは主音と鍵の整数対を足してから評価します。したがって主音だけを t₁ から t₂ に変えると、同じ鍵盤比・同じ設定の全音が T(t₂/t₁) 倍になります。長短調やP/Oの変更で k が変わる場合、その差は移調だけによるものではありません。</p>
+<p>同じ調内の2音の商は T(k₁/k₂) · 2^(h₁−h₂)。C₀、T(t)、Kᵖ が消えます。位置の操作は絶対指定であり、毎回コンマ0から求めます。−1から＋1への倍率は K² ですが、内部の位置は＋1です。元の音名の添字が−2や−3でも操作値の範囲とは別です。</p>
+<h3>二つのコンマ仮説</h3>
+<p>旧表の D−1/D = (10/9)/(9/8) = 80/81、C♯−1/C♯−2 = (135/128)/(25/24) = 81/80 です。高い方を正とする指定と整合します。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>K</th>
+<th align="right">1段のセント値</th>
+<th>検証できること</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>純正調</td>
+<td>81/80</td>
+<td align="right">21.506290</td>
+<td>旧表のシントニック・コンマ</td>
+</tr>
+<tr>
+<td>スキスマ A</td>
+<td>T(81/80) = g⁴/5</td>
+<td align="right">20.529429</td>
+<td>元の格子上でコンマを掛けてから写した場合と一致</td>
+</tr>
+<tr>
+<td>スキスマ B</td>
+<td>81/80</td>
+<td align="right">21.506290</td>
+<td>音律間で外部から加える移動幅を等しく保つ比較</td>
+</tr>
+<tr>
+<td>12平均律</td>
+<td>1</td>
+<td align="right">0</td>
+<td>同度。長短の設定は保存して適用を休止</td>
+</tr>
+</tbody></table></div>
+<p>Aは T(r·81/80) = T(r)·T(81/80) を満たすので格子位置の仮説に向きます。Bは同じ絶対セント幅で全体をずらす対照条件です。B/A = s^(1/2) なので、正方向で B は A より <strong>0.976860394¢</strong> 高く、負方向では逆になります。Bの発音値は変換済み格子に外部係数を掛けた値です。元の格子点の座標にその係数を紛れ込ませません。A/Bはいつでも比較でき、研究者による最終採択は未決です。</p>
+<h3>基準音と12平均律</h3>
+<p>A₋₁ は C₀ に対する格子比 5/3 の音です。スキスマでは T(5/3) = 5/(2g) ≈ 1.666901790204155。A₋₁指定なら C₀ = A₋₁ · 2g/5。純正調と旧版互換の平均律基準欄では A₋₁ = C₀ · 5/3、C₀ = A₋₁ · 3/5 です。平均律の実際の A4 は移調・oct移動なしで C₀ · 2^(9/12) です。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直近の入力</th>
+<th>音律</th>
+<th align="right">C₀ Hz</th>
+<th align="right">基準欄 A₋₁ Hz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C₀ = 261.625565</td>
+<td>純正調 / 12平均律</td>
+<td align="right">261.625565</td>
+<td align="right">≈436.042608</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>スキスマ</td>
+<td align="right">261.625565</td>
+<td align="right">≈436.104123</td>
+</tr>
+<tr>
+<td>A₋₁ = 438</td>
+<td>純正調 / 12平均律</td>
+<td align="right">262.800000</td>
+<td align="right">438</td>
+</tr>
+<tr>
+<td>同上</td>
+<td>スキスマ</td>
+<td align="right">≈262.762931</td>
+<td align="right">438</td>
+</tr>
+</tbody></table></div>
+<p>最後に指定した音を保つ設計により、実験で基準にした音を動かさずに比較できます。A₋₁固定で音律を切り替えると C₀ も変わります。C₀共通の比較を行う場合は C₀ を明示入力します。未編集の適用は固定音を変えません。純正調のA入力は整数マイクロHzに戻してから3倍し5,000,000で割り、元版の丸め順を再現します。</p>
+<p>80鍵平均律の鍵盤比には半音数 L(r) = 12a + 19b + 28c を使いました。2、3、5をそれぞれ12、19、28半音に写す加法的な規則です。L(81/80) = −48 + 76 − 28 = 0、L(s) = −180 + 152 + 28 = 0。L(5/3) = 9 です。18個の主音ではすべて旧版の最寄り半音数と一致します。実際の発音式は C₀ · 2^((旧版主音半音数 + 鍵半音数 + 12h)/12)。46鍵の比較画面では鍵半音数に固有のoctを含む旧半音IDを使い、hには全体のoctaveだけを取ります。</p>
+<p>80鍵への適用は今回の比較用の選択です。各複合比を個別に最寄り半音へ丸めると積と移調が必ずしも両立しません。P/Oは両平均律画面で無効です。短調Pによる音の入替まで自動適用する意味を付け加えていません。</p>
+<h2 id="s03"><span>03</span>五度・三度・七度の比較</h2>
+<p><strong>主音と指定鍵を固定して測る場合と、同じ半音幅に分類される任意の2鍵を測る場合で結果が変わります。</strong> 内部IDの Z は主音の白鍵、B は第5音の白鍵です。IDは音名やパソコンの演奏キーを表しません。特に物理Bキーはペダル用です。各組を単一オクターブ内で比較するときは必要に応じて上声を1オクターブ上げます。</p>
+<h3>主音からの音程</h3>
+<p>単位は¢。平均律列は元の比を L で写した比較値です。P/Oが必要な行は12平均律画面でその切替を行えることを意味しません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th align="right">旧比</th>
+<th align="right">純正調</th>
+<th align="right">1/8スキスマ</th>
+<th align="right">12平均律写像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完全五度 Z→B、全調・全P/O</td>
+<td align="right">3/2</td>
+<td align="right">701.955001</td>
+<td align="right">701.710786</td>
+<td align="right">700</td>
+</tr>
+<tr>
+<td>純正長三度、長調C鍵／短調P時R鍵</td>
+<td align="right">5/4</td>
+<td align="right">386.313714</td>
+<td align="right">386.313714</td>
+<td align="right">400</td>
+</tr>
+<tr>
+<td>短三度、短調C鍵／長調P時R鍵</td>
+<td align="right">6/5</td>
+<td align="right">315.641287</td>
+<td align="right">315.397072</td>
+<td align="right">300</td>
+</tr>
+<tr>
+<td>R鍵、Pオフ</td>
+<td align="right">75/64</td>
+<td align="right">274.582429</td>
+<td align="right">274.338213</td>
+<td align="right">300</td>
+</tr>
+<tr>
+<td>D鍵、Oオフ</td>
+<td align="right">81/64</td>
+<td align="right">407.820003</td>
+<td align="right">406.843143</td>
+<td align="right">400</td>
+</tr>
+<tr>
+<td>長七度、長調M鍵／短調P時I鍵</td>
+<td align="right">15/8</td>
+<td align="right">1088.268715</td>
+<td align="right">1088.024500</td>
+<td align="right">1100</td>
+</tr>
+<tr>
+<td>短七度、J鍵</td>
+<td align="right">16/9</td>
+<td align="right">996.089998</td>
+<td align="right">996.578428</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>短七度、短調M鍵／長調P時I鍵</td>
+<td align="right">9/5</td>
+<td align="right">1017.596288</td>
+<td align="right">1017.107858</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>I鍵、Pオフ</td>
+<td align="right">225/128</td>
+<td align="right">976.537429</td>
+<td align="right">976.048999</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>Oで作る組の一つ</td>
+<td align="right">1280/729</td>
+<td align="right">974.583709</td>
+<td align="right">976.048999</td>
+<td align="right">1000</td>
+</tr>
+</tbody></table></div>
+<p>主音から B 鍵への完全五度は18調×4状態＝72条件で単一です。P/Oと短調規則のいずれも B を変えず、主音係数も商から消えるためです。5/4 と 6/5 も同じ比を選べる箇所では一定です。短調のPオフでは、主音から5/4を作る鍵がありません。長調のPオフでも主音から6/5を作る鍵はありません。Pで得られる音を常時使えると仮定していません。</p>
+<p>七度では 225/128 と 1280/729 の商が s なので同一になります。一方 (9/5)/(16/9) = 81/80 は変換後も20.529429¢残ります。同じ「短七度」として扱われる音がすべて統合されるわけではありません。</p>
+<h3>O（7th）で変わる4鍵</h3>
+<p>Oは固定された4本の上声候補を差し替えます。表の値は主音からの音程です。これだけでは7度になりません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Oオフ</th>
+<th>Oオン</th>
+<th align="right">Oオン 純正調¢</th>
+<th align="right">Oオン スキスマ¢</th>
+<th>7度を測る下声ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X</td>
+<td>9/8</td>
+<td>800/729</td>
+<td align="right">160.897423</td>
+<td align="right">162.362713</td>
+<td>C</td>
+</tr>
+<tr>
+<td>D</td>
+<td>81/64</td>
+<td>100/81</td>
+<td align="right">364.807425</td>
+<td align="right">365.784285</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>G</td>
+<td>40/27</td>
+<td>3200/2187</td>
+<td align="right">658.942422</td>
+<td align="right">660.651927</td>
+<td>N</td>
+</tr>
+<tr>
+<td>H</td>
+<td>27/16</td>
+<td>400/243</td>
+<td align="right">862.852423</td>
+<td align="right">864.073499</td>
+<td>M</td>
+</tr>
+</tbody></table></div>
+<p>下声と、表のOオン鍵をその1オクターブ上で鳴らした音との比を計算しました。以下の下声選択は検算のためのものです。実機での運指や設計意図を定めるものではありません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>下声の選び方</th>
+<th>X の相手</th>
+<th>D の相手</th>
+<th>G の相手</th>
+<th>H の相手</th>
+<th>スキスマでの結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>長調、P任意</td>
+<td>C</td>
+<td>Y</td>
+<td>N</td>
+<td>M</td>
+<td>全4組 976.049¢</td>
+</tr>
+<tr>
+<td>短調、同じ下声IDを固定、P任意</td>
+<td>C</td>
+<td>Y</td>
+<td>N</td>
+<td>M</td>
+<td>D組のみ 976.049¢。他3組 1046.966¢</td>
+</tr>
+<tr>
+<td>短調、Pオンで下声比をそろえる</td>
+<td>R</td>
+<td>Y</td>
+<td>U</td>
+<td>I</td>
+<td>全4組 976.049¢</td>
+</tr>
+</tbody></table></div>
+<p>長調の C→X は 2·(800/729)/(5/4) = 1280/729。短調で同じ C 鍵を使うと 2·(800/729)/(6/5) = 4000/2187。後者は純正調で1045.256136¢、スキスマで1046.965641¢です。この差は下声比が変わったことに由来します。短調でPをオンにしただけでは固定した C/N/M は変わりません。<strong>Pオンで R/U/I を下声として選ぶ</strong>と、5/4、5/3、15/8 が利用できます。自動で下声を補正する機能は設けていません。</p>
+<p>18調×Pの2状態×4組＝144組を下声ID固定で調べると、1280/729 が108組、4000/2187 が36組でした。短調Pオンでのみ下声を替える別の比較では126組と18組です。自然七度 7/4 は約968.825906¢で、976.048999¢とは約7.223093¢異なります。</p>
+<h3>鍵盤内の任意の2鍵で検算</h3>
+<p>全鍵盤から完全な1オクターブ分の21鍵を取り、順序付き21×20組を全72状態で調べました。合計30,240組です。元比の商を1オクターブにまとめ、L による3・4・7・10・11半音の類に分類しました。綴りによる音程名の断定を避けるための集計軸です。</p>
+<p>各セルは <strong>純正調での異なる比の数 → スキスマでの異なる比の数</strong>。各調への移調後に同じ長短・P/Oなら全数が一致しました。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>調</th>
+<th align="right">P</th>
+<th align="right">O</th>
+<th align="right">3半音</th>
+<th align="right">4半音</th>
+<th align="right">7半音</th>
+<th align="right">10半音</th>
+<th align="right">11半音</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>長</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">6 → 4</td>
+<td align="right">5 → 4</td>
+<td align="right">6 → 3</td>
+<td align="right">7 → 4</td>
+<td align="right">5 → 4</td>
+</tr>
+<tr>
+<td>長</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">7 → 4</td>
+<td align="right">7 → 4</td>
+<td align="right">7 → 4</td>
+<td align="right">8 → 4</td>
+<td align="right">7 → 4</td>
+</tr>
+<tr>
+<td>長</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">7 → 4</td>
+<td align="right">6 → 4</td>
+<td align="right">7 → 4</td>
+<td align="right">8 → 4</td>
+<td align="right">6 → 4</td>
+</tr>
+<tr>
+<td>長</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">10 → 6</td>
+<td align="right">10 → 6</td>
+<td align="right">8 → 4</td>
+<td align="right">11 → 6</td>
+<td align="right">9 → 6</td>
+</tr>
+<tr>
+<td>短</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">8 → 5</td>
+<td align="right">7 → 5</td>
+<td align="right">8 → 5</td>
+<td align="right">9 → 5</td>
+<td align="right">5 → 4</td>
+</tr>
+<tr>
+<td>短</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">10 → 6</td>
+<td align="right">10 → 6</td>
+<td align="right">9 → 5</td>
+<td align="right">10 → 5</td>
+<td align="right">9 → 6</td>
+</tr>
+<tr>
+<td>短</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">7 → 4</td>
+<td align="right">6 → 4</td>
+<td align="right">7 → 4</td>
+<td align="right">8 → 4</td>
+<td align="right">6 → 4</td>
+</tr>
+<tr>
+<td>短</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">10 → 6</td>
+<td align="right">10 → 6</td>
+<td align="right">8 → 4</td>
+<td align="right">11 → 6</td>
+<td align="right">9 → 6</td>
+</tr>
+</tbody></table></div>
+<p>例えば長調・P/Oオフで7半音の類は37組あります。スキスマ変換後は681.181357¢が10組、701.710786¢が19組、722.240215¢が8組です。Z→G は 40/27、Z→B は 3/2、S→H は 243/160。順に変換後のコンマ1個ずつの差があります。この37組のすべてを生成五度と呼ぶと不均一性を見落とします。</p>
+<h2 id="s04"><span>04</span>異名同音と鍵盤上の重複</h2>
+<h3>判定範囲と綴り</h3>
+<p>18調、P/Oの4状態、画面の全80鍵から主音比×鍵盤比を列挙しました。オクターブを除いて <strong>78個の元比が49個の音高類</strong> になります。2点からなる類が29組、単独が20個です。全29組で元の高い方を低い方で割ると正確にスキスマです。49組の整数対の y もすべて異なり、オクターブ境界の取りこぼしはありません。</p>
+<p>綴りを再構成する場合は r をオクターブ・純正五度・シントニックコンマの積として読み、五度数 n = b + 4c、添字 j = −c を使います。これは (3/2)ⁿ·(81/80)ʲ の3と5の指数がそれぞれ n+4j と −j になるためです。n = −1, 0, 1, 2, 3, 4, 5 は F, C, G, D, A, E, H。7段ごとに♯または♭を一つ増減し、変ロを B、ロを H と記します。添字0は省略します。添字は元格子上の位置です。</p>
+<p>純正調は旧名と ≈ を含めて保持します。スキスマの上段には原則旧名を使い、近似名は格子綴りに替えます。また 125/72 は旧 B−2 を A♯−3 に、125/64 は旧 B♯−3 を H♯−3 にしています。前者は相手側の B−2 と同じ綴りになることを防ぎ、後者はドイツ音名の H と整合させます。打鍵時の下欄には旧名も出します。<strong>この2件の綴りは研究上の確認事項</strong>です。</p>
+<p>旧版では 6/5 と 32/27 がともに E♭、8/5 と 128/81 がともに A♭ と表示される場合があります。上段では旧版の慣用表記を残しています。格子表では前者の各組の高い方が +1 です。2点は変換後も異なります。正確な同一性は比と整数対で確認してください。</p>
+<h3>全29組</h3>
+<p>C₀を0¢とし、元比を [1, 2) にそろえています。左右は純正調での高低順です。スキスマでは左右とも同じ音高です。シフト前の格子で判定しており、長調と短調で異なるコンマを選んだまま調をまたげば、最終的な発音Hzはずれることがあります。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>低い側</th>
+<th align="right">元比</th>
+<th>高い側</th>
+<th align="right">元比</th>
+<th>(x, y)</th>
+<th align="right">共通の¢</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D♭</td>
+<td align="right">256/243</td>
+<td>C♯−1</td>
+<td align="right">135/128</td>
+<td>(3, -5)</td>
+<td align="right">91.446071</td>
+</tr>
+<tr>
+<td>D−2</td>
+<td align="right">800/729</td>
+<td>C×−3</td>
+<td align="right">1125/1024</td>
+<td>(13, -22)</td>
+<td align="right">162.362713</td>
+</tr>
+<tr>
+<td>E♭♭+1</td>
+<td align="right">4096/3645</td>
+<td>D</td>
+<td align="right">9/8</td>
+<td>(-1, 2)</td>
+<td align="right">203.421572</td>
+</tr>
+<tr>
+<td>E♭−2</td>
+<td align="right">204800/177147</td>
+<td>D♯−3</td>
+<td align="right">125/108</td>
+<td>(16, -27)</td>
+<td align="right">253.808784</td>
+</tr>
+<tr>
+<td>E♭−1</td>
+<td align="right">2560/2187</td>
+<td>D♯−2</td>
+<td align="right">75/64</td>
+<td>(9, -15)</td>
+<td align="right">274.338213</td>
+</tr>
+<tr>
+<td>E♭</td>
+<td align="right">32/27</td>
+<td>D♯−1</td>
+<td align="right">1215/1024</td>
+<td>(2, -3)</td>
+<td align="right">294.867643</td>
+</tr>
+<tr>
+<td>E−2</td>
+<td align="right">100/81</td>
+<td>D×−3</td>
+<td align="right">10125/8192</td>
+<td>(12, -20)</td>
+<td align="right">365.784285</td>
+</tr>
+<tr>
+<td>F♭</td>
+<td align="right">8192/6561</td>
+<td>E−1</td>
+<td align="right">5/4</td>
+<td>(5, -8)</td>
+<td align="right">386.313714</td>
+</tr>
+<tr>
+<td>F♭+1</td>
+<td align="right">512/405</td>
+<td>E</td>
+<td align="right">81/64</td>
+<td>(-2, 4)</td>
+<td align="right">406.843143</td>
+</tr>
+<tr>
+<td>F−2</td>
+<td align="right">25600/19683</td>
+<td>E♯−3</td>
+<td align="right">125/96</td>
+<td>(15, -25)</td>
+<td align="right">457.230356</td>
+</tr>
+<tr>
+<td>F−1</td>
+<td align="right">320/243</td>
+<td>E♯−2</td>
+<td align="right">675/512</td>
+<td>(8, -13)</td>
+<td align="right">477.759785</td>
+</tr>
+<tr>
+<td>F♯−2</td>
+<td align="right">25/18</td>
+<td>E×−3</td>
+<td align="right">91125/65536</td>
+<td>(11, -18)</td>
+<td align="right">569.205856</td>
+</tr>
+<tr>
+<td>G♭</td>
+<td align="right">1024/729</td>
+<td>F♯−1</td>
+<td align="right">45/32</td>
+<td>(4, -6)</td>
+<td align="right">589.735285</td>
+</tr>
+<tr>
+<td>G−2</td>
+<td align="right">3200/2187</td>
+<td>F×−3</td>
+<td align="right">375/256</td>
+<td>(14, -23)</td>
+<td align="right">660.651927</td>
+</tr>
+<tr>
+<td>G−1</td>
+<td align="right">40/27</td>
+<td>F×−2</td>
+<td align="right">6075/4096</td>
+<td>(7, -11)</td>
+<td align="right">681.181357</td>
+</tr>
+<tr>
+<td>A♭♭+1</td>
+<td align="right">16384/10935</td>
+<td>G</td>
+<td align="right">3/2</td>
+<td>(0, 1)</td>
+<td align="right">701.710786</td>
+</tr>
+<tr>
+<td>A♭−2</td>
+<td align="right">819200/531441</td>
+<td>G♯−3</td>
+<td align="right">125/81</td>
+<td>(17, -28)</td>
+<td align="right">752.097999</td>
+</tr>
+<tr>
+<td>A♭−1</td>
+<td align="right">10240/6561</td>
+<td>G♯−2</td>
+<td align="right">25/16</td>
+<td>(10, -16)</td>
+<td align="right">772.627428</td>
+</tr>
+<tr>
+<td>A♭</td>
+<td align="right">128/81</td>
+<td>G♯−1</td>
+<td align="right">405/256</td>
+<td>(3, -4)</td>
+<td align="right">793.156857</td>
+</tr>
+<tr>
+<td>A−2</td>
+<td align="right">400/243</td>
+<td>G×−3</td>
+<td align="right">3375/2048</td>
+<td>(13, -21)</td>
+<td align="right">864.073499</td>
+</tr>
+<tr>
+<td>H♭♭+1</td>
+<td align="right">2048/1215</td>
+<td>A</td>
+<td align="right">27/16</td>
+<td>(-1, 3)</td>
+<td align="right">905.132357</td>
+</tr>
+<tr>
+<td>B−2</td>
+<td align="right">102400/59049</td>
+<td>A♯−3</td>
+<td align="right">125/72</td>
+<td>(16, -26)</td>
+<td align="right">955.519570</td>
+</tr>
+<tr>
+<td>B−1</td>
+<td align="right">1280/729</td>
+<td>A♯−2</td>
+<td align="right">225/128</td>
+<td>(9, -14)</td>
+<td align="right">976.048999</td>
+</tr>
+<tr>
+<td>B</td>
+<td align="right">16/9</td>
+<td>A♯−1</td>
+<td align="right">3645/2048</td>
+<td>(2, -2)</td>
+<td align="right">996.578428</td>
+</tr>
+<tr>
+<td>H−2</td>
+<td align="right">50/27</td>
+<td>A×−3</td>
+<td align="right">30375/16384</td>
+<td>(12, -19)</td>
+<td align="right">1067.495070</td>
+</tr>
+<tr>
+<td>C♭</td>
+<td align="right">4096/2187</td>
+<td>H−1</td>
+<td align="right">15/8</td>
+<td>(5, -7)</td>
+<td align="right">1088.024500</td>
+</tr>
+<tr>
+<td>C♭+1</td>
+<td align="right">256/135</td>
+<td>H</td>
+<td align="right">243/128</td>
+<td>(-2, 5)</td>
+<td align="right">1108.553929</td>
+</tr>
+<tr>
+<td>C−2</td>
+<td align="right">12800/6561</td>
+<td>H♯−3</td>
+<td align="right">125/64</td>
+<td>(15, -24)</td>
+<td align="right">1158.941142</td>
+</tr>
+<tr>
+<td>C−1</td>
+<td align="right">160/81</td>
+<td>H♯−2</td>
+<td align="right">2025/1024</td>
+<td>(8, -12)</td>
+<td align="right">1179.470571</td>
+</tr>
+</tbody></table></div>
+<h3>1画面の同一Hz</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>画面</th>
+<th align="right">鍵数</th>
+<th align="right">異なる発音周波数</th>
+<th>重複の扱い</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>純正調</td>
+<td align="right">80</td>
+<td align="right">80</td>
+<td>各18調・P/Oの全状態で重複なし</td>
+</tr>
+<tr>
+<td>1/8スキスマ</td>
+<td align="right">80</td>
+<td align="right">80</td>
+<td>各18調・P/Oの全状態で重複なし</td>
+</tr>
+<tr>
+<td>12平均律・80鍵 長調</td>
+<td align="right">80</td>
+<td align="right">46</td>
+<td>同一半音に複数のID。例は X と S</td>
+</tr>
+<tr>
+<td>12平均律・80鍵 短調</td>
+<td align="right">80</td>
+<td align="right">43</td>
+<td>P/O休止時に白鍵の一部が別の上鍵と重なる</td>
+</tr>
+<tr>
+<td>12平均律・従来比較</td>
+<td align="right">46</td>
+<td align="right">46</td>
+<td>1半音1鍵</td>
+</tr>
+</tbody></table></div>
+<p>80鍵平均律短調の43音高は、長調の七度位置や三度位置などの割当が短調規則で動くことに起因します。足りない音の自動追加や重複鍵の削除はしません。同じHzでも発音・離鍵は独立しており、重ねて鳴らすと音量が上がることがあります。鍵ID別の重複は et-duplicates.csv に収録しました。</p>
+<h2 id="s05"><span>05</span>コンマシフトと主音周波数</h2>
+<p>C₀＝261.625565 Hz、オクターブ移動0、鍵ID 0:Z。単位はHz、小数第6位までの表示です。各欄は左から <strong>−1 ／ 0 ／ ＋1</strong>。平均律はコンマを無効化した1値です。</p>
+<h3>純正調と12平均律</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>調</th>
+<th align="right">−1 Hz</th>
+<th align="right">0 Hz</th>
+<th align="right">＋1 Hz</th>
+<th align="right">平均律 Hz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G−1 長調</td>
+<td align="right">191.404163</td>
+<td align="right">193.796715</td>
+<td align="right">196.219174</td>
+<td align="right">195.997718</td>
+</tr>
+<tr>
+<td>g−1 短調</td>
+<td align="right">191.404163</td>
+<td align="right">193.796715</td>
+<td align="right">196.219174</td>
+<td align="right">195.997718</td>
+</tr>
+<tr>
+<td>A♭ 長調</td>
+<td align="right">204.164440</td>
+<td align="right">206.716496</td>
+<td align="right">209.300452</td>
+<td align="right">207.652349</td>
+</tr>
+<tr>
+<td>A−1 長調</td>
+<td align="right">215.329683</td>
+<td align="right">218.021304</td>
+<td align="right">220.746570</td>
+<td align="right">220.000000</td>
+</tr>
+<tr>
+<td>a−1 短調</td>
+<td align="right">215.329683</td>
+<td align="right">218.021304</td>
+<td align="right">220.746570</td>
+<td align="right">220.000000</td>
+</tr>
+<tr>
+<td>b−1 短調</td>
+<td align="right">226.849378</td>
+<td align="right">229.684995</td>
+<td align="right">232.556058</td>
+<td align="right">233.081880</td>
+</tr>
+<tr>
+<td>B 長調</td>
+<td align="right">229.684995</td>
+<td align="right">232.556058</td>
+<td align="right">235.463009</td>
+<td align="right">233.081880</td>
+</tr>
+<tr>
+<td>H−1 長調</td>
+<td align="right">242.245894</td>
+<td align="right">245.273967</td>
+<td align="right">248.339892</td>
+<td align="right">246.941650</td>
+</tr>
+<tr>
+<td>c−1 短調</td>
+<td align="right">255.205550</td>
+<td align="right">258.395620</td>
+<td align="right">261.625565</td>
+<td align="right">261.625565</td>
+</tr>
+<tr>
+<td>C 長調</td>
+<td align="right">258.395620</td>
+<td align="right">261.625565</td>
+<td align="right">264.895885</td>
+<td align="right">261.625565</td>
+</tr>
+<tr>
+<td>D♭ 長調</td>
+<td align="right">272.219254</td>
+<td align="right">275.621994</td>
+<td align="right">279.067269</td>
+<td align="right">277.182631</td>
+</tr>
+<tr>
+<td>D−1 長調</td>
+<td align="right">287.106244</td>
+<td align="right">290.695072</td>
+<td align="right">294.328761</td>
+<td align="right">293.664768</td>
+</tr>
+<tr>
+<td>d−1 短調</td>
+<td align="right">287.106244</td>
+<td align="right">290.695072</td>
+<td align="right">294.328761</td>
+<td align="right">293.664768</td>
+</tr>
+<tr>
+<td>E♭ 長調</td>
+<td align="right">306.246660</td>
+<td align="right">310.074744</td>
+<td align="right">313.950678</td>
+<td align="right">311.126983</td>
+</tr>
+<tr>
+<td>E−1 長調</td>
+<td align="right">322.994525</td>
+<td align="right">327.031956</td>
+<td align="right">331.119856</td>
+<td align="right">329.627557</td>
+</tr>
+<tr>
+<td>f−1 短調</td>
+<td align="right">340.274067</td>
+<td align="right">344.527493</td>
+<td align="right">348.834087</td>
+<td align="right">349.228231</td>
+</tr>
+<tr>
+<td>F 長調</td>
+<td align="right">344.527493</td>
+<td align="right">348.834087</td>
+<td align="right">353.194513</td>
+<td align="right">349.228231</td>
+</tr>
+<tr>
+<td>F♯−1 長調</td>
+<td align="right">363.368840</td>
+<td align="right">367.910951</td>
+<td align="right">372.509838</td>
+<td align="right">369.994422</td>
+</tr>
+</tbody></table></div>
+<h3>1/8スキスマ A　変換後のコンマ</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>調</th>
+<th align="right">−1 Hz</th>
+<th align="right">0 Hz</th>
+<th align="right">＋1 Hz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G−1 長調</td>
+<td align="right">191.593258</td>
+<td align="right">193.878745</td>
+<td align="right">196.191496</td>
+</tr>
+<tr>
+<td>g−1 短調</td>
+<td align="right">191.593258</td>
+<td align="right">193.878745</td>
+<td align="right">196.191496</td>
+</tr>
+<tr>
+<td>A♭ 長調</td>
+<td align="right">204.394973</td>
+<td align="right">206.833170</td>
+<td align="right">209.300452</td>
+</tr>
+<tr>
+<td>A−1 長調</td>
+<td align="right">215.481613</td>
+<td align="right">218.052061</td>
+<td align="right">220.653172</td>
+</tr>
+<tr>
+<td>a−1 短調</td>
+<td align="right">215.481613</td>
+<td align="right">218.052061</td>
+<td align="right">220.653172</td>
+</tr>
+<tr>
+<td>b−1 短調</td>
+<td align="right">227.169607</td>
+<td align="right">229.879480</td>
+<td align="right">232.621678</td>
+</tr>
+<tr>
+<td>B 長調</td>
+<td align="right">229.879480</td>
+<td align="right">232.621678</td>
+<td align="right">235.396587</td>
+</tr>
+<tr>
+<td>H−1 長調</td>
+<td align="right">242.348432</td>
+<td align="right">245.239370</td>
+<td align="right">248.164794</td>
+</tr>
+<tr>
+<td>c−1 短調</td>
+<td align="right">255.493716</td>
+<td align="right">258.541462</td>
+<td align="right">261.625565</td>
+</tr>
+<tr>
+<td>C 長調</td>
+<td align="right">258.541462</td>
+<td align="right">261.625565</td>
+<td align="right">264.746457</td>
+</tr>
+<tr>
+<td>D♭ 長調</td>
+<td align="right">272.565077</td>
+<td align="right">275.816465</td>
+<td align="right">279.106639</td>
+</tr>
+<tr>
+<td>D−1 長調</td>
+<td align="right">287.349349</td>
+<td align="right">290.777097</td>
+<td align="right">294.245734</td>
+</tr>
+<tr>
+<td>d−1 短調</td>
+<td align="right">287.349349</td>
+<td align="right">290.777097</td>
+<td align="right">294.245734</td>
+</tr>
+<tr>
+<td>E♭ 長調</td>
+<td align="right">306.549213</td>
+<td align="right">310.205993</td>
+<td align="right">313.906394</td>
+</tr>
+<tr>
+<td>E−1 長調</td>
+<td align="right">323.176828</td>
+<td align="right">327.031956</td>
+<td align="right">330.933072</td>
+</tr>
+<tr>
+<td>f−1 短調</td>
+<td align="right">340.706346</td>
+<td align="right">344.770581</td>
+<td align="right">348.883298</td>
+</tr>
+<tr>
+<td>F 長調</td>
+<td align="right">344.770581</td>
+<td align="right">348.883298</td>
+<td align="right">353.045075</td>
+</tr>
+<tr>
+<td>F♯−1 長調</td>
+<td align="right">363.471371</td>
+<td align="right">367.807167</td>
+<td align="right">372.194684</td>
+</tr>
+</tbody></table></div>
+<h3>1/8スキスマ B　81/80固定</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>調</th>
+<th align="right">−1 Hz</th>
+<th align="right">0 Hz</th>
+<th align="right">＋1 Hz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G−1 長調</td>
+<td align="right">191.485181</td>
+<td align="right">193.878745</td>
+<td align="right">196.302230</td>
+</tr>
+<tr>
+<td>g−1 短調</td>
+<td align="right">191.485181</td>
+<td align="right">193.878745</td>
+<td align="right">196.302230</td>
+</tr>
+<tr>
+<td>A♭ 長調</td>
+<td align="right">204.279674</td>
+<td align="right">206.833170</td>
+<td align="right">209.418585</td>
+</tr>
+<tr>
+<td>A−1 長調</td>
+<td align="right">215.360061</td>
+<td align="right">218.052061</td>
+<td align="right">220.777712</td>
+</tr>
+<tr>
+<td>a−1 短調</td>
+<td align="right">215.360061</td>
+<td align="right">218.052061</td>
+<td align="right">220.777712</td>
+</tr>
+<tr>
+<td>b−1 短調</td>
+<td align="right">227.041461</td>
+<td align="right">229.879480</td>
+<td align="right">232.752973</td>
+</tr>
+<tr>
+<td>B 長調</td>
+<td align="right">229.749805</td>
+<td align="right">232.621678</td>
+<td align="right">235.529449</td>
+</tr>
+<tr>
+<td>H−1 長調</td>
+<td align="right">242.211724</td>
+<td align="right">245.239370</td>
+<td align="right">248.304862</td>
+</tr>
+<tr>
+<td>c−1 短調</td>
+<td align="right">255.349592</td>
+<td align="right">258.541462</td>
+<td align="right">261.773231</td>
+</tr>
+<tr>
+<td>C 長調</td>
+<td align="right">258.395620</td>
+<td align="right">261.625565</td>
+<td align="right">264.895885</td>
+</tr>
+<tr>
+<td>D♭ 長調</td>
+<td align="right">272.411323</td>
+<td align="right">275.816465</td>
+<td align="right">279.264171</td>
+</tr>
+<tr>
+<td>D−1 長調</td>
+<td align="right">287.187256</td>
+<td align="right">290.777097</td>
+<td align="right">294.411811</td>
+</tr>
+<tr>
+<td>d−1 短調</td>
+<td align="right">287.187256</td>
+<td align="right">290.777097</td>
+<td align="right">294.411811</td>
+</tr>
+<tr>
+<td>E♭ 長調</td>
+<td align="right">306.376289</td>
+<td align="right">310.205993</td>
+<td align="right">314.083568</td>
+</tr>
+<tr>
+<td>E−1 長調</td>
+<td align="right">322.994525</td>
+<td align="right">327.031956</td>
+<td align="right">331.119856</td>
+</tr>
+<tr>
+<td>f−1 短調</td>
+<td align="right">340.514154</td>
+<td align="right">344.770581</td>
+<td align="right">349.080213</td>
+</tr>
+<tr>
+<td>F 長調</td>
+<td align="right">344.576097</td>
+<td align="right">348.883298</td>
+<td align="right">353.244339</td>
+</tr>
+<tr>
+<td>F♯−1 長調</td>
+<td align="right">363.266338</td>
+<td align="right">367.807167</td>
+<td align="right">372.404757</td>
+</tr>
+</tbody></table></div>
+<h3>演奏で再現できる差</h3>
+<ul>
+<li><strong>C と c−1</strong> を選び、長調0・短調＋1とします。c−1 の元主音は 80/81。純正調とスキスマAではそれぞれのコンマで打ち消され、Cと主音がそろいます。スキスマBでは c−1 側だけ約261.773231 Hzになります。</li>
+<li><strong>G−1 と g−1</strong> は同じ主音比20/27を持ちます。長短を同じ位置にすれば主音の周波数がそろい、短調の白鍵の違いを聴けます。位置を変えれば長短で別々の主音高を保てます。</li>
+<li><strong>E♯−2 と F−1</strong> は、C長調の上鍵 0:F と f−1 短調の白鍵 0:Z で比較できます。長短とも0なら、純正調で1スキスマ差、スキスマで同じ音高です。</li>
+</ul>
+<p>同じ比で移動することを、主音だけでなく全鍵について検算しました。シフト前後の同じ2音の商を比較した最大相対誤差は 2.22×10⁻¹⁶。主音以外も含む任意の2音に対する不変性は、02章の式で共通係数が消えることから従います。計算用の全精度と画面表示の丸めは区別してください。</p>
+<h2 id="s06"><span>06</span>検証報告</h2>
+<p>検証日 2026年12月19日。Windows、Chrome 159.0.8154.112、Playwright 1.62.1、Node.js 24.24.0、Python 3.12.16。ブラウザーは独立したテスト用プロファイルで動かし、音声出力はミュートしました。実際の AudioContext と発振器を計測しています。実機リードの周波数測定やスピーカーの出音の録音は行っていません。</p>
+<h3>既存機能の回帰</h3>
+<p>旧版の報告書にある28,800件の母集団をソースから再現しました。元ZIPには当時の試験プログラム本体が含まれていなかったため、同一条件を列挙する比較コードを新たに書き、旧版と新版を別のページで実行しました。旧報告書の結果を合否判定には使用していません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>試験</th>
+<th>試験数と結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>純正調・コンマ0</td>
+<td>18調 × P/O 4状態 × 5オクターブ設定 × 80鍵 ＝ 28,800件／基準。旧版と数値が厳密一致</td>
+</tr>
+<tr>
+<td>12平均律・従来比較</td>
+<td>12主音 × 5オクターブ設定 × 46鍵 ＝ 2,760件／基準。旧版と数値が厳密一致</td>
+</tr>
+<tr>
+<td>入力と復帰</td>
+<td>起動時＋C₀入力6例＋A₋₁入力6例＋初期値復帰の14条件。計441,840件が一致</td>
+</tr>
+<tr>
+<td>比・表記・配置</td>
+<td>起動時とリセット後に全調・全P/Oの音名、鍵盤の比またはセント、oct欄、色分け、aria-labelを比較。鍵IDと各鍵の配置スタイルも一致</td>
+</tr>
+<tr>
+<td>比例性</td>
+<td>初期基準からの倍率誤差の最大値 3.33×10⁻¹⁶。判定上限 10⁻¹⁴</td>
+</tr>
+</tbody></table></div>
+<p>C₀入力は 261.625565、264、262.8、259.555556、220、400 Hz。A₋₁入力は 438、440、432、436.042608、366.666667、666.666666 Hz。数値が厳密一致したという記述は、同一ブラウザーで旧版と新版の返す数値を比較した結果です。</p>
+<h3>新機能の数値検証</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>検査</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新たな全件照合</td>
+<td>純正調3位置、スキスマA・B各3位置で計259,200件。80鍵平均律は18調×80鍵×5状態＝7,200件。計266,400件合格</td>
+</tr>
+<tr>
+<td>検算式</td>
+<td>3の指数による補正式 r·s^(−b/8) と実装の整数対評価を比較。全モードの周波数の最大相対誤差 1.11×10⁻¹⁵。上限10⁻¹³</td>
+</tr>
+<tr>
+<td>コンマ</td>
+<td>±1と0の周波数の商を検査。倍率の最大相対誤差 4.44×10⁻¹⁶。任意の共通の1鍵に対する他79鍵の相対比の最大変化 2.22×10⁻¹⁶</td>
+</tr>
+<tr>
+<td>オクターブ</td>
+<td>隣接設定213,120組。純正調・スキスマ207,360組はすべて厳密に2倍。平均律5,760組のうち1,348組は二進丸め差、最大相対誤差6.66×10⁻¹⁶</td>
+</tr>
+<tr>
+<td>同一性</td>
+<td>78×78＝6,084組を8乗有理数と整数対で照合。異なる元比間の一致は重複を除いて29組</td>
+</tr>
+<tr>
+<td>鍵盤表示</td>
+<td>スキスマA/B合計11,520鍵分を検査。分数なし、主名と別名を確認。うち括弧付き8,548件。音名計算はPythonからも検算</td>
+</tr>
+<tr>
+<td>重複</td>
+<td>コンマ0の80鍵を全ペア比較。18調×（純正4＋A4＋B4＋平均律1）×3,160組＝739,440組。数式と計算Hzの一致を確認</td>
+</tr>
+<tr>
+<td>独立検算</td>
+<td>Pythonの有理数と50桁の十進演算でCSVの53,280周波数セルを確認。15桁に出力した後の最大相対誤差 4.65×10⁻¹⁵。上限2×10⁻¹⁴</td>
+</tr>
+<tr>
+<td>無効データ</td>
+<td>7/4や不正な比7例、±2・小数・NaN・文字列など不正シフト10例を拒否。UIの位置は三値に固定</td>
+</tr>
+</tbody></table></div>
+<p>平均律の最初の試験では「隣接oct設定がJavaScriptの値でも常にちょうど2倍」とした判定で不一致が出ました。旧式は2のべき乗を各半音位置で別々に評価します。既存式との厳密一致を保ち、音程の検算では丸め差を測って許容値と比較しました。異名同音の判定にはこの許容値を使いません。</p>
+<p>新規の全件照合の件数には、純正調0とスキスマのA/Bで位置0が同じ結果になる場合も含みます。異なる音高の総数ではありません。</p>
+<h3>演奏、画面、配布</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>方法と結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基準入力</td>
+<td>正常54例、拒否120例。全角、範囲両端、桁超過、指数、不正、取消、両欄からのリセットを確認</td>
+</tr>
+<tr>
+<td>反復</td>
+<td>3音律でC/Aの未編集適用6,000回と音律切替300回を実行。固定音と内部値にドリフトなし。切替後にC₀が範囲を外れる両方向を拒否</td>
+</tr>
+<tr>
+<td>独立記憶</td>
+<td>長調−1・短調＋1を保持して切替。長短6調で同じ位置・反対位置・0・元の位置を各25周。元の周波数に厳密復帰</td>
+</tr>
+<tr>
+<td>5点タッチ</td>
+<td>48 kHz。Chromeのタッチ入力で X/D/G/H/Z を同時に押鍵。純正調2条件・スキスマA/Bの計4条件。Bキーで4音だけ変わって復帰し、再アタックなし。実発振器の周波数パラメーターとも照合</td>
+</tr>
+<tr>
+<td>発音中の変更</td>
+<td>コンマ・方式・音律・基準・P/O・移調・oct変更、SUSTAIN、重複鍵、滑奏、再打鍵、フォーカス喪失、全消音を確認。60回の急速切替を含む主試験で開始396個、終了396個、不正な設定0</td>
+</tr>
+<tr>
+<td>帯域</td>
+<td>24 kHzの音声環境で初期化前の高い基準を発音時に抑止。初期化後の範囲超過と＋1の余裕不足を拒否。基準を下げて発音復帰</td>
+</tr>
+<tr>
+<td>画面</td>
+<td>320×568〜1920×1080の24寸法×日英×4画面＝192表示。両入力欄のエラー時384表示。操作部の重なりと抽出した音名の領域超過なし。1024×768では旧版・新版とも鍵盤高395 CSS px</td>
+</tr>
+<tr>
+<td>オフライン</td>
+<td>ループバックHTTPSの専用スコープで6リソースを保存。旧版相当の2種類のキャッシュに置いた検査データを保持。通信停止後も再読込・設定変更・発音・全消音が成功</td>
+</tr>
+</tbody></table></div>
+<p>初回の表示試験で長い重変記号が鍵幅を超えたため、音名の実測幅だけを調整する処理を追加しました。画面検査の音名は8調とO切替を抽出しています。全調の文字列検査と、各寸法での字形幅の検査は範囲が異なります。744×1133では旧版日本語の鍵盤高771 pxに対し日英4画面の最小値758 px。幅849 px以下では既存の横移動スライダーを使います。</p>
+<h2 id="s07"><span>07</span>制約と未確定事項</h2>
+<ol>
+<li><strong>歴史的解釈</strong>　短調規則は田中佐先生のご教示に基づく仮説です。実機の基準音、格子原点、調表示板、C-over、膝板と切替の対応、各個体の測定条件は確定していません。438 Hzは計算例です。</li>
+<li><strong>比較条件</strong>　スキスマのA/Bは対等に試せます。Aは格子の変換を調べる初期条件です。最終採用、2つの旧綴りの処理、最後の入力音を固定する方針は研究上の判断事項です。長短調の内部配置や下声を自動修正しません。</li>
+<li><strong>平均律の扱い</strong>　80鍵投影は新版の比較計算です。旧版との厳密な比較は「46鍵・従来比較」を使います。基準欄 A₋₁ は平均律で鳴る A4 と異なります。</li>
+<li><strong>計算と実音</strong>　Hzは基音の計算値です。基音の計算上の範囲は全条件で約20.119〜15,377.344 Hz。検査は基音と発振器への設定を対象としています。全倍音の再生、PCM一致、実機との音響的一致や聴感上の識別可能性は保証していません。</li>
+<li><strong>実機試験</strong>　実物のUSB足ペダル、iPad実機、Safari / WebKit、端末固有のキーボード、実際の音響出力、長時間演奏、本番サーバーと既設Workerの共存は未確認です。Edgeはテスト用プロセスが起動完了前に終了し、判定結果に含めていません。サイトへの配信は行っていません。</li>
+</ol>
+<h3>実機での最終確認手順</h3>
+<ul>
+<li>iPadを横向きにして起動し、C長調のE♯−2の下に (F−1) が収まり、隣の鍵のタッチ範囲が変わらないことを確認します。</li>
+<li>画面Oオフで X/D/G/H と主音を押し、ペダルを踏んで離します。対象4音だけが変わり、押し直さずに戻ることを確認します。画面Oオンでも試します。</li>
+<li>SUSTAIN中にコンマ、音律、基準の順に変更し、音や一時ペダル表示が残らないことを確認します。通常の演奏音量から開始し、低音・高音は端末の再生範囲内で試します。</li>
+<li>必要な環境ではオンライン読込後に通信を切り、再起動と発音を試します。端末・OS・ブラウザー・音声出力・ペダルの設定・再現操作を記録します。</li>
+</ul>
+<h2 id="s08"><span>08</span>検証の再実行とデータの読み方</h2>
+<h3>配布物</h3>
+<ul>
+<li><strong>tanaka-organ-exp3/</strong> はシミュレーター本体です。index.html を開きます。配信時はこのフォルダーの6点だけを独立配置します。</li>
+<li><strong>docs/</strong> に変更点、数式、比較表、検証報告、実行ログがあります。research-v18-exp3.html はこの資料を一つにまとめたオフライン閲覧版です。</li>
+<li><strong>data/</strong> はブラウザーから取り出した数値とその分析です。CSVはUTF-8 BOM付き。分数や鍵IDは表計算ソフトで文字列列に指定してください。日付への自動変換を避けられます。</li>
+<li><strong>tests/</strong> に検査コードと比較用の旧版3ファイルを収録しました。旧版は配信用ではありません。</li>
+<li><strong>SHA256SUMS.txt</strong> は一覧そのものを除くZIP内のファイルを対象とします。</li>
+</ul>
+<h3>手順</h3>
+<p>配布物を展開したルートで実行します。検証時の環境は Node.js 24.24.0、Playwright 1.62.1、Chrome、Python 3.12.16 です。アプリの使用にNode.jsやPythonは不要です。検査では、Playwrightが既に利用できる場合は導入行を省略できます。</p>
+<pre><code class="language-sh">npm install --no-save playwright@1.62.1
+node tests/regression.cjs
+node tests/sweep.cjs
+python tests/analyze.py
+node tests/reference.cjs
+node tests/performance.cjs
+node tests/layout.cjs
+</code></pre>
+<p>既定はインストール済みのChromeを使用します。Playwright同梱のChromiumを使用する場合は別途そのブラウザーをインストールし、環境変数 CHANNEL を bundled にします。performance.cjs はChromiumの複数タッチ注入を使います。旧版コピーを外部から指定する場合は EXP2_DIR で旧 index.html、style.css、app.js のあるフォルダーを指定します。回帰試験は最初に3ファイルのSHA-256を照合します。</p>
+<p>sweep.cjs と analyze.py はこの順で実行します。再実行時は data の出力を更新します。保存版と比較する場合は両方の実行前に環境変数 DATA_DIR を空の出力先に設定してください。CSVの桁末、ブラウザーの丸め件数、レイアウト寸法は環境によって変わり得ます。Pythonの検証は最適化オプションを付けずに実行します。</p>
+<p>オフライン試験は次の2行です。Pythonの実行名が python 以外なら PYTHON に実行ファイルを設定します。試験専用に生成した一時証明書だけをテスト用Chromeで受け入れ、127.0.0.1上の配布資材を確認します。OSの信頼設定には変更を加えません。</p>
+<pre><code class="language-sh">python -m pip install cryptography
+node tests/offline.cjs
+</code></pre>
+<h3>読み取り専用の検算</h3>
+<p>ブラウザーで本体を開き、開発者コンソールから参照できます。0:F は音名Fを指す文字列ではありません。oct=0、内部IDが F の上鍵を指します。</p>
+<pre><code class="language-js">TanakaInspect.state()
+TanakaInspect.anchor()
+TanakaInspect.describeKey(0, &#39;F&#39;)
+TanakaInspect.frequency(0, &#39;Z&#39;)
+TanakaInspect.aliases()
+TanakaTemperament.point(&#39;675/512&#39;)
+TanakaTemperament.point(&#39;320/243&#39;)
+</code></pre>
+<p>describeKey は80鍵上の元比、正規化後の元比、旧音名、格子綴り、別名、整数座標、シフト係数、最終計算Hzを返します。point はシフト前で、x に個別鍵と全体のoctを含みます。純正調では従来の ratioFor と displayedRatio が有理数を返します。スキスマでこれらを参照した場合も変換前の資料比です。46鍵比較の値は equalFrequency(半音ID) で調べます。</p>
+<h3>CSV一覧</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>keys.csv</td>
+<td>18調×P/O 4状態×80鍵＝5,760行。全体octは0。主音・元比・名前・整数対・各方式3位置のHz。et_zero はP/Oともオフの行だけ</td>
+</tr>
+<tr>
+<td>tonics.csv</td>
+<td>18調の主音を抽出。基準C₀＝261.625565 Hz</td>
+</tr>
+<tr>
+<td>lattice.csv</td>
+<td>78元比、旧名、五度数n、添字k、格子綴り、整数対、相手、変換後¢</td>
+</tr>
+<tr>
+<td>enharmonics.csv</td>
+<td>厳密に同じ音高になる29組を1組1行で列挙</td>
+</tr>
+<tr>
+<td>root-intervals.csv</td>
+<td>主音から10本の指定鍵までの比とセント値、全720行</td>
+</tr>
+<tr>
+<td>o-sevenths.csv</td>
+<td>Oオン時の4組×18調×Pの2状態×下声の2規則。fixed はID固定、available は短調Pオンで下声を選び直す条件</td>
+</tr>
+<tr>
+<td>pair-summary.csv</td>
+<td>各調・各状態の5つの半音類、該当組数、異なる値の数、範囲</td>
+</tr>
+<tr>
+<td>pair-details.csv</td>
+<td>長短・P/O別に同じ比の鍵ペアを集約。記号「&gt;」の左が下声ID、右が上声ID</td>
+</tr>
+<tr>
+<td>et-duplicates.csv</td>
+<td>12平均律80鍵画面で同一周波数になる鍵ID群</td>
+</tr>
+<tr>
+<td>sweep.json</td>
+<td>全件照合の集計値、誤差、音域、重複鍵の例</td>
+</tr>
+</tbody></table></div>
+<p>列名の i は0から始まる調番号、minor は短調なら1、PとOはオンなら1、oct と key は鍵IDの両成分です。ji、schA、schB、et は各条件、minus・zero・plus は位置です。et_map_cent は理論的な半音写像の値で、平均律で無効なP/Oを作動させた実測ではありません。各行のオクターブ移動は周波数に 2^octave を掛けて再現できます。</p>
+</article></main>
+<footer><div><a href="#top">ページの先頭へ</a>研究用実験モデル v18-exp3　／　検証資料</div></footer>
+<script>
+const launch=document.querySelector('.launch-organ');
+if(location.pathname.endsWith('/docs/research-v18-exp3.html'))launch.href='../tanaka-organ-exp3/index.html';
+else if(location.protocol==='file:')launch.href='https://reiji-lab.org/tanaka-organ-exp3/';
+document.querySelectorAll('table').forEach(t=>{if(t.rows[0].cells.length>=5)t.parentElement.classList.add('wide')});
+document.querySelectorAll('[name=trial]').forEach(e=>e.addEventListener('change',()=>{
+  const n=Number(e.value),s=32805/32768;
+  document.getElementById('hz').textContent=(261.625565*(n===2?Math.sqrt(s):1)).toFixed(6)+' Hz';
+  document.getElementById('diff').textContent=['基準 C₀ と一致。元の主音比 80/81 とシフト係数 81/80 が相殺します。','基準 C₀ と一致。主音とコンマの両方を同じ規則で変換します。','基準 C₀ より 0.976860¢ 高くなります。変換後の主音に 81/80 を掛けます。'][n];
+}));
+const anchors=[...document.querySelectorAll('nav a')];
+const mark=()=>{const idx=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).length-1;anchors.forEach((a,i)=>a.classList.toggle('selected',i===idx));};
+window.addEventListener('scroll',mark,{passive:true});mark();
+</script></body></html>
