@@ -40,7 +40,7 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 @media(max-width:520px){.launch-organ{width:100%}}
 @media print{.launch-organ{display:none}}
 </style></head><body>
-<header id="top"><div><p><span>田中正平博士　純正調オルガンシミュレーター</span><b>v18-exp3　 /　2026.12.19</b></p>
+<header id="top"><div><p><span>田中正平博士　純正調オルガンシミュレーター</span><b>v18-exp3 表示改訂版　 /　2026.12.19</b></p>
 <div class="report-headline"><div><h1>音程構造とコンマ位置の比較</h1><p>研究用実験モデル　｜　数学的定義・演奏条件・検証記録</p></div>
 <a class="launch-organ" href="./index.html" target="_blank" rel="noopener noreferrer" aria-label="シミュレーターを開く（別タブ）">シミュレーターを開く<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h6v6m0-6-8 8M7 4H3v13h13v-4"/></svg></a>
 </div></div></header>
@@ -53,7 +53,48 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 <p>ここに示す値は数理モデルの計算結果です。実機の測定値や田中正平博士の設計意図との一致は確認していません。</p>
 <h2 id="s01"><span>01</span>変更点と旧版の読み取り</h2>
 <p><strong>起動時の演奏条件は v18-exp2 と同じです。</strong> 数理モデル v18 の固定表から毎回音程を求めます。資料としての短調、基準音、格子原点、調表示板の記号の解釈は未確定です。研究用の設定を追加したことから、実機が同じ方式を採用していたとは結論できません。</p>
-<h3>変更の範囲</h3>
+<h3>v18-exp3 表示改訂版で変わったこと</h3>
+<p>純正調と1/8スキスマの長調・短調で、<strong>コンマ0の音名の添字に選択値を加算</strong>します。添字がない音の元の値は0です。和が0なら添字を省きます。操作のたびに、現在の調、P、実効Oに対応する元名から計算します。表示済みの文字列は次の計算に使いません。移調ボタンの調名はそのままです。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>C長調、P/Oオフ</th>
+<th>白鍵1</th>
+<th>白鍵2</th>
+<th>白鍵3</th>
+<th>スキスマの上鍵の例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>コンマ0</td>
+<td>C</td>
+<td>D</td>
+<td>E−1</td>
+<td>E♯−2 (F−1)</td>
+</tr>
+<tr>
+<td>コンマ＋1</td>
+<td>C+1</td>
+<td>D+1</td>
+<td>E</td>
+<td>E♯−1 (F)</td>
+</tr>
+<tr>
+<td>コンマ−1</td>
+<td>C−1</td>
+<td>D−1</td>
+<td>E−2</td>
+<td>E♯−3 (F−2)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>鍵盤の比とHz</strong>　純正調の鍵盤下段と打鍵欄は、同じ調の主音を1とする比です。上の白鍵3音は中央のオクターブでどの位置でも 1/1、9/8、5/4 です。主音・打鍵Hzはシフト後の値です。主音Hzのツールチップと調ボタンの読み上げにある主音／基準C₀の比にも、各調のコンマと全体のオクターブ移動を含めました。固定した基準周波数は変わりません。</li>
+<li><strong>スキスマの別名</strong>　括弧内も同じ位置だけ動きます。B方式では、添字が示すA方式の格子位置と発音の差を主音Hzのそばに表示します。12平均律では従来どおりシフトを保留します。</li>
+<li><strong>表示の統一</strong>　白鍵と上鍵ごとに、純正調の書体・太さ・大きさ・字間・行間を共用します。添字も主音名と同じ行に置きます。別名は分数と同じ下段に置き、別名がなくても上段の位置を保ちます。幅を超える行だけ横方向に縮めます。鍵の位置とタッチ領域は維持しました。</li>
+<li><strong>ペダル</strong>　G−1調などで実効Oにより音名だけが変化する場合も、発音中の鍵と打鍵欄の表記を同期します。音程計算、シフトの倍率、発振器の制御は従来どおりです。</li>
+</ul>
+<p>検査の範囲と件数は06章、慣用名と格子表記が一致しない例は04章に示します。</p>
+<h3>v18-exp2 からの変更の範囲</h3>
 <div class="table"><table>
 <thead>
 <tr>
@@ -90,7 +131,7 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 <tr>
 <td>音名</td>
 <td>比率辞書、特例、近似名</td>
-<td>純正調の表示を維持。スキスマのみ格子表記・括弧付きの別名・添字を追加</td>
+<td>純正調はコンマ0で旧名を維持。スキスマは格子表記と括弧付きの別名を併用。両音律で添字に選択位置を反映</td>
 </tr>
 <tr>
 <td>発音</td>
@@ -296,6 +337,10 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 </tr>
 </tbody></table></div>
 <p>Aは T(r·81/80) = T(r)·T(81/80) を満たすので格子位置の仮説に向きます。Bは同じ絶対セント幅で全体をずらす対照条件です。B/A = s^(1/2) なので、正方向で B は A より <strong>0.976860394¢</strong> 高く、負方向では逆になります。Bの発音値は変換済み格子に外部係数を掛けた値です。元の格子点の座標にその係数を紛れ込ませません。A/Bはいつでも比較でき、研究者による最終採択は未決です。</p>
+<h3>添字と発音の対応</h3>
+<p>格子表記での添字を j、選択位置を p とします。元比 r に (81/80)ᵖ を掛けると、3の指数は b＋4p、5の指数は c−p。五度数 b＋4c は変わらず、添字 −c だけが <strong>j＋p</strong> になります。純正調とスキスマAはその格子点に対応します。元名が慣用名・近似名なら表示では元の添字を優先し、格子から計算した別の綴りは04章の規則で区別します。</p>
+<p>スキスマBも同じ添字を位置の目印として用います。実際の周波数は <strong>f_B = f_A · s^(p/2)</strong> なので、Aからの差は p · 600 log₂(s) セントです。Bでは＋1で「A比 +0.977¢」、−1で「A比 −0.977¢」と表示し、差が0のときは省きます。表示の丸め値を発音に使いません。もともと T(r₁) = T(r₂) の2点には、どちらの方式でも同じ倍率が掛かります。このため主名と別名の一致は保たれます。</p>
+<p>鍵固有のオクターブを u、全体のオクターブ移動を q とし、上の式の h を u＋q に分けます。純正調での主音／基準C₀ は t · 2^q · (81/80)ᵖ。鍵のHzをこの主音のHzで割ると k · 2^u だけが残ります。鍵盤下の <code>displayedRatio</code> は後者を約分した表示です。</p>
 <h3>基準音と12平均律</h3>
 <p>A₋₁ は C₀ に対する格子比 5/3 の音です。スキスマでは T(5/3) = 5/(2g) ≈ 1.666901790204155。A₋₁指定なら C₀ = A₋₁ · 2g/5。純正調と旧版互換の平均律基準欄では A₋₁ = C₀ · 5/3、C₀ = A₋₁ · 3/5 です。平均律の実際の A4 は移調・oct移動なしで C₀ · 2^(9/12) です。</p>
 <div class="table"><table>
@@ -612,6 +657,7 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 <p>純正調は旧名と ≈ を含めて保持します。スキスマの上段には原則旧名を使い、近似名は格子綴りに替えます。また 125/72 は旧 B−2 を A♯−3 に、125/64 は旧 B♯−3 を H♯−3 にしています。前者は相手側の B−2 と同じ綴りになることを防ぎ、後者はドイツ音名の H と整合させます。打鍵時の下欄には旧名も出します。<strong>この2件の綴りは研究上の確認事項</strong>です。</p>
 <p>旧版では 6/5 と 32/27 がともに E♭、8/5 と 128/81 がともに A♭ と表示される場合があります。上段では旧版の慣用表記を残しています。格子表では前者の各組の高い方が +1 です。2点は変換後も異なります。正確な同一性は比と整数対で確認してください。</p>
 <h3>全29組</h3>
+<p>一覧の音名と比はコンマ0が基準です。鍵盤では各組の両方の添字に同じ選択位置を加えます。元の添字が−3なら−1で−4になり、＋1なら＋1で＋2になります。選択値は常に−1、0、＋1のいずれかです。上段が慣用名の場合、格子の綴りは鍵のツールチップまたは検算用の <code>shiftedGrid</code> で確認できます。</p>
 <p>C₀を0¢とし、元比を [1, 2) にそろえています。左右は純正調での高低順です。スキスマでは左右とも同じ音高です。シフト前の格子で判定しており、長調と短調で異なるコンマを選んだまま調をまたげば、最終的な発音Hzはずれることがあります。</p>
 <div class="table"><table>
 <thead>
@@ -1286,7 +1332,43 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 <p>同じ比で移動することを、主音だけでなく全鍵について検算しました。シフト前後の同じ2音の商を比較した最大相対誤差は 2.22×10⁻¹⁶。主音以外も含む任意の2音に対する不変性は、02章の式で共通係数が消えることから従います。計算用の全精度と画面表示の丸めは区別してください。</p>
 <h2 id="s06"><span>06</span>検証報告</h2>
 <p>検証日 2026年12月19日。Windows、Chrome 159.0.8154.112、Playwright 1.62.1、Node.js 24.24.0、Python 3.12.16。ブラウザーは独立したテスト用プロファイルで動かし、音声出力はミュートしました。実際の AudioContext と発振器を計測しています。実機リードの周波数測定やスピーカーの出音の録音は行っていません。</p>
-<h3>既存機能の回帰</h3>
+<h3>今回の表示改訂の検査</h3>
+<p>改訂前の v18-exp3 で記録した5,760行の元名・比率・周波数を基準に使いました。保存済みのCSVのSHA-256を照合し、表示用の関数とは別に添字を読み取って期待値を計算しました。同じ検査を別条件で繰り返した件数も含みます。下記の各件数は一部が同じ鍵を対象としているため、合算しません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>検査</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>鍵盤の表示とHz</td>
+<td>18調 × P/O 4状態 × 全体oct 5段階 × 80鍵 × 3位置 × 純正調・スキスマA・B ＝ 259,200件合格。元名からの添字、0の省略、読み上げ名、計算Hzを照合。CSVの丸めを含む最大相対誤差は4.67×10⁻¹⁵未満</td>
+</tr>
+<tr>
+<td>括弧内の異名同音</td>
+<td>128,220件で元の組と添字、元比の商を検査。A/Bの差と表示は主音検査の各条件で照合。A比の計算誤差は最大6.88×10⁻¹³¢未満</td>
+</tr>
+<tr>
+<td>比率</td>
+<td>純正調86,400件で下段の比と鍵Hz／主音Hzを照合。主音表示3,240条件、純正調の移調ボタン19,440件を検査。最大相対誤差3.34×10⁻¹⁶未満</td>
+</tr>
+<tr>
+<td>再選択と復帰</td>
+<td>同じ位置を再選択した648条件で鍵盤の文字列が一致。長短調別の記憶、C長調の指定例、12平均律80鍵の1,440件でコンマ添字なしを確認。表示添字の範囲は−4〜＋2、設定値は−1・0・＋1</td>
+</tr>
+<tr>
+<td>書体と配置</td>
+<td>PC 2条件とiPad相当4条件で、各678画面・53,832鍵分を検査。白鍵と上鍵ごとに3音律の書体、太さ、サイズ、字間、行間、中央揃えが一致。80鍵での主名の相対位置差と鍵外への文字の超過はともに最大0 CSS px。上下行の重複なし</td>
+</tr>
+<tr>
+<td>操作と打鍵欄</td>
+<td>各環境でスキスマBの＋1で E♯−1 (F) を保持し、発音中の周波数と打鍵表示を照合。G−1調のコンマ−1で 0:4 を保持し、Bキーの踏下・解放で同じHzのまま G♯−4 → ≈A♭−1 → G♯−4 と表示が復帰</td>
+</tr>
+</tbody></table></div>
+<p>PCは1440×900と1024×768。タッチ操作はChromeでiPad Mini相当の768×1024と1024×768、iPad Pro 11相当の834×1194と1194×834を再現しました。縦向きでは元の横移動方式を維持しています。初回は表示窓の外側まで画面座標で判定したため、両端の鍵を遮蔽と誤判定しました。全鍵の文字と鍵の境界を直接比較し、さらにスライダーを左端・右端・初期位置に動かして、全鍵が表示でき音名の位置で該当する鍵を操作できることを検査しました。実機のSafari固有のフォントとタッチ挙動は未確認です。</p>
+<p><strong>計算と発音への影響</strong>　改訂前の v18-exp3 と比較し、<code>temperament.js</code>、周波数計算、鍵盤比の選択と約分、発振器の生成・開始・停止、ペダル再調律の関数が一致しました。再生成したCSV 9点と集計JSON 1点も全ファイルがバイト単位で一致しました。元名の列を出力する試験では、各条件の記録前にコンマ0を明示的に選び直しています。</p>
+<h3>v18-exp2 からの既存機能の回帰</h3>
 <p>旧版の報告書にある28,800件の母集団をソースから再現しました。元ZIPには当時の試験プログラム本体が含まれていなかったため、同一条件を列挙する比較コードを新たに書き、旧版と新版を別のページで実行しました。旧報告書の結果を合否判定には使用していません。</p>
 <div class="table"><table>
 <thead>
@@ -1416,7 +1498,7 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 </ol>
 <h3>実機での最終確認手順</h3>
 <ul>
-<li>iPadを横向きにして起動し、C長調のE♯−2の下に (F−1) が収まり、隣の鍵のタッチ範囲が変わらないことを確認します。</li>
+<li>iPadを横向きにして起動し、スキスマA、C長調で E♯−2 の下に (F−1) が収まるか確認します。＋1で E♯−1 (F)、−1で E♯−3 (F−2) になることを確認し、隣の鍵も弾きます。Bで「A比」の符号を確認し、縦向きでも試します。</li>
 <li>画面Oオフで X/D/G/H と主音を押し、ペダルを踏んで離します。対象4音だけが変わり、押し直さずに戻ることを確認します。画面Oオンでも試します。</li>
 <li>SUSTAIN中にコンマ、音律、基準の順に変更し、音や一時ペダル表示が残らないことを確認します。通常の演奏音量から開始し、低音・高音は端末の再生範囲内で試します。</li>
 <li>必要な環境ではオンライン読込後に通信を切り、再起動と発音を試します。端末・OS・ブラウザー・音声出力・ペダルの設定・再現操作を記録します。</li>
@@ -1433,6 +1515,8 @@ footer{padding:16px 0 28px;border-top:1px solid #c7d5cb;color:var(--leaf);font-s
 <h3>手順</h3>
 <p>配布物を展開したルートで実行します。検証時の環境は Node.js 24.24.0、Playwright 1.62.1、Chrome、Python 3.12.16 です。アプリの使用にNode.jsやPythonは不要です。検査では、Playwrightが既に利用できる場合は導入行を省略できます。</p>
 <pre><code class="language-sh">npm install --no-save playwright@1.62.1
+node tests/display.cjs
+node tests/typography.cjs
 node tests/regression.cjs
 node tests/sweep.cjs
 python tests/analyze.py
@@ -1441,6 +1525,7 @@ node tests/performance.cjs
 node tests/layout.cjs
 </code></pre>
 <p>既定はインストール済みのChromeを使用します。Playwright同梱のChromiumを使用する場合は別途そのブラウザーをインストールし、環境変数 CHANNEL を bundled にします。performance.cjs はChromiumの複数タッチ注入を使います。旧版コピーを外部から指定する場合は EXP2_DIR で旧 index.html、style.css、app.js のあるフォルダーを指定します。回帰試験は最初に3ファイルのSHA-256を照合します。</p>
+<p>表示検査の display.cjs は同梱された data/keys.csv が改訂前の記録と同一か検査してから実行します。先に元データを上書きしないでください。typography.cjs はChromeでPC 2条件とタッチ端末4条件を検査します。対応する記録は docs/display.log と docs/typography.log です。</p>
 <p>sweep.cjs と analyze.py はこの順で実行します。再実行時は data の出力を更新します。保存版と比較する場合は両方の実行前に環境変数 DATA_DIR を空の出力先に設定してください。CSVの桁末、ブラウザーの丸め件数、レイアウト寸法は環境によって変わり得ます。Pythonの検証は最適化オプションを付けずに実行します。</p>
 <p>オフライン試験は次の2行です。Pythonの実行名が python 以外なら PYTHON に実行ファイルを設定します。試験専用に生成した一時証明書だけをテスト用Chromeで受け入れ、127.0.0.1上の配布資材を確認します。OSの信頼設定には変更を加えません。</p>
 <pre><code class="language-sh">python -m pip install cryptography
@@ -1452,11 +1537,17 @@ node tests/offline.cjs
 TanakaInspect.anchor()
 TanakaInspect.describeKey(0, &#39;F&#39;)
 TanakaInspect.frequency(0, &#39;Z&#39;)
+TanakaInspect.tonicAgainstC()
 TanakaInspect.aliases()
 TanakaTemperament.point(&#39;675/512&#39;)
 TanakaTemperament.point(&#39;320/243&#39;)
 </code></pre>
 <p>describeKey は80鍵上の元比、正規化後の元比、旧音名、格子綴り、別名、整数座標、シフト係数、最終計算Hzを返します。point はシフト前で、x に個別鍵と全体のoctを含みます。純正調では従来の ratioFor と displayedRatio が有理数を返します。スキスマでこれらを参照した場合も変換前の資料比です。46鍵比較の値は equalFrequency(半音ID) で調べます。</p>
+<ul>
+<li><code>basePrimary</code> と <code>primary</code> はコンマ0の主名と表示中の主名です。<code>legacy</code> は旧来の綴りです。<code>grid</code> と <code>shiftedGrid</code> は格子の元の綴りと、選択位置を添字に反映した綴りです。</li>
+<li><code>aliases</code> の各項目の <code>ratio</code> と <code>baseName</code> は元比と元の格子名、<code>name</code> は表示中の別名です。<code>TanakaInspect.aliases()</code> はコンマ0の一覧を返します。</li>
+<li><code>step</code> は適用位置、<code>factor</code> は倍率、<code>frequency</code> はシフト後のHzです。<code>offsetFromA</code> はスキスマBの発音とAとの差をセントで表し、その他の条件では0です。<code>tonicAgainstC()</code> は純正調のときだけシフト後の主音／基準C₀を分数で返します。</li>
+</ul>
 <h3>CSV一覧</h3>
 <div class="table"><table>
 <thead>
@@ -1467,7 +1558,7 @@ TanakaTemperament.point(&#39;320/243&#39;)
 </thead>
 <tbody><tr>
 <td>keys.csv</td>
-<td>18調×P/O 4状態×80鍵＝5,760行。全体octは0。主音・元比・名前・整数対・各方式3位置のHz。et_zero はP/Oともオフの行だけ</td>
+<td>18調×P/O 4状態×80鍵＝5,760行。全体octは0。名前と整数対はコンマ0。周波数は各方式の3位置を収録。et_zero はP/Oともオフの行だけ</td>
 </tr>
 <tr>
 <td>tonics.csv</td>

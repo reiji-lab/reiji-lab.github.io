@@ -169,15 +169,30 @@
     const aliases=[...set].filter(a=>a!==r).map(a=>Object.freeze({ratio:a,name:T.latticeName(T.point(a))}));
     spellings.set(r,Object.freeze(aliases));
   }
+  // Always start from the spelling at position zero, never from DOM text.
+  // A displayed index may exceed ±1, but it never becomes a shift setting.
+  function shiftedName(base,step) {
+    if(!step)return base;
+    const suffix=/([+−-])(\d+)$/.exec(base);
+    const n=step+(suffix?(suffix[1]==='+'?1:-1)*Number(suffix[2]):0);
+    return (suffix?base.slice(0,suffix.index):base)+(n<0?'−'+(-n):n>0?'+'+n:'');
+  }
   function labelFor(oct,key) {
     const legacy=nameFor(oct,key), r=pitchClass(tonicRatio(),ratioFor(key));
-    const grid=T.latticeName(T.point(r));
-    // Two legacy spellings conflict with German lattice notation (see report).
-    // The JI labels remain byte-for-byte unchanged.
-    const primary=state.mode==='sch'&&(legacy.startsWith('≈')||r==='125/72'||r==='125/64')?grid:legacy;
-    const aliases=state.mode==='sch'?spellings.get(r):[];
-    return {primary,legacy,grid,source:r,aliases};
+    const grid=T.latticeName(T.point(r)), step=position();
+    const sch=state.mode==='sch';
+    const basePrimary=state.equal?equalName(T.point(ratioFor(key)).et+12*oct):
+      sch&&(legacy.startsWith('≈')||r==='125/72'||r==='125/64')?grid:legacy;
+    // Apply the same shift to both members of the original exact pair.
+    // Method B adds a common residual in Hz, without changing equivalence.
+    const aliases=sch?spellings.get(r).map(a=>({
+      ratio:a.ratio,baseName:a.name,name:shiftedName(a.name,step)
+    })):[];
+    return {primary:shiftedName(basePrimary,step),basePrimary,legacy,grid,
+      shiftedGrid:shiftedName(grid,step),source:r,aliases};
   }
+  const offsetFromA=()=>state.mode==='sch'&&state.method==='B'&&position()!==0
+    ? 1200*Math.log2(factor()/T.shiftFactor('sch',position(),'A')) : 0;
   function frequency(oct,key) {
     if(state.equal) return equalFrequency(T.point(ratioFor(key)).et+12*oct);
     const f=state.mode==='ji'
@@ -188,7 +203,7 @@
   function describeKey(oct,key) {
     const k=ratioFor(key),pt=pair(tonicRatio(),k,oct+state.octave);
     return {key,oct,tonic:tonicRatio(),relative:k,...labelFor(oct,key),point:pt,
-      step:position(),factor:factor(),frequency:frequency(oct,key)};
+      step:position(),factor:factor(),offsetFromA:offsetFromA(),frequency:frequency(oct,key)};
   }
   // 12平均律では純正調と同じモデル基準Cを使う。
   // 18調は最も近い100セント単位へ写像し、すべての鍵間隔を厳密に2^(1/12)とする。
@@ -221,6 +236,18 @@
     else if(oct<0)d*=2**(-oct);
     const factor=gcd(n,d);
     return `${n/factor}/${d/factor}`;
+  }
+  // Only JI has a rational tonic readout. Include the family-specific
+  // shift and the octave control, unlike the within-keyboard fractions.
+  function tonicAgainstC(index) {
+    const [,source,minor]=TONICS[index];
+    let [n,d]=source.split('/').map(Number);
+    const step=minor?state.minorComma:state.majorComma;
+    if(step){n*=step>0?81:80;d*=step>0?80:81;}
+    n*=2**Math.max(0,state.octave);
+    d*=2**Math.max(0,-state.octave);
+    const common=gcd(n,d);
+    return `${n/common}/${d/common}`;
   }
   const idFor = (oct,key) => `${oct}:${key}`;
   function noteFromId(id) { const [oct,key]=id.split(':');return {oct:Number(oct),key}; }
@@ -335,7 +362,9 @@
     updateNoteStatus(id,freq);
     updateKeyVisual(id);
   }
+  let lastNoteId=null;
   function updateNoteStatus(id,freq){
+    lastNoteId=id;
     const edo=id.startsWith('edo:');
     const semitone=edo?Number(id.slice(4)):null;
     const {oct,key}=edo?{oct:null,key:null}:noteFromId(id);
@@ -344,23 +373,18 @@
       el('note-status').textContent=`${equalName(n)} · ${text('12平均律','12-TET')} · ${equalCents(n)} · ${text('計算値','Calculated')} ${freq.toFixed(3)} Hz`;
       return;
     }
-    if(state.mode==='sch'||(!edo&&position()!==0)){
-      const {primary,aliases,legacy}=labelFor(oct,key);
-      const prior=primary!==legacy&&!legacy.startsWith('≈')?text(' 旧 ',' prev. ')+legacy:'';
+    if(!edo){
+      const {primary,basePrimary,aliases,legacy}=labelFor(oct,key);
+      const prior=basePrimary!==legacy&&!legacy.startsWith('≈')?text(' 旧 ',' prev. ')+shiftedName(legacy,position()):'';
       const note=[primary,...aliases.map(x=>'('+x.name+')')].join(' ')+prior;
-      const mode=state.mode==='sch'?text('1/8スキスマ','⅛ schisma')+' '+state.method:text('純正調','Just');
-      el('note-status').textContent=`${note} · ${mode} · ${text('コンマ','Comma')} ${signed(position())} · ${text('発音計算値','Calculated')} ${freq.toFixed(3)} Hz`;
+      const mode=state.mode==='sch'?text('1/8スキスマ','⅛ schisma')+' '+state.method:
+        TONICS[state.tonic][0]+' '+modeName(minorMode())+' · '+text('主音比 ','Ratio ')+displayedRatio(oct,key);
+      el('note-status').textContent=`${note} · ${mode} · ${text('コンマ','Comma')} ${signed(position())} · ${text('計算値','Calculated')} ${freq.toFixed(3)} Hz`;
       return;
     }
-    if(english){
-      const tuning=edo ? `12-TET · ${equalCents(semitone)} from tonic`
-        : `${TONICS[state.tonic][0]} ${modeName(minorMode())} · Ratio ${ratioFor(key)}`;
-      el('note-status').textContent=`${edo?equalName(semitone):nameFor(oct,key)} · ${tuning} · Calculated ${freq.toFixed(3)} Hz`;
-      return;
-    }
-    el('note-status').textContent=edo
+    el('note-status').textContent=!english
       ? `${equalName(semitone)} · 12平均律 · 基準主音から ${equalCents(semitone)} · 計算値 ${freq.toFixed(3)} Hz`
-      : `${nameFor(oct,key)} · ${TONICS[state.tonic][0]} ${minorMode()?'短調':'長調'} · モデル比率 ${ratioFor(key)} · 計算値 ${freq.toFixed(3)} Hz`;
+      : `${equalName(semitone)} · 12-TET · ${equalCents(semitone)} from tonic · Calculated ${freq.toFixed(3)} Hz`;
   }
   // ペダルによる実効O変更時のみ、鳴っている音を同一時刻で再調律する。
   // オシレータ・ゲイン・押鍵情報は保持し、再アタックやグライドを加えない。
@@ -448,10 +472,10 @@
       return;
     }
     // 純正調は元の18調、長短調、−1補正の文字をすべて維持。
-    TONICS.forEach(([name,ratio,minor],index)=>{
+    TONICS.forEach(([name,,minor],index)=>{
       const b=document.createElement('button');b.type='button';
       b.className='tonic-btn'+(minor?' minor':'')+(state.tonic===index?' active':'');
-      b.textContent=name;b.setAttribute('aria-label',`${name} ${modeName(minor)}`+(state.mode==='ji'?' '+ratio:''));
+      b.textContent=name;
       b.setAttribute('aria-pressed',String(state.tonic===index));
       b.addEventListener('click',()=>{
         if(state.tonic===index)return;
@@ -548,20 +572,15 @@
         kind:'black',oct:Math.floor(position/7),edoSemi:semitone});
     }
   }
-  // The original text stays searchable while the comma indices are typeset below the line.
-  function setSpelling(node,label){
-    if(node.textContent===label)return;
-    const m=/([−+]\d+)(\)?)$/.exec(label);
-    if(!m){node.textContent=label;return;}
-    const index=document.createElement('sub');index.textContent=m[1];
-    node.replaceChildren(label.slice(0,m.index),index,m[2]);
-  }
-  // Read all ink-box widths before writing styles. Never resize a touch target.
+  // Shared JI typography. Keep the original font size and touch targets.
+  // Compress just the lines which would otherwise exceed their key's width.
   function fitSpellings(){
-    if(state.mode!=='sch')return;
-    const labels=el('keyboard').querySelectorAll('.key-note-name,.key-alias:not(:empty)');
+    const labels=el('keyboard').querySelectorAll('.key-note-name,.key-alias:not(:empty),.key-ratio');
     const measured=Array.from(labels,label=>[label,Math.min(1,(label.parentElement.clientWidth-2)/Math.max(1,label.offsetWidth))]);
-    for(const [label,scale] of measured)label.style.transform=scale<1?'scaleX('+scale+')':'';
+    for(const [label,scale] of measured){
+      const style=scale<1?'scaleX('+scale+')':'';
+      if(label.style.transform!==style)label.style.transform=style;
+    }
   }
   window.addEventListener('resize',fitSpellings);
   document.fonts?.addEventListener?.('loadingdone',fitSpellings);
@@ -577,17 +596,18 @@
         elem.setAttribute('aria-label',text(`12平均律 ${name}、主音から${pitch}`,`12-TET ${name}, ${pitch} from tonic`));
         elem.classList.remove('ratio-switched');
       }else{
+        const {primary,aliases,shiftedGrid}=labelFor(oct,key);
+        title.textContent=primary;
+        if(primary===shiftedGrid)elem.removeAttribute('title');
+        else elem.title=text('格子表記 ','Grid spelling ')+shiftedGrid;
         if(state.mode==='sch'){
-          const {primary,aliases}=labelFor(oct,key);
           const alias=aliases.map(a=>'('+a.name+')').join(' ');
-          setSpelling(title,primary);
-          setSpelling(elem.querySelector('.key-alias'),alias);
+          elem.querySelector('.key-alias').textContent=alias;
           elem.setAttribute('aria-label',`${octaveLabel(oct)} ${primary} ${alias}`.trim());
         }else{
-          const name=nameFor(oct,key),ratio=displayedRatio(oct,key);
-          title.textContent=name;
+          const ratio=displayedRatio(oct,key);
           elem.querySelector('.key-ratio').textContent=ratio;
-          elem.setAttribute('aria-label',`${octaveLabel(oct)} ${name}${text('、比率 ',', ratio ')}${ratio}`);
+          elem.setAttribute('aria-label',`${octaveLabel(oct)} ${primary}${text('、比率 ',', ratio ')}${ratio}`);
         }
         elem.classList.toggle('ratio-switched',ratioFor(key)!==BASE[key]);
       }
@@ -616,7 +636,15 @@
     el('mode-label').textContent=classic()?equalName(0)+' · '+text('12平均律','12-TET'):
       tonicName+' '+modeName(minorMode())+(state.equal?'':' · '+signed(position()));
     el('tuning-value').textContent=text('主音 ','Tonic ')+frequency(0,'Z').toFixed(3)+' Hz';
-    el('tuning-value').title=state.mode==='ji'?text('シフト前の主音比 ','Unshifted tonic ratio ')+tonicRatio():
+    const againstC=text('主音 / 基準C₀ ','Tonic / C₀ ');
+    if(!classic())TONICS.forEach(([name,,minor],i)=>{
+      const info=state.mode==='ji'?' · '+againstC+tonicAgainstC(i):'';
+      el('tonic-grid').children[i].setAttribute('aria-label',name+' '+modeName(minor)+info);
+    });
+    const offset=offsetFromA(),notice=el('sch-offset');
+    notice.hidden=!offset;
+    notice.textContent=offset?text('A比 ','vs A ')+(offset>0?'+':'−')+Math.abs(offset).toFixed(3)+'¢':'';
+    el('tuning-value').title=state.mode==='ji'?againstC+tonicAgainstC(state.tonic):
       text('コンマとオクターブ移動を含む計算値','Calculated with octave and comma offsets');
     el('mode-description').textContent=state.equal?(classic()?text('12主音 · 100¢刻み','12 tonics · 100¢'):text('コンマは同度 · P/O休止','Comma = 0¢ · P/O off')):
       sch ? text('括弧内は同じ音高','( ) = same pitch'):text('18調 · 分数は主音からの比','18 keys · ratios from tonic');
@@ -663,7 +691,12 @@
     const changed=before!==effectiveO()&&!state.equal;
     if(changed)retuneActiveVoices();
     updateUI();
-    if(changed)updateRatios();
+    if(changed){
+      updateRatios();
+      // G−1 has O-dependent spelling exceptions even on unchanged pitches.
+      const active=voices.get(lastNoteId);
+      if(active)updateNoteStatus(lastNoteId,active.freq);
+    }
   }
   const isPedalKey=e=>e.code==='KeyB';
   function installPedal(){
@@ -923,7 +956,7 @@
   // 開発者向け読み取り専用の比率検査（演奏時には使用しない）
   window.TanakaInspect=Object.freeze({
     referenceC,latticeA:referenceA,anchor:()=>({...anchor}),
-    describeKey,commaFactor:factor,
+    describeKey,commaFactor:factor,tonicAgainstC:()=>state.mode==='ji'?tonicAgainstC(state.tonic):null,
     aliases:()=>[...spellings].map(([ratio,aliases])=>({ratio,aliases})),
     voices:()=>Array.from(voices,([id,v])=>({id,hz:v.freq})),echoCount:()=>echoNodes.size,
     tonics:()=>TONICS.map(x=>({label:x[0],ratio:x[1],minor:x[2]})),

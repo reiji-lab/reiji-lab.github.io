@@ -1,7 +1,7 @@
 /* Independent experiment: keep both scope and cache ownership local. */
 const SCOPE = self.registration.scope;
 const PREFIX = 'tanaka-exp3:' + encodeURIComponent(SCOPE) + ':';
-const CACHE = PREFIX + 'v18-exp3-20261219';
+const CACHE = PREFIX + 'v18-exp3-ui1-20261219';
 const FILES = ['./','index.html','style.css','temperament.js','app.js','README.txt'].map(path=>new URL(path,SCOPE).href);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

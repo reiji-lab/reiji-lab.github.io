@@ -66,7 +66,7 @@
           <button type="button" id="octave-up" aria-label="1オクターブ上へ" data-en-label="Up one octave">+1 oct</button>
           <button type="button" id="octave-reset" aria-label="オクターブ移動をゼロに戻す" data-en-label="Reset octave shift">±0 oct</button>
         </div>
-        <div class="tuning-info"><strong id="mode-label">C 長調</strong><span id="tuning-value"></span></div>
+        <div class="tuning-info"><strong id="mode-label">C 長調</strong><span id="tuning-value"></span><small id="sch-offset" aria-live="polite" hidden></small></div>
       </div>
     </section>
 
@@ -96,7 +96,7 @@
         <button id="pitch-apply" type="submit" data-en="Apply">適用</button>
       </div>
       <p class="compare" id="pitch-explain"></p>
-      <p data-en="Switching tunings holds the last edited pitch. The other value is derived anew. An unedited Apply keeps the same reference. Comma shifts affect the sounding notes only. ≈ marks rounding.">音律を変えると、最後に入力した基準音を固定し、もう一方を再計算します。未編集の適用では固定音は変わりません。コンマは発音だけに作用します。≈ は丸めた表示です。</p>
+      <p data-en="Switching tunings holds the last edited pitch. The other value is derived anew. An unedited Apply keeps the same reference. Comma shifts change the key labels and sounding pitches while the reference stays fixed. ≈ marks rounding.">音律を変えると、最後に入力した基準音を固定し、もう一方を再計算します。未編集の適用では固定音は変わりません。コンマは基準周波数を保ったまま、音名の添字と発音を変えます。≈ は丸めた表示です。</p>
       <p data-en="Opening this panel silences all notes and releases the pedal. Apply and Reset also turn off sustain. Reloading restores the default.">設定を開くと全消音し、ペダルの一時入力を解除します。適用・初期値へのリセットでSUSTAINもオフになります。再読み込みで初期値に戻ります。</p>
     </form>
   </dialog>
@@ -109,8 +109,9 @@
       <section class="usage-controls">
         <h3 data-en="Reference, tuning and comma">基準音・音律・コンマ</h3>
         <p data-en="The last edited reference (C₀ or A₋₁) stays fixed. Default C₀ is 261.625565 Hz. A₋₁/C₀ is 5/3 in JI and the classic comparison, and 5/(2g) in 1/8 schisma. 12-TET uses the JI reference in both layouts. Its untransposed A4 is C₀ × 2^(9/12).">最後に入力した C₀ または A₋₁ を固定します。初期値は C₀＝261.625565 Hz。A₋₁/C₀ は純正調で 5/3、1/8スキスマで 5/(2g) です。12平均律では両鍵盤とも純正調の基準表示を使います。移調前の平均律 A4 は C₀ × 2^(9/12) です。</p>
-        <p data-en="The three buttons set one absolute offset for all major keys, and another for all minor keys. Key names describe the unshifted lattice. The tonic and played frequencies include the offset and octave shift. A tuning or offset change silences the keyboard and releases momentary pedal input. Press again to play.">大文字は長調、小文字は短調です。コンマは長調全体と短調全体で別々に記憶し、毎回 0 からの位置を選びます。鍵名と添字はシフト前の格子点を示します。主音と打鍵時の Hz はシフトとオクターブを含む計算値です。音律・コンマの変更時は全消音して一時ペダル入力を解除します。指とペダルを離して再操作してください。</p>
+        <p data-en="The three buttons set one absolute offset for all major keys, and another for all minor keys. Key labels and parenthesized aliases add the selected step to their original indices. A zero index is omitted. Tonic buttons keep their original names. The tonic and played frequencies include the offset and octave shift. A tuning or offset change silences the keyboard and releases momentary pedal input. Press again to play.">大文字は長調、小文字は短調です。コンマは長調全体と短調全体で別々に記憶し、毎回 0 からの位置を選びます。鍵盤の音名と括弧内の別名は元の添字に選択値を加え、0を省略します。移調ボタンは元の調名を保ちます。主音と打鍵時の Hz はシフトとオクターブを含む計算値です。音律・コンマの変更時は全消音して一時ペダル入力を解除します。指とペダルを離して再操作してください。</p>
         <p data-en="In just intonation the step is 81/80. In 1/8 schisma, compare A (mapped comma, 20.529¢) and B (fixed 81/80, 21.506¢) using the selector. A is only the first trial condition. No preferred historical interpretation is assumed.">純正調では 81/80 を使います。1/8スキスマでは音律ボタンの横で、A（変換後のコンマ 20.529¢）と B（81/80 固定 21.506¢）を選びます。A は比較開始時の条件で、採用方式は未確定です。</p>
+        <p data-en="A and B show the same shifted indices. In B the actual sound is 0.976860¢ above A at +1 and 0.976860¢ below A at −1. The signed difference appears by the tonic frequency. At 0 they agree. Both names share the same offset.">スキスマのA・Bは添字を同じ規則で表示します。Bの発音はAに対し、＋1で0.976860¢高く、−1で0.976860¢低く、0で一致します。主音Hzの横または下に「A比」として差を示します。括弧内の別名にも同じ差が加わるため、2音は同じ高さです。</p>
         <p data-en="The fifth g is (3/2) × (32805/32768)^(−1/8). Parentheses show a different source ratio with identical transformed pitch across the 18 keys and P/O states, aligned by octaves. A grid spelling replaces an approximate label or an ambiguous legacy spelling.">五度 g＝(3/2) × (32805/32768)^(−1/8)。括弧内は全18調・P/O状態で得られる別の比のうち、オクターブをそろえて変換後に厳密に一致する音名です。同じ画面に両方の鍵があるとは限りません。近似音名や紛らわしい一部の旧表記には格子から導いた綴りを使います。</p>
         <p data-en="12-TET maps 81/80 to unison. The comma controls and P/O are inactive. Use 80 keys to keep the layout, or select the original 46-key, 12-tonic comparison. Returning to the lattice restores comma settings.">12平均律では 81/80 が同度に写るためコンマは無効です。P/O も休止します。80鍵・18調のまま比較するか、従来の46鍵・12主音を選べます。純正調・スキスマに戻すとコンマ設定が復帰します。</p>
       </section>
@@ -120,7 +121,7 @@
       <p data-en="Comparison with the instrument and verification of historical specifications and hypotheses remain future work.">実機との照合や歴史的な設計仕様・仮説の検証は今後の研究課題です。</p>
       <section class="usage-controls">
         <h3 data-en="Intervals and the O switch">音程表示とO切替</h3>
-        <p data-en="In just intonation, key labels show ratios to the selected tonic. The status line shows the key ratio before octave shifts. Note names are model labels. ≈ denotes an approximate name.">純正調の鍵盤の分数は、選んだ調の主音からの比率です。発音情報欄では、オクターブの違いを反映する前の鍵盤比を示します。音名も本モデルの表記で、≈ は近似音名を示します。</p>
+        <p data-en="In just intonation, key labels show ratios to the selected tonic. The status line shows the same fraction. Where a legacy or approximate spelling differs from the lattice spelling, its index counts from the original label. ≈ is retained.">純正調の鍵盤の分数は、選んだ調の主音からの比率です。打鍵時も同じ比を示します。元の慣用名や近似名が格子の綴りと異なる鍵でも、元の表示を起点に添字を加減します。≈ は近似音名です。</p>
         <p id="o-explanation" data-en="O (7th) approximates the harmonic seventh using 5-limit intervals. It does not produce an exact 7/4.">O（7th）は4鍵の比を切り替えます。対応する下声との間で自然7度（7/4）に近い音程を作るための操作です。短調では下声の選択により異なる音程になります。厳密な7/4にはなりません。</p>
         <p data-en="Tap O to latch it. A USB pedal activates O while held. If O is latched, releasing the pedal leaves it on.">画面のOはタップでオンとオフを切り替えます。USBペダルは踏んでいる間だけOを有効にします。画面のOがオンの場合は、ペダルを離してもオンのままです。</p>
       </section>
