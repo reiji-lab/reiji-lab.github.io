@@ -19,10 +19,6 @@
 .workshop-page .ws-video .ws-preview:hover .ws-play {background:#14798b;}
 .workshop-page .ws-video-title {font-size:1.05em;line-height:1.55;margin:0 0 .65em;font-weight:700;word-break:normal;}
 
-.workshop-page .ws-test-version {margin-top:.8em;padding-top:.4em;border-top:1px solid #c9dadd;}
-.workshop-page .ws-test-version .ws-download {font-weight:700;line-height:1.6;color:#105e6d;}
-.workshop-page .ws-test-version .ws-note {word-break:normal;line-height:1.75;}
-
 /* Listening guide in the simulator section. */
 .workshop-page .ws-dflat {
   margin-top:1.2em;
@@ -87,35 +83,6 @@
   .workshop-page .ws-dflat-body .ws-dflat-link {padding-block:.45em;margin-top:.45em;}
 }
 
-/* v18-exp3 and the two handwritten studies */
-.workshop-page .ws-exp3 {margin-top:1.15em;padding-top:.72em}
-.workshop-page .ws-exp3 .ws-download,
-.workshop-page .ws-study-link {
-  display:inline-block;min-height:44px;padding:.55em 0;color:#105e6d;
-  font:700 .85em/1.6 Verdana,sans-serif;text-decoration:underline;
-  text-underline-offset:.2em;word-break:normal;overflow-wrap:anywhere;
-}
-.workshop-page .ws-exp3 p {max-width:68em}
-.workshop-page .ws-exp3-nav {display:flex;flex-wrap:wrap;column-gap:1.6em;margin-top:.18em}
-.workshop-page .ws-exp3-nav .ws-download {font-size:.82em;font-weight:400}
-.workshop-page .ws-exp3 a:hover,.workshop-page .ws-study-link:hover {color:#14798b;opacity:1}
-.workshop-page .ws-exp3 .ws-nowrap {white-space:nowrap}
-.workshop-page .ws-studies {display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);margin-bottom:1em}
-.workshop-page .ws-study {display:flex;flex-direction:column;align-items:start;min-width:0}
-.workshop-page .ws-study + .ws-study {position:relative}
-.workshop-page .ws-study + .ws-study::before {
-  content:"";position:absolute;inset-block:.28em .55em;left:clamp(-36px,-2.5vw,-16px);
-  width:1px;background:#c9dadd;
-}
-.workshop-page .ws-study h3 {font:700 1.06em/1.55 Verdana,sans-serif;margin:0 0 .52em;word-break:normal}
-.workshop-page .ws-study h3 small {display:block;font:700 .75em/1.6 Verdana,sans-serif;letter-spacing:.08em;color:#116c7d;margin-bottom:.35em}
-.workshop-page .ws-study p {margin:0 0 .22em;line-height:1.85;font-size:.92em;word-break:normal}
-.workshop-page .ws-study-link {margin-top:auto;font-size:.83em}
-.workshop-page .ws-board {width:100%;margin:0 auto}
-.workshop-page .ws-board a {display:block;cursor:zoom-in}
-.workshop-page .ws-board a:hover,.workshop-page .ws-board img:hover {opacity:1}
-.workshop-page .ws-board img {display:block;width:100%;height:auto;max-height:none}
-.workshop-page .ws-board figcaption {padding-top:.65em;font-size:.82em;line-height:1.65;color:#555;text-align:center;word-break:normal}
 .workshop-page .ws-board-view:not([open]) {display:none}
 .workshop-page .ws-board-view[open] {
   box-sizing:border-box;position:fixed;inset:0;width:min(96vw,1880px);height:95vh;height:95dvh;
@@ -138,24 +105,76 @@ html:has(.ws-board-view[open]) {overflow:hidden}
 .workshop-page .ws-board-scroll {display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;background:#12191a}
 .workshop-page .ws-board-slice {margin:auto;flex:none;overflow:hidden}
 .workshop-page .ws-board-scroll img {display:block;width:100%;height:auto;max-width:none;max-height:none;user-select:none}
-@media screen and (max-width:760px) {
-  .workshop-page .ws-exp3-nav {display:block}
-  .workshop-page .ws-exp3-nav .ws-download {display:block}
-  .workshop-page .ws-studies {display:block;margin-bottom:.65em}
-  .workshop-page .ws-study + .ws-study {border-top:1px solid #c9dadd;margin-top:.7em;padding-top:1em}
-  .workshop-page .ws-study + .ws-study::before {content:none}
-  .workshop-page .ws-study h3 {font-size:1.12em}
-  .workshop-page .ws-study p {font-size:1em}
-  .workshop-page .ws-study-link,.workshop-page .ws-exp3 .ws-download {font-size:.94em}
-  .workshop-page .ws-board figcaption {font-size:.88em;text-align:left}
-  .workshop-page .ws-board-view[open] {width:100%;height:100vh;height:100dvh}
-  .workshop-page .ws-board-toolbar {padding:.4em;gap:.32em;font-size:14px;flex-wrap:wrap}
-  .workshop-page .ws-board-toolbar strong {width:100%;font-size:clamp(12px,3.8vw,15px)}
+/* Test versions: keep the existing page typeface for every text link. */
+.workshop-page .ws-trials :is(h2,h3,figure,.ws-test-version) {scroll-margin-top:1em}
+.workshop-page .ws-trial-list {grid-column:2;grid-row:1}
+.workshop-page .ws-trials .ws-test-version + .ws-test-version {
+  border-top:1px solid #c9dadd;margin-top:1.1em;padding-top:.95em;
+}
+.workshop-page .ws-test-version h3 {margin:0 0 .34em;font:inherit;word-break:normal}
+.workshop-page .ws-test-version a.ws-download {
+  display:inline-block;min-height:44px;padding:.3em 0;font:inherit;
+  font-weight:700;line-height:1.65;color:#105e6d;text-decoration:underline;
+  text-underline-offset:.18em;word-break:normal;overflow-wrap:anywhere;
+}
+.workshop-page .ws-test-version a.ws-download:hover {color:#14798b;opacity:1}
+.workshop-page .ws-test-version .ws-nowrap {white-space:nowrap}
+.workshop-page .ws-test-version p {margin:0;word-break:normal;font-size:.96em;line-height:1.85}
+.workshop-page .ws-test-version p + p {margin-top:.6em}
+.workshop-page .ws-test-version p.ws-note {font-size:max(.82em,15px);line-height:1.75}
+.workshop-page .ws-board {grid-column:1;grid-row:1;justify-self:center;max-width:490px}
+.workshop-page .ws-board .ws-preview {
+  position:relative;display:block;width:100%;margin-inline:auto;cursor:zoom-in;
+  max-width:430px;overflow:hidden;
+}
+.workshop-page .ws-board .ws-preview:hover,.workshop-page .ws-board img:hover {opacity:1}
+.workshop-page .ws-board img {display:block;width:100%;height:auto;max-height:none}
+.workshop-page .ws-zoom-mark {
+  display:flex;align-items:center;gap:.34em;position:absolute;right:9px;bottom:9px;
+  border-radius:2px;pointer-events:none;color:white;background:rgba(14,49,54,.92);
+  padding:.55em .75em;font:700 14px/1.2 Verdana,sans-serif;
+}
+.workshop-page .ws-board .ws-preview:hover .ws-zoom-mark {background:#105e6d}
+.workshop-page .ws-board figcaption {margin-top:.8em;font-size:max(.81em,15px);line-height:1.75;color:#444;word-break:normal}
+.workshop-page .ws-board figcaption strong {display:block;font-size:1.07em;text-align:center;color:#333}
+.workshop-page .ws-caption-row {display:grid;grid-template-columns:auto 1fr;gap:.85em;margin-top:.52em}
+.workshop-page .ws-caption-row b {color:#105e6d;white-space:nowrap}
+.workshop-page .ws-try {margin-top:1.45em;padding:1.18em 0 1.35em;border-block:1px solid #bdd4d8;word-break:normal}
+.workshop-page .ws-try :is(h3,h4) {margin:0 0 .48em;line-height:1.6;word-break:normal;text-wrap:pretty}
+.workshop-page .ws-try h3 {font-size:1.07em}
+.workshop-page .ws-try h4 {color:#105e6d;font-size:1em}
+.workshop-page .ws-try p {margin:0;font-size:max(.91em,16px);line-height:1.85}
+.workshop-page .ws-try-pair p + p {margin-top:.62em}
+.workshop-page .ws-try p span {white-space:nowrap;font-variant-numeric:tabular-nums}
+.workshop-page .ws-try-pair {display:grid;grid-template-columns:1fr 1fr;gap:2.3em;margin-top:1em}
+.workshop-page .ws-try-pair > div + div {border-left:1px solid #c9dadd;margin-left:-1.15em;padding-left:1.15em}
+@media screen and (max-width:900px) {
+  .workshop-page .ws-try-pair {grid-template-columns:1fr;gap:1em}
+  .workshop-page .ws-try-pair > div + div {border-left:0;margin-left:0;padding-left:0}
+}
+.workshop-page .ws-board-toolbar button[aria-pressed="true"] {background:#cee5e6;color:#12373c}
+@media screen and (max-width:900px) {
+  .workshop-page .ws-trials .ws-material {column-gap:25px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .workshop-page .ws-board-toolbar {flex-wrap:wrap;padding:.5em;gap:.35em}
+  .workshop-page .ws-board-toolbar strong {width:100%;font-size:clamp(12px,3.7vw,15px)}
   .workshop-page .ws-board-toolbar .ws-close {margin-left:auto}
 }
+@media screen and (max-width:700px) {
+  .workshop-page .ws-trials .ws-material {display:flex;flex-direction:column;gap:1.4em}
+  .workshop-page .ws-trials .ws-board {align-self:center;border-top:1px solid #c9dadd;padding-top:1.4em}
+  .workshop-page .ws-test-version p {font-size:1em}
+  .workshop-page .ws-board-view[open] {width:100%;height:100vh;height:100dvh}
+  .workshop-page .ws-board-toolbar {padding:.4em;gap:4px}
+  .workshop-page .ws-board-toolbar button {padding:0 .4em;font-size:14px}
+}
+@media screen and (max-width:365px) {
+  .workshop-page .ws-trials .p-wide_ttl span {word-break:keep-all;text-wrap:balance}
+  .workshop-page .ws-board-toolbar {gap:3px;padding:.3em}
+  .workshop-page .ws-board-toolbar button {min-width:40px;padding:0 .23em;font-size:13px}
+}
 @media print {
-  .workshop-page .ws-board-view[open],.workshop-page .ws-study-link {display:none}
-  .workshop-page .ws-board {break-inside:avoid;max-width:15cm}
+  .workshop-page .ws-board-view[open],.workshop-page .ws-zoom-mark {display:none}
+  .workshop-page .ws-board {break-inside:avoid}
 }
 </style>
 </head>
@@ -209,22 +228,8 @@ html:has(.ws-board-view[open]) {overflow:hidden}
           <a class="p-img_wrap ws-preview" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener" aria-label="シミュレーターを別タブで開く"><img class="contents_img" src="simulator.webp" width="1200" height="577" alt="純正調オルガンシミュレーター（研究用検証モデル）で基準Cを発音した画面" decoding="async"></a>
         </figure>
         <div class="ws-description">
-          <p class="p-def_txt">通常版では基準Cを261.625565 Hzに設定し、純正調には5-limitの固定比率を使っています。移調や、膝板を参考にした音程切替を試し、12平均律との響きの違いを聴き比べられます。</p>
+          <p class="p-def_txt">従来版では基準Cを261.625565 Hzに設定し、純正調には5-limitの固定比率を使っています。移調や、膝板を参考にした音程切替を試し、12平均律との響きの違いを聴き比べられます。</p>
           <div class="ws-action"><a class="ws-open" href="https://reiji-lab.org/tanaka-organ/" target="_blank" rel="noopener">シミュレーターを開く <span aria-hidden="true">↗</span></a><span class="ws-note">Webアプリケーション / 別タブで開く</span></div>
-          <div class="ws-test-version">
-            <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-variable/" target="_blank" rel="noopener">基準周波数可変版（テスト版）を開く<span class="visually-hidden">（別タブ）</span><span aria-hidden="true"> ↗</span></a>
-            <p class="ws-note">基準C₀（220〜400&nbsp;Hz）またはA₋₁の周波数を入力すると、もう一方の周波数を自動計算します。通常版の音程比と格子構造を保ったまま、響きを聴き比べられます。<br>
-            A₋₁は純正調モデル上の格子点で、周波数はC₀の5/3倍です。12平均律のA4とは異なります。実機の設計上の基準周波数は未確定です。</p>
-          </div>
-        </div>
-      </div>
-      <div class="ws-test-version ws-exp3" id="simulator-exp3">
-        <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/index.html" target="_blank" rel="noopener">音律・コンマ切替版（テスト版 <span class="ws-nowrap">v18-exp3</span>）を開く<span class="visually-hidden">（別タブ）</span><span aria-hidden="true">&nbsp;↗</span></a>
-        <p class="ws-note">純正調、1/8スキスマ・テンペラメント、12平均律を同じ鍵盤で聴き比べられます。純正調と1/8スキスマでは、長調と短調のコンマ位置<span class="ws-nowrap">（−1・0・＋1）</span>を別々に選べます。<br>
-        音律やコンマ位置について複数の仮説を試すための機能です。実機での採用を示すものではありません。</p>
-        <div class="ws-exp3-nav">
-          <a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/research-v18-exp3.html" target="_blank" rel="noopener">v18-exp3 技術解説書「音程構造とコンマ位置の比較」を読む<span class="visually-hidden">（別タブ）</span><span aria-hidden="true">&nbsp;↗</span></a>
-          <a class="ws-download" href="#handwritten">小長谷禮司の手書き資料を見る<span aria-hidden="true">&nbsp;↓</span></a>
         </div>
       </div>
       <details class="ws-dflat" id="d-flat">
@@ -254,6 +259,68 @@ html:has(.ws-board-view[open]) {overflow:hidden}
           <p>②のレ♭は①より約21.51セント高くなります。この音程差を<strong>シントニック・コンマ</strong>と呼び、周波数比で表すと <span class="ws-dflat-key">81/80</span> です。</p>
         </div>
       </details>
+    </section>
+    <section class="ws-section ws-trials" aria-labelledby="simulator-tests">
+      <h2 class="p-wide_ttl" id="simulator-tests"><span>純正調オルガン<wbr>シミュレーター<wbr>（テスト版）</span></h2>
+      <div class="ws-material">
+        <div class="ws-description ws-trial-list">
+          <div class="ws-test-version" id="simulator-exp2">
+            <h3><a class="ws-download" href="https://reiji-lab.org/tanaka-organ-variable/" target="_blank" rel="noopener">基準周波数可変版<wbr><span class="ws-nowrap">（v18-exp2）を開く<span aria-hidden="true">&nbsp;↗</span></span><span class="visually-hidden">（別タブ）</span></a></h3>
+            <p>基準C₀（220〜400&nbsp;Hz）またはA₋₁の周波数を入力すると、もう一方を自動計算します。従来版の音程比と格子構造を保ったまま、基準周波数を変えて響きを聴き比べられます。</p>
+            <p class="ws-note">A₋₁は純正調モデル上の格子点で、周波数はC₀の5/3倍です。12平均律のA4とは異なります。実機の設計上の基準周波数は未確定です。</p>
+          </div>
+          <div class="ws-test-version" id="simulator-exp3">
+            <h3><a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/index.html" target="_blank" rel="noopener">音律・コンマ切替版<wbr><span class="ws-nowrap">（v18-exp3）を開く<span aria-hidden="true">&nbsp;↗</span></span><span class="visually-hidden">（別タブ）</span></a></h3>
+            <p>純正調、1/8スキスマ・テンペラメント、12平均律で同じ曲を弾き、和音の響きを聴き比べられます。鍵盤の配置と18の移調先は共通なので、同じ指使いで比較できます。</p>
+            <p>1/8スキスマでは、純正調でわずかに高さの違う二つの音が同じ高さになる場合、鍵盤に<span class="ws-nowrap">E♯−2（F−1）</span>のように両方の音名を表示します。</p>
+            <p>純正調と1/8スキスマでは、長調と短調のコンマ位置<span class="ws-nowrap">（−1・0・＋1）</span>を別々に選べます。和音の中の音程を保ったまま調全体が上下するため、長調から短調へ移るときに主音の高さがそろう条件を探せます。</p>
+            <p class="ws-note">音律や移調の仕組みに関する仮説を、演奏と周波数の計算値で比較するための実験機能です。実機での採用を示すものではありません。</p>
+          </div>
+          <div class="ws-test-version ws-test-guide">
+            <h3><a class="ws-download" href="https://reiji-lab.org/tanaka-organ-exp3/research-v18-exp3.html" target="_blank" rel="noopener">技術解説書<wbr><span class="ws-nowrap">（v18-exp3）を読む<span aria-hidden="true">&nbsp;↗</span></span><span class="visually-hidden">（別タブ）</span></a></h3>
+            <p>「音程構造とコンマ位置の比較」では、音律の変換式、各調の五度・三度・七度の比較、異名同音になる29組の一覧、コンマシフトの検証結果を確認できます。</p>
+          </div>
+        </div>
+        <figure id="handwritten" class="ws-figure ws-board">
+          <a class="ws-preview" href="reiji-schisma.webp" data-board-part="point" target="_blank" rel="noopener" aria-label="小長谷禮司の手書き資料を拡大する">
+            <img src="reiji-schisma-preview.webp" width="1536" height="2048" loading="lazy" decoding="async" alt="ホワイトボードの横線の上にコラールの和音進行、下に五度の連なりと1/8スキスマ・テンペラメントの計算式。">
+            <span class="ws-zoom-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>拡大</span>
+          </a>
+          <figcaption>
+            <strong>小長谷禮司の手書き資料</strong>
+            <span class="ws-caption-row" id="chorale"><b>上半分</b><span>1996年の純正調オルガンレクチャーコンサートで第1曲として演奏されたコラールの和音進行。一部に禮司本人の解釈を含みます。</span></span>
+            <span class="ws-caption-row" id="schisma"><b>下半分</b><span>1/8スキスマ・テンペラメントの解説図。五度を重ねた音の並びと、完全五度の幅を求める計算を示しています。</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="ws-try" id="try-exp3">
+        <h3>v18-exp3で試す二つの比較</h3>
+        <p>初期設定で「音を有効にする」を押します。設定を切り替えると音が止まるので、同じ位置の鍵を弾き直してください。</p>
+        <div class="ws-try-pair">
+          <div>
+            <h4>音律を変えると、三度と五度はどう変わる？</h4>
+            <p>C長調で「Ⅰ」と書かれた白鍵の「CとE−1」「CとG」を一組ずつ鳴らし、「純正調」から「1/8スキスマ」に切り替えます。長三度はどちらも5/4のままですが、完全五度は少し狭くなります。Gを弾いたときの表示は<span>392.438&nbsp;Hz</span>から<span>392.383&nbsp;Hz</span>に変わります。</p>
+            <p>次に「12平均律」で同じ位置のCとEを鳴らすと、今度は長三度の幅も変わります。</p>
+          </div>
+          <div>
+            <h4>長調と短調の主音を同じ高さにできる？</h4>
+            <p>「純正調」で、移調欄の「C」（長調）から「c−1」（短調）に移ると、画面の「主音」は<span>261.626&nbsp;Hz</span>から<span>258.396&nbsp;Hz</span>に下がります。「短調コンマ」を「＋1」にすると、長調の設定を変えずに主音が<span>261.626&nbsp;Hz</span>にそろいます。</p>
+            <p>そのまま「1/8スキスマ」に切り替えると、変換後のコンマを使うA方式では主音がそろい、81/80を使うB方式では短調の主音が<span>261.773&nbsp;Hz</span>になります。</p>
+          </div>
+        </div>
+      </div>
+      <dialog id="board-view" class="ws-board-view" aria-labelledby="board-title">
+        <div class="ws-board-toolbar">
+          <strong id="board-title">小長谷禮司の手書き資料</strong>
+          <button type="button" data-part="top" aria-pressed="false">上半分</button>
+          <button type="button" data-part="bottom" aria-pressed="false">下半分</button>
+          <button type="button" data-zoom="fit">全体</button>
+          <button type="button" data-zoom="out" aria-label="縮小">−</button>
+          <button type="button" data-zoom="in" aria-label="拡大">＋</button>
+          <button type="button" class="ws-close" autofocus>閉じる</button>
+        </div>
+        <div class="ws-board-scroll" tabindex="0" role="region" aria-label="拡大写真。上下左右にスクロールできます"></div>
+      </dialog>
     </section>
     <section class="ws-section" aria-labelledby="videos">
       <h2 class="p-wide_ttl" id="videos"><span>演奏動画</span></h2>
@@ -296,37 +363,6 @@ html:has(.ws-board-view[open]) {overflow:hidden}
           <div class="ws-action"><a class="ws-open" href="tanaka-organ_technical-reference_20261213.pdf" target="_blank" rel="noopener">技術説明資料を見る <span aria-hidden="true">↗</span></a><a class="ws-download" href="tanaka-organ_technical-reference_20261213.pdf" download>PDFをダウンロード</a></div>
         </div>
       </div>
-    </section>
-    <section class="ws-section ws-notes" aria-labelledby="handwritten">
-      <h2 class="p-wide_ttl" id="handwritten"><span>小長谷禮司の手書き資料</span></h2>
-      <div class="ws-studies">
-        <div class="ws-study">
-          <h3 id="chorale"><small>上半分</small>コラールの和音進行</h3>
-          <p>1996年の純正調オルガンレクチャーコンサートで第1曲として演奏されたコラールの和音進行を、小長谷禮司が書き出しました。一部に本人の解釈を含みます。</p>
-          <a class="ws-study-link" href="reiji-schisma.webp" data-board-part="top" target="_blank" rel="noopener">上半分を拡大して見る<span aria-hidden="true">&nbsp;↗</span></a>
-        </div>
-        <div class="ws-study">
-          <h3 id="schisma"><small>下半分</small>1/8スキスマ・テンペラメントの解説図</h3>
-          <p>小長谷禮司が、シントニック・コンマとピタゴラス・コンマの関係を五度の連なりで図解しました。純正な完全五度をスキスマの8分の1だけ狭める計算も記しています。</p>
-          <a class="ws-study-link" href="reiji-schisma.webp" data-board-part="bottom" target="_blank" rel="noopener">下半分を拡大して見る<span aria-hidden="true">&nbsp;↗</span></a>
-        </div>
-      </div>
-      <figure class="ws-board">
-        <a href="reiji-schisma.webp" data-board-part="point" target="_blank" rel="noopener" aria-label="ホワイトボードの写真を拡大する">
-          <img src="reiji-schisma-preview.webp" width="1536" height="2048" loading="lazy" decoding="async" alt="小長谷禮司のホワイトボード。上半分はコラールの和音進行と矢印による書き込み。横線を挟んで下半分は完全五度の計算式と、シントニック・コンマとピタゴラス・コンマを示した五度の連なり。">
-        </a>
-        <figcaption>小長谷禮司 自筆　｜　上半分はコラールの和音進行、下半分は1/8スキスマ・テンペラメントの解説図</figcaption>
-      </figure>
-      <dialog id="board-view" class="ws-board-view" aria-labelledby="board-title">
-        <div class="ws-board-toolbar">
-          <strong id="board-title">小長谷禮司の手書き資料</strong>
-          <button type="button" data-zoom="out" aria-label="縮小">−</button>
-          <button type="button" data-zoom="in" aria-label="拡大">＋</button>
-          <button type="button" data-zoom="fit">全体</button>
-          <button type="button" class="ws-close" autofocus>閉じる</button>
-        </div>
-        <div class="ws-board-scroll" tabindex="0" role="region" aria-label="拡大写真。上下左右にスクロールできます"></div>
-      </dialog>
     </section>
     <section class="ws-section ws-ack" aria-labelledby="thanks">
       <h2 class="p-wide_ttl" id="thanks"><span>謝辞</span></h2>
@@ -372,10 +408,12 @@ html:has(.ws-board-view[open]) {overflow:hidden}
     bottom: [.467, 1, '下半分｜1/8スキスマ・テンペラメント', '小長谷禮司による五度の連なりと1/8スキスマ・テンペラメントの計算式'],
     point: [0, 1, originalTitle, thumb.alt]
   };
+  const crops = [...dialog.querySelectorAll("[data-part]")];
   let portion;
   function selectPart(part) {
     const [a,b,label,description] = parts[part];
     title.textContent = label;
+    for (const c of crops) c.setAttribute("aria-pressed", String(c.dataset.part === part));
     full.alt = description;
     portion = (b - a) * 4 / 3;
     full.style.transform = 'translateY(-' + (a * 100) + '%)';
@@ -417,15 +455,17 @@ html:has(.ws-board-view[open]) {overflow:hidden}
       }
       selectPart(link.dataset.boardPart);
       dialog.showModal();
-      if (link.dataset.boardPart === 'point') {
-        const x = event.detail ? (event.clientX - b.left) / b.width : .5;
-        const y = event.detail ? (event.clientY - b.top) / b.height : .5;
-        setSize(Math.max(b.width * 1.9, 960), x, y);
-      } else {
-        const w = Math.max(800, Math.round(pane.clientWidth * 1.14));
-        setSize(w, .5, 0);
-        if (pane.clientWidth < 650) pane.scrollLeft = w * .085;
-      }
+      const x = event.detail ? (event.clientX - b.left) / b.width : .5;
+      const y = event.detail ? (event.clientY - b.top) / b.height : .5;
+      setSize(Math.max(pane.clientWidth, b.width * 1.9, 920), x, y);
+    });
+  }
+  for (const control of crops) {
+    control.addEventListener('click', () => {
+      selectPart(control.dataset.part);
+      const w = Math.max(800, Math.round(pane.clientWidth * 1.14));
+      setSize(w, .5, 0);
+      if (pane.clientWidth < 650) pane.scrollLeft = w * .085;
     });
   }
   plus.addEventListener('click', () => rescale(1.5));
