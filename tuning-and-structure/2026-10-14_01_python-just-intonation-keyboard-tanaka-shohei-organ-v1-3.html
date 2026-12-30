@@ -1,415 +1,302 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="63">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ</title>
-  <meta name="description" content="Version 1.3 of Reiji's Python just-intonation keyboard referencing Tanaka Shōhei's organ. Independent P and O switching reproduces the separate functions of two knee levers, with a performance trial of Fly Me to the Moon and source code.">
-  <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
-  <link rel="stylesheet" href="../css/tanaka-ratio-table.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ · reiji-lab.org</title>
+<meta name="description" content="Two controls, P and O, change the choice of pitches while preserving the existing ratios.">
+<meta name="robots" content="noindex,follow">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8BWCJ4H4HD');
-  </script>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
+
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/article.js"></script>
 </head>
+<body data-page="63">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/tuning-and-structure/2026-10-14_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-3.html" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><article class="front29 record articleAF art-63" id="readStart" tabindex="-1"><div class="bound29 returnAF"><a href="/performance/#archive" data-go="performance" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Instruments &amp; Performance</span></a></div><div class="readerHero bound29" data-place="opening"><div class="openingAF">
+  <div class="folioAF">Just intonation   /   Python</div><h1><span>Just intonation organ v1.3</span></h1>
+  <div class="creditsAF"><span>Design and testing by Reiji</span><time datetime="2026-10-14">October 14, 2026</time></div>
+  <p class="dekAF">Two controls, P and O, change the choice of pitches while preserving the existing ratios.</p><div class="headActions"><div class="audioLinks"><div class="organAL"><a class="launchAL" data-tool="organ" href="/tanaka-organ/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-label="Play the web organ — A separate model for iPad in landscape., Opens in a new tab"><span>Play the web organ</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><small>A separate model for iPad in landscape.</small></div><a href="https://youtu.be/b7-JpVuswQc" target="_blank" rel="noopener noreferrer" class="readAction" title="Opens in a new tab"><span>Watch the demo</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><button type="button" class="readAction" data-to="edition"><span>Source code</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div></div>
+ </div><div class="photoSlot"><figure class="displayAF previewAJ figure-fig164"><button class="displayPhoto" data-zoom="fig164" aria-label="Full image · Python Just-Intonation Keyboard v1.3 — Default State"><img loading="lazy" class="" alt="Python Just-Intonation Keyboard v1.3 — Default State" src="/assets/plates/fig164-f2565a68.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span aria-live="polite">Python Just-Intonation Keyboard v1.3 — Default State</span><span class="plateMoves"><button data-step="-1" aria-label="Previous image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><span>1 / 2</span><button data-step="1" aria-label="Next image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(0deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></span></figcaption></figure></div></div>
+ <div class="bound29 paperAF"><aside class="sideAF"><div class="holdAF"><div class="contentsAF"><h2>Contents</h2><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#technical" data-to="technical" aria-controls="technical"><span>Implementation</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#program" data-to="program" aria-controls="program"><span>Run the program</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></div>
+ </div></aside>
+ <div class="stickyIndex"><details class="mobileIndex"><summary><span>Contents</span><span class="hereAF">Reiji’s notes</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></summary><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#technical" data-to="technical" aria-controls="technical"><span>Implementation</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#program" data-to="program" aria-controls="program"><span>Run the program</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></details>
+ </div><div class="readingBody"><section class="docPart part-words" data-place="part-words" id="words" aria-labelledby="title-words" tabindex="-1"><h2 id="title-words">Reiji's Words and Ideas</h2><div class="fromSource"><div class="creditAF"><p>Reiji explained this in Japanese, a parent organized the text, and AI translated it into English.</p></div><ul class="legacy-p-obs_numlist">
+<li>
+<b>The main change in v1.3</b><br>
+The biggest change this time is that I separated the harmonic-seventh switching from the P-key switching
+and assigned it to the O key instead.<span class="blockGapAJ"></span>
+In v1.2, I used the P key to switch the ordinary alternative intervals and the harmonic-seventh-related
+intervals together. But on the actual organ, these are operated by separate knee levers.
+So in v1.3, I made P and O independent, allowing them to be switched separately.
+</li>
 
-<body>
-  <header class="p-sub_head">
-    <div class="p-headline_bg">
-      <div class="p-top_mainTtl">
-        <span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound &amp; Structure</span>
-      </div>
-    </div>
-  </header>
+<li>
+<b>Correspondence with the original instrument</b><br>
+The actual instrument has knee levers in the center and on the left for switching intervals.
+In v1.2, I combined the functions of both levers into a single P-key operation, so I could not use
+the central and left levers separately or together.<span class="blockGapAJ"></span>
+In v1.3, P corresponds to the central knee lever, and O corresponds to the left knee lever.
+Now I can use either one independently or activate both at the same time.
+</li>
 
-  <main>
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ul class="breadcrumb_inner">
-        <li><a href="/">Home</a> &gt; </li>
-        <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a> &gt; </li>
-        <li><span>Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ</span></li>
-      </ul>
-    </nav>
+<li>
+<b>Harmonic-seventh-related intervals and consonance</b><br>
+Previously, intervals involving harmonic-seventh-related notes such as Evh7, F#vh7, Avh7, and Bvh7
+could sound muddy to me. Here, the symbol <code>v</code> means lowering the pitch by one syntonic comma.<span class="blockGapAJ"></span>
+By making the harmonic-seventh switching independent through the O key, these intervals now seem
+to harmonize better. As a result, I can play pieces using these notes with almost none of the muddiness
+I heard before.
+</li>
 
-    <p class="p-cont_date">October 14, 2026</p>
-
-    <div class="p-title_bg">
-      <div class="p-title_bg_inner">
-        <h1 class="p-wide_ttl_head_single">
-          Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ
-        </h1>
-      </div>
-    </div>
-
-    <section id="main_contents">
-      <p class="p-overview_txt">
-        <b>Overview:</b><br>
-        This project is version 1.3 of a Python just-intonation keyboard developed by <strong>Reiji (age 10)</strong>,
-        referencing Dr. Tanaka Shōhei’s just-intonation organ.<br><br>
-
-        The main update is the separation of pitch-ratio switching into two independently controllable systems,
-        based on the two knee levers of the historical instrument. In v1.2, ordinary alternative intervals and
-        the alternative intervals used for harmonic-seventh-related notes were switched together using a single P key.
-        It was therefore not possible to operate the two groups separately.<br><br>
-
-        In v1.3, the newly introduced O key controls the four harmonic-seventh-related alternatives, while the P key
-        continues to control the other six alternatives. P and O can be switched on or off independently or activated
-        at the same time. The underlying pitch ratios have not been changed; the update changes how the existing
-        alternatives can be selected during performance.<br><br>
-
-        The octave-shift functions, reed-organ-like synthesized timbre, and short attack echo introduced in v1.2
-        remain available. A performance trial using <i>Fly Me to the Moon</i> demonstrates the v1.3 instrument and its switching mechanism.
-      </p>
-
-      <p class="disclaimer">
-        <b>Note:</b> The observations and design ideas originate from Reiji and are explained in Japanese.
-        A parent organizes the documentation, and AI assists with English translation and coding.
-        The distinction between Reiji's own observations and the AI assistant's inferences is maintained below.
-      </p>
-
-      <div class="p-mov_mod u-mTop60">
-        <span class="p-mov_wrap">
-          <iframe
-            src="https://www.youtube.com/embed/b7-JpVuswQc?rel=0"
-            title="Fly Me to the Moon — Python Just-Intonation Keyboard v1.3 Performance Trial"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </span>
-      </div>
-
-      <h2 class="p-wide_ttl"><span>Reiji's Words and Ideas</span></h2>
-
-      <ul class="p-obs_numlist">
-        <li>
-          <b>The main change in v1.3</b><br>
-          The biggest change this time is that I separated the harmonic-seventh switching from the P-key switching
-          and assigned it to the O key instead.<br><br>
-          In v1.2, I used the P key to switch the ordinary alternative intervals and the harmonic-seventh-related
-          intervals together. But on the actual organ, these are operated by separate knee levers.
-          So in v1.3, I made P and O independent, allowing them to be switched separately.
-        </li>
-
-        <li>
-          <b>Correspondence with the original instrument</b><br>
-          The actual instrument has knee levers in the center and on the left for switching intervals.
-          In v1.2, I combined the functions of both levers into a single P-key operation, so I could not use
-          the central and left levers separately or together.<br><br>
-          In v1.3, P corresponds to the central knee lever, and O corresponds to the left knee lever.
-          Now I can use either one independently or activate both at the same time.
-        </li>
-
-        <li>
-          <b>Harmonic-seventh-related intervals and consonance</b><br>
-          Previously, intervals involving harmonic-seventh-related notes such as Evh7, F#vh7, Avh7, and Bvh7
-          could sound muddy to me. Here, the symbol <code>v</code> means lowering the pitch by one syntonic comma.<br><br>
-          By making the harmonic-seventh switching independent through the O key, these intervals now seem
-          to harmonize better. As a result, I can play pieces using these notes with almost none of the muddiness
-          I heard before.
-        </li>
-
-        <li>
-          <b>The pitch ratios themselves have not changed</b><br>
-          I have not changed the pitch ratios in this version.
-          I simply moved the ratios used for harmonic-seventh-related switching from P to the independent O key.
-          Rather than adding new pitches, I changed how the existing alternatives can be selected.
-        </li>
-      </ul>
-
-      <h2 class="p-wide_ttl"><span>Technical Implementation</span></h2>
-
-      <p class="p-def_txt">
-        <b>1. Two independent pitch-switching systems</b><br>
-        The six notes controlled by P correspond to the central knee-lever function described for this project.
-        The four notes controlled by O correspond to the left knee-lever function.
-        The following ratios are defined in the v1.3 source code.
-      </p>
-
-      <p class="p-ratio_tbl_ttl">P switching — central knee lever</p>
-      <div class="p-ratio_tbl_wrap">
-        <table class="p-ratio_tbl">
-          <thead>
-            <tr><th scope="col">PC key</th><th scope="col">P OFF</th><th scope="col">P ON</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">4</th><td>25/24</td><td>16/15</td></tr>
-            <tr><th scope="row">R</th><td>75/64</td><td>6/5</td></tr>
-            <tr><th scope="row">F</th><td>675/512</td><td>27/20</td></tr>
-            <tr><th scope="row">7</th><td>25/18</td><td>64/45</td></tr>
-            <tr><th scope="row">U</th><td>25/16</td><td>8/5</td></tr>
-            <tr><th scope="row">I</th><td>225/128</td><td>9/5</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="p-ratio_tbl_ttl">O / 7th switching — left knee lever</p>
-      <div class="p-ratio_tbl_wrap">
-        <table class="p-ratio_tbl">
-          <thead>
-            <tr><th scope="col">PC key</th><th scope="col">O OFF</th><th scope="col">O ON</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">X</th><td>9/8</td><td>800/729</td></tr>
-            <tr><th scope="row">D</th><td>81/64</td><td>100/81</td></tr>
-            <tr><th scope="row">G</th><td>40/27</td><td>3200/2187</td></tr>
-            <tr><th scope="row">H</th><td>27/16</td><td>400/243</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="p-def_txt">
-        All ten alternative ratios already existed in v1.2. This version does not change their numerical values.
-        It changes which switching system controls each ratio.<br><br>
-        There are four possible operating states: P OFF / O OFF (both groups at their default ratios),
-        P ON / O OFF (six P-group alternatives), P OFF / O ON (four O-group alternatives),
-        and P ON / O ON (both groups of alternatives at once).<br><br>
-        The code checks the O override first. However, because the P and O groups contain different keys,
-        they do not conflict in normal operation.
-      </p>
-
-      <p class="p-def_txt">
-        <b>2. State management and frequency calculation</b><br>
-        The O key is defined as <code>SEPTIMAL_TOGGLE_KEY = "O"</code>.
-        The ratios for X, D, G, and H are stored in <code>SEPTIMAL_OVERRIDES</code>, while the
-        <code>septimal_mode</code> state tracks whether O switching is enabled.<br><br>
-        The selected state affects the ratio lookup, frequency and cent calculations, visual ratio labels,
-        and the playback cache. The key labels are refreshed through <code>refresh_ratio_labels()</code>
-        whenever P or O is toggled.
-      </p>
-
-      <p class="p-def_txt">
-        <b>3. Reusing generated audio at identical frequencies</b><br>
-        v1.2 prepared sounds for combinations of P state and octave position.
-        v1.3 needs combinations of P state, O state, and octave position.
-        Different combinations can nevertheless produce identical frequencies.<br><br>
-        To avoid generating the same sound repeatedly, v1.3 introduces
-        <code>sound_by_freq</code> and <code>attack_echo_by_freq</code>.
-        Once the sustained tone and attack echo for a frequency have been generated,
-        other switching states that use the same frequency can reuse them.
-      </p>
-
-      <p class="p-def_txt">
-        <b>4. Interface and controls</b><br>
-        A new O / 7th button appears to the left of the keyboard, below the existing P button.
-        It is purple when OFF and orange when ON. Either the physical O key or a mouse click
-        on the button toggles this state. The visible pitch-ratio labels update when the state changes.
-      </p>
-
-      <p class="p-def_txt">
-        <b>5. Features retained from v1.2</b><br>
-        The reference frequency (1/1 = 261.625565 Hz), reed-organ-like harmonic synthesis,
-        short attack echo, and arrangement of white, black, and gray keys remain unchanged.<br><br>
-        Q and W still shift the entire keyboard down or up by one octave, A restores the original octave,
-        and the supported shift range remains −2 to +2 octaves. Notes played from the PC keyboard
-        are sustained while the keys are held, while clicking a note with the mouse sounds it for about
-        0.45 seconds. The display continues to show the last-played note's ratio, frequency, and cent value,
-        and copies its ratio to the clipboard.
-      </p>
-
-      <h2 class="p-wide_ttl"><span>Images</span></h2>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20261014_a_1.png" class="contents_img" alt="Version 1.3 keyboard interface showing separate P and O switching buttons, both OFF">
-        </span>
-        <p class="p-img_cp_ttl">Python Just-Intonation Keyboard v1.3 — Default State</p>
-        <p class="p-img_cp_txt">
-          The complete v1.3 interface with two separate switching buttons on the left.
-          Both P and O are OFF, so the default pitch ratios are displayed.
-          The purple O / 7th button indicates that the harmonic-seventh-related alternatives are disabled.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20261014_a_2.png" class="contents_img" alt="Version 1.3 keyboard interface with O switching ON and alternative ratios shown for X, D, G, and H">
-        </span>
-        <p class="p-img_cp_ttl">O / 7th Switching Enabled</p>
-        <p class="p-img_cp_txt">
-          The O button has turned orange. X, D, G, and H now show the alternative ratios
-          800/729, 100/81, 3200/2187, and 400/243, respectively.
-          P remains OFF, demonstrating that these four notes can be switched independently
-          of the six notes assigned to P.
-        </p>
-      </div>
-
-      <h2 class="p-wide_ttl"><span>How to Run the Program</span></h2>
-      <p class="p-def_txt">
-        This application is written in Python using <code>tkinter</code> and <code>pygame</code>.
-        Save <code>tanakaOrgan_v1_3.py</code> to a folder. The following example assumes that the file
-        is saved in the <code>Downloads</code> folder. Open PowerShell or a terminal and run:
-      </p>
-      <pre class="p-code_sample"><code>cd Downloads
+<li>
+<b>The pitch ratios themselves have not changed</b><br>
+I have not changed the pitch ratios in this version.
+I simply moved the ratios used for harmonic-seventh-related switching from P to the independent O key.
+Rather than adding new pitches, I changed how the existing alternatives can be selected.
+</li>
+</ul></div></section><section class="docPart part-technical" data-place="part-technical" id="technical" aria-labelledby="title-technical" tabindex="-1"><h2 id="title-technical">Technical Implementation</h2><div class="fromSource"><p class="legacy-p-def_txt">
+<b>1. Two independent pitch-switching systems</b><br>
+The six notes controlled by P correspond to the central knee-lever function described for this project.
+The four notes controlled by O correspond to the left knee-lever function.
+The following ratios are defined in the v1.3 source code.
+</p><p class="legacy-p-ratio_tbl_ttl">P switching — central knee lever</p><div class="legacy-p-ratio_tbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-ratio_tbl">
+<thead>
+<tr><th scope="col">PC key</th><th scope="col">P OFF</th><th scope="col">P ON</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">4</th><td>25/24</td><td>16/15</td></tr>
+<tr><th scope="row">R</th><td>75/64</td><td>6/5</td></tr>
+<tr><th scope="row">F</th><td>675/512</td><td>27/20</td></tr>
+<tr><th scope="row">7</th><td>25/18</td><td>64/45</td></tr>
+<tr><th scope="row">U</th><td>25/16</td><td>8/5</td></tr>
+<tr><th scope="row">I</th><td>225/128</td><td>9/5</td></tr>
+</tbody>
+</table>
+</div></div><p class="legacy-p-ratio_tbl_ttl">O / 7th switching — left knee lever</p><div class="legacy-p-ratio_tbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-ratio_tbl">
+<thead>
+<tr><th scope="col">PC key</th><th scope="col">O OFF</th><th scope="col">O ON</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">X</th><td>9/8</td><td>800/729</td></tr>
+<tr><th scope="row">D</th><td>81/64</td><td>100/81</td></tr>
+<tr><th scope="row">G</th><td>40/27</td><td>3200/2187</td></tr>
+<tr><th scope="row">H</th><td>27/16</td><td>400/243</td></tr>
+</tbody>
+</table>
+</div></div><p class="legacy-p-def_txt">
+All ten alternative ratios already existed in v1.2. This version does not change their numerical values.
+It changes which switching system controls each ratio.<span class="blockGapAJ"></span>
+There are four possible operating states: P OFF / O OFF (both groups at their default ratios),
+P ON / O OFF (six P-group alternatives), P OFF / O ON (four O-group alternatives),
+and P ON / O ON (both groups of alternatives at once).<span class="blockGapAJ"></span>
+The code checks the O override first. However, because the P and O groups contain different keys,
+they do not conflict in normal operation.
+</p><p class="legacy-p-def_txt">
+<b>2. State management and frequency calculation</b><br>
+The O key is defined as <code>SEPTIMAL_TOGGLE_KEY = "O"</code>.
+The ratios for X, D, G, and H are stored in <code>SEPTIMAL_OVERRIDES</code>, while the
+<code>septimal_mode</code> state tracks whether O switching is enabled.<span class="blockGapAJ"></span>
+The selected state affects the ratio lookup, frequency and cent calculations, visual ratio labels,
+and the playback cache. The key labels are refreshed through <code>refresh_ratio_labels()</code>
+whenever P or O is toggled.
+</p><p class="legacy-p-def_txt">
+<b>3. Reusing generated audio at identical frequencies</b><br>
+v1.2 prepared sounds for combinations of P state and octave position.
+v1.3 needs combinations of P state, O state, and octave position.
+Different combinations can nevertheless produce identical frequencies.<span class="blockGapAJ"></span>
+To avoid generating the same sound repeatedly, v1.3 introduces
+<code>sound_by_freq</code> and <code>attack_echo_by_freq</code>.
+Once the sustained tone and attack echo for a frequency have been generated,
+other switching states that use the same frequency can reuse them.
+</p><p class="legacy-p-def_txt">
+<b>4. Interface and controls</b><br>
+A new O / 7th button appears to the left of the keyboard, below the existing P button.
+It is purple when OFF and orange when ON. Either the physical O key or a mouse click
+on the button toggles this state. The visible pitch-ratio labels update when the state changes.
+</p><p class="legacy-p-def_txt">
+<b>5. Features retained from v1.2</b><br>
+The reference frequency (1/1 = 261.625565 Hz), reed-organ-like harmonic synthesis,
+short attack echo, and arrangement of white, black, and gray keys remain unchanged.<span class="blockGapAJ"></span>
+Q and W still shift the entire keyboard down or up by one octave, A restores the original octave,
+and the supported shift range remains −2 to +2 octaves. Notes played from the PC keyboard
+are sustained while the keys are held, while clicking a note with the mouse sounds it for about
+0.45 seconds. The display continues to show the last-played note's ratio, frequency, and cent value,
+and copies its ratio to the clipboard.
+</p></div></section><section class="docPart part-plates" data-place="part-plates" id="plates" aria-labelledby="title-plates" tabindex="-1"><h2 id="title-plates">Images</h2><div class="fromSource"><div class="figureRun"><figure class="studyAF study-fig164" data-place="fig0"><button data-zoom="fig164" aria-label="Enlarge · Python Just-Intonation Keyboard v1.3 — Default State"><img loading="lazy" class="" alt="Python Just-Intonation Keyboard v1.3 — Default State" src="/assets/plates/fig164-f2565a68.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">01</span><strong>Python Just-Intonation Keyboard v1.3 — Default State</strong><p>The complete v1.3 interface with two separate switching buttons on the left.
+Both P and O are OFF, so the default pitch ratios are displayed.
+The purple O / 7th button indicates that the harmonic-seventh-related alternatives are disabled.</p></figcaption></figure><figure class="studyAF study-fig165" data-place="fig1"><button data-zoom="fig165" aria-label="Enlarge · O / 7th Switching Enabled"><img loading="lazy" class="" alt="O / 7th Switching Enabled" src="/assets/plates/fig165-7bdf5ccb.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">02</span><strong>O / 7th Switching Enabled</strong><p>The O button has turned orange. X, D, G, and H now show the alternative ratios
+800/729, 100/81, 3200/2187, and 400/243, respectively.
+P remains OFF, demonstrating that these four notes can be switched independently
+of the six notes assigned to P.</p></figcaption></figure></div></div></section><section class="docPart part-program" data-place="part-program" id="program" aria-labelledby="title-program" tabindex="-1"><h2 id="title-program">How to Run the Program</h2><div class="fromSource"><p class="legacy-p-def_txt">
+This application is written in Python using <code>tkinter</code> and <code>pygame</code>.
+Save <code>tanakaOrgan_v1_3.py</code> to a folder. The following example assumes that the file
+is saved in the <code>Downloads</code> folder. Open PowerShell or a terminal and run:
+</p><pre class="legacy-p-code_sample"><code>cd Downloads
 python -m pip install pygame
-python tanakaOrgan_v1_3.py</code></pre>
-      <p class="p-def_txt">
-        To build a Windows executable with PyInstaller, install the tool and run:
-      </p>
-      <pre class="p-code_sample"><code>python -m pip install pyinstaller
-python -m PyInstaller --onefile --windowed tanakaOrgan_v1_3.py</code></pre>
-      <p class="p-note">
-        These commands assume Python is available from the command line.
-        Replace <code>Downloads</code> with the actual folder path if needed.
-        The executable will be generated in the <code>dist</code> folder.
-      </p>
+python tanakaOrgan_v1_3.py</code></pre><p class="legacy-p-def_txt">
+To build a Windows executable with PyInstaller, install the tool and run:
+</p><pre class="legacy-p-code_sample"><code>python -m pip install pyinstaller
+python -m PyInstaller --onefile --windowed tanakaOrgan_v1_3.py</code></pre><p class="personal">
+These commands assume Python is available from the command line.
+Replace <code>Downloads</code> with the actual folder path if needed.
+The executable will be generated in the <code>dist</code> folder.
+</p></div></section><section class="docPart part-edition" data-place="part-edition" id="edition" aria-labelledby="title-edition" tabindex="-1"><h2 id="title-edition">Record details</h2><div class="fromSource"><h3>Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ</h3><p class="legacy-p-overview_txt">
+<b>Overview:</b><br>
+This project is version 1.3 of a Python just-intonation keyboard developed by <strong>Reiji (age 10)</strong>,
+referencing Dr. Tanaka Shōhei’s just-intonation organ.<span class="blockGapAJ"></span>
 
-      <div class="p-spectbl_wrap">
-        <table class="p-spectbl">
-          <colgroup><col width="25%"></colgroup>
-          <tbody>
-            <tr>
-              <th>Source Code</th>
-              <td>
-                <a href="/script/tanakaOrgan_v1_3.py" class="p-speclink" download>
-                  Download tanakaOrgan_v1_3.py
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <th>Performance Trial Video</th>
-              <td>
-                <a href="https://youtu.be/b7-JpVuswQc" class="p-speclink" target="_blank" rel="noopener">
-                  Fly Me to the Moon — Python Just-Intonation Keyboard v1.3 Performance Trial
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <th>Application Used</th>
-              <td><p class="u-subTxt">Python / tkinter / pygame / AI-assisted coding</p></td>
-            </tr>
-            <tr>
-              <th>Tuning Settings</th>
-              <td>
-                <p class="u-subTxt u-mBtm10">Reference frequency: 1/1 = 261.625565 Hz</p>
-                <p class="u-subTxt u-mBtm10">Pitch ratios are represented by rational numbers in a just-intonation framework.</p>
-                <p class="u-subTxt">P and O independently select the existing groups of alternative pitch ratios.</p>
-              </td>
-            </tr>
-            <tr>
-              <th>Version 1.3 Updates</th>
-              <td>
-                <p class="u-subTxt u-mBtm10">Separate P and O switching corresponding to two knee-lever functions.</p>
-                <p class="u-subTxt u-mBtm10">Independent or simultaneous selection of the two groups of alternative intervals.</p>
-                <p class="u-subTxt u-mBtm10">O / 7th on-screen button and live ratio-label updates.</p>
-                <p class="u-subTxt">Frequency-based reuse of generated sound and attack-echo data.</p>
-              </td>
-            </tr>
-            <tr>
-              <th>Retained Functions</th>
-              <td>
-                <p class="u-subTxt u-mBtm10">Reed-organ-like synthesized timbre and attack echo.</p>
-                <p class="u-subTxt u-mBtm10">Octave shifting from −2 to +2 through Q, W, and A.</p>
-                <p class="u-subTxt">The same keyboard layout, default ratios, and alternative ratios as v1.2.</p>
-              </td>
-            </tr>
-            <tr>
-              <th>Update Date</th>
-              <td><p class="u-subTxt">October 14, 2026 — Reiji, age 10</p></td>
-            </tr>
-            <tr>
-              <th>Previous Version</th>
-              <td>
-                <a href="2026-08-31_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-2.html" class="p-speclink">
-                  Python Just-Intonation Keyboard v1.2 — August 31, 2026
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <th>Reference</th>
-              <td>
-                <p class="u-bold">Tanaka Shōhei’s Just-Intonation Organ</p>
-                <p class="u-subTxt u-mBtm10">
-                  Historical organ held in the collection of the Musical Instrument Museum,
-                  Kunitachi College of Music.
-                </p>
-                <p class="u-subTxt">
-                  Kunitachi College of Music, Musical Instrument Museum,
-                  <i>Musical Instrument Collection Management Materials 2: Activity Report, 2018 Edition</i>
-                  (English rendering of the Japanese publication title), pp. 5–28.
-                </p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+The main update is the separation of pitch-ratio switching into two independently controllable systems,
+based on the two knee levers of the historical instrument. In v1.2, ordinary alternative intervals and
+the alternative intervals used for harmonic-seventh-related notes were switched together using a single P key.
+It was therefore not possible to operate the two groups separately.<span class="blockGapAJ"></span>
 
-      <div class="p-ai_mod">
-        <h2 class="p-ai_ttl"><span>AI Assistant’s Notes and Inferences</span></h2>
+In v1.3, the newly introduced O key controls the four harmonic-seventh-related alternatives, while the P key
+continues to control the other six alternatives. P and O can be switched on or off independently or activated
+at the same time. The underlying pitch ratios have not been changed; the update changes how the existing
+alternatives can be selected during performance.<span class="blockGapAJ"></span>
 
-        <p class="p-ai_def u-mBtm10">
-          The defining feature of v1.3 is not the introduction of new pitch ratios, but a redesign of the
-          control structure to reflect the independently operated knee levers of the historical instrument.
-          The following observations distinguish implemented behavior from possible musical interpretations.
-        </p>
+The octave-shift functions, reed-organ-like synthesized timbre, and short attack echo introduced in v1.2
+remain available. A performance trial using <i>Fly Me to the Moon</i> demonstrates the v1.3 instrument and its switching mechanism.
+</p><div class="legacy-p-spectbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-spectbl">
 
-        <ul class="p-ai_txt">
-          <li>
-            <b>From ratio mapping to control-mechanism modeling.</b>
-            The ten alternative ratios were already present in v1.2, but one switch controlled all of them.
-            Separating the switching groups makes it possible to reproduce more combinations of settings.
-            This extends the project from mapping pitches numerically toward modeling how they are selected in performance.
-          </li>
-          <li>
-            <b>A possible explanation for the improved consonance.</b>
-            Reiji reports that certain harmonic-seventh-related passages sound less muddy after the update.
-            Since the ratios themselves are unchanged, one plausible explanation is that O can now select its four
-            alternative notes without simultaneously changing the six P-group notes. The benefit may therefore come
-            from choosing more suitable combinations of pitches, rather than from improving the accuracy of individual ratios.
-            No quantitative beating or spectrum measurements are supplied here.
-          </li>
-          <li>
-            <b>Distinguishing the label “harmonic seventh” from a strict 7-limit ratio.</b>
-            Although the O switch is described in this project as a harmonic-seventh-related function,
-            the four programmed ratios—800/729, 100/81, 3200/2187, and 400/243—contain only the prime factors
-            2, 3, and 5. They are therefore 5-limit ratios, not exact 7-limit intervals such as 7/4.
-            They should also be distinguished from the seventh harmonic component used in v1.2's timbre synthesis.
-          </li>
-          <li>
-            <b>State management and audio reuse.</b>
-            Adding a second switch multiplies the number of control-state combinations.
-            The frequency-keyed caches allow states that result in the same pitch to share their generated audio.
-            This avoids redundant sound generation while preserving the independent P/O controls.
-          </li>
-          <li>
-            <b>Position in the project's development.</b>
-            Earlier versions focused on pitch-ratio playback, sound design, and extending the playable octave range.
-            Version 1.3 preserves those functions while bringing the switching interface closer to the described
-            operation of Tanaka Shōhei’s organ. Reiji's decision to address an audible performance problem through
-            control restructuring, rather than by changing the numerical ratios, is a notable feature of this iteration.
-          </li>
-        </ul>
-      </div>
-    </section>
-  </main>
+<tbody>
+<tr>
+<th>Source Code</th>
+<td>
+<a href="/script/tanakaOrgan_v1_3.py" class="legacy-p-speclink" target="_blank" rel="noopener noreferrer">
+Download tanakaOrgan_v1_3.py
+</a>
+</td>
+</tr>
+<tr>
+<th>Performance Trial Video</th>
+<td>
+<a href="https://youtu.be/b7-JpVuswQc" class="legacy-p-speclink" target="_blank" rel="noopener noreferrer">
+Fly Me to the Moon — Python Just-Intonation Keyboard v1.3 Performance Trial
+</a>
+</td>
+</tr>
+<tr>
+<th>Application Used</th>
+<td><p class="legacy-u-subTxt">Python / tkinter / pygame / AI-assisted coding</p></td>
+</tr>
+<tr>
+<th>Tuning Settings</th>
+<td>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Reference frequency: 1/1 = 261.625565 Hz</p>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Pitch ratios are represented by rational numbers in a just-intonation framework.</p>
+<p class="legacy-u-subTxt">P and O independently select the existing groups of alternative pitch ratios.</p>
+</td>
+</tr>
+<tr>
+<th>Version 1.3 Updates</th>
+<td>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Separate P and O switching corresponding to two knee-lever functions.</p>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Independent or simultaneous selection of the two groups of alternative intervals.</p>
+<p class="legacy-u-subTxt legacy-u-mBtm10">O / 7th on-screen button and live ratio-label updates.</p>
+<p class="legacy-u-subTxt">Frequency-based reuse of generated sound and attack-echo data.</p>
+</td>
+</tr>
+<tr>
+<th>Retained Functions</th>
+<td>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Reed-organ-like synthesized timbre and attack echo.</p>
+<p class="legacy-u-subTxt legacy-u-mBtm10">Octave shifting from −2 to +2 through Q, W, and A.</p>
+<p class="legacy-u-subTxt">The same keyboard layout, default ratios, and alternative ratios as v1.2.</p>
+</td>
+</tr>
+<tr>
+<th>Update Date</th>
+<td><p class="legacy-u-subTxt">October 14, 2026 — Reiji, age 10</p></td>
+</tr>
+<tr>
+<th>Previous Version</th>
+<td>
+<a href="/tuning-and-structure/2026-08-31_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-2.html" class="legacy-p-speclink" rel="noopener noreferrer" data-go="62">
+Python Just-Intonation Keyboard v1.2 — August 31, 2026
+</a>
+</td>
+</tr>
+<tr>
+<th>Reference</th>
+<td>
+<p class="legacy-u-bold">Tanaka Shōhei’s Just-Intonation Organ</p>
+<p class="legacy-u-subTxt legacy-u-mBtm10">
+Historical organ held in the collection of the Musical Instrument Museum,
+Kunitachi College of Music.
+</p>
+<p class="legacy-u-subTxt">
+Kunitachi College of Music, Musical Instrument Museum,
+<i>Musical Instrument Collection Management Materials 2: Activity Report, 2018 Edition</i>
+(English rendering of the Japanese publication title), pp. 5–28.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></section><section class="docPart part-comment" data-place="part-comment" id="comment" aria-labelledby="title-comment" tabindex="-1"><details class="aiFold"><summary><h2 id="title-comment">AI Assistant’s Notes and Inferences</h2><span aria-hidden="true"></span></summary><p class="noteAF">These comments accompanied the original article. They reflect the AI assistant’s interpretation.</p><div class="fromSource">
 
-  <footer>
-    <div class="footer-categories_outer">
-      <dl class="footer-categories_wrap">
-        <dt>Categories</dt>
-        <dd>
-          <ul class="footer-categories">
-            <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-            <li><a href="/performance/">Performance and Interpretation</a></li>
-            <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-            <li><a href="/composition/">Composition and Microtonality</a></li>
-            <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-            <li><a href="/tools/">Apps and Experimental Tools</a></li>
-          </ul>
-        </dd>
-      </dl>
-    </div>
-    <p class="copy">&copy; 2025 Reiji. All rights reserved.</p>
-  </footer>
 
-  <script src="../js/common.js" defer></script>
+<p class="legacy-p-ai_def legacy-u-mBtm10">
+The defining feature of v1.3 is not the introduction of new pitch ratios, but a redesign of the
+control structure to reflect the independently operated knee levers of the historical instrument.
+The following observations distinguish implemented behavior from possible musical interpretations.
+</p>
+
+<ul class="legacy-p-ai_txt">
+<li>
+<b>From ratio mapping to control-mechanism modeling.</b>
+The ten alternative ratios were already present in v1.2, but one switch controlled all of them.
+Separating the switching groups makes it possible to reproduce more combinations of settings.
+This extends the project from mapping pitches numerically toward modeling how they are selected in performance.
+</li>
+<li>
+<b>A possible explanation for the improved consonance.</b>
+Reiji reports that certain harmonic-seventh-related passages sound less muddy after the update.
+Since the ratios themselves are unchanged, one plausible explanation is that O can now select its four
+alternative notes without simultaneously changing the six P-group notes. The benefit may therefore come
+from choosing more suitable combinations of pitches, rather than from improving the accuracy of individual ratios.
+No quantitative beating or spectrum measurements are supplied here.
+</li>
+<li>
+<b>Distinguishing the label “harmonic seventh” from a strict 7-limit ratio.</b>
+Although the O switch is described in this project as a harmonic-seventh-related function,
+the four programmed ratios—800/729, 100/81, 3200/2187, and 400/243—contain only the prime factors
+2, 3, and 5. They are therefore 5-limit ratios, not exact 7-limit intervals such as 7/4.
+They should also be distinguished from the seventh harmonic component used in v1.2's timbre synthesis.
+</li>
+<li>
+<b>State management and audio reuse.</b>
+Adding a second switch multiplies the number of control-state combinations.
+The frequency-keyed caches allow states that result in the same pitch to share their generated audio.
+This avoids redundant sound generation while preserving the independent P/O controls.
+</li>
+<li>
+<b>Position in the project's development.</b>
+Earlier versions focused on pitch-ratio playback, sound design, and extending the playable octave range.
+Version 1.3 preserves those functions while bringing the switching interface closer to the described
+operation of Tanaka Shōhei’s organ. Reiji's decision to address an audible performance problem through
+control restructuring, rather than by changing the numerical ratios, is a notable feature of this iteration.
+</li>
+</ul>
+</div></details></section></div></div><section class="bound29 relatedAF" id="linksAF" data-place="part-linksAF" tabindex="-1"><h2>Related entries</h2><p class="sectionLead29">Compare the pitch layouts and controls that Reiji tried as he developed his keyboards.</p><div class="relatedGrid"><a href="/tuning-and-structure/2026-08-31_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-2.html" data-go="62" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/82-ac7aaee8.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-08-31">August 31, 2026</time><h3>Just intonation organ v1.2</h3><p>Compare the two ways of choosing pitches on the Python keyboard.</p></a><a href="/tuning-and-structure/2026-04-25_01_just-intonation-organ-keyboard-desmos-waveform-visualization.html" data-go="60" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/56-fc7409c2.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-04-25">April 25, 2026</time><h3>A keyboard in Desmos</h3><p>Hold several keys and compare the waveforms as the number of harmonics changes.</p></a><a href="/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html" data-go="70" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/86-d6c847be.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-12-03">December 3, 2026</time><h3>RTS-05 & REAE</h3><p>A 143-key layout raises a second question. How can a pitch ratio remain exact through synthesis, up to the final rounding step?</p></a></div><div class="lowNavAF"><a href="/performance/#archive" data-go="performance" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Instruments &amp; Performance</span></a></div></section></article>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"gallery":[["fig164","Python Just-Intonation Keyboard v1.3 — Default State","Python Just-Intonation Keyboard v1.3 — Default State"],["fig165","O / 7th Switching Enabled","O / 7th Switching Enabled"]],"area":"performance","hero":"fig164","images":{"fig164":["/assets/plates/fig164-f2565a68.webp","/images/20261014_a_1.png"],"fig165":["/assets/plates/fig165-7bdf5ccb.webp","/images/20261014_a_2.png"]}}</script>
 </body>
 </html>

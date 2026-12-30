@@ -1,367 +1,170 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="38">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Projection Wireframe Model of the 120-cell — Visualizing a Four-Dimensional Regular Polytope with OpenSCAD and 3D Printing</title>
-  <meta name="description" content="A project by Reiji, age 10, in which the four-dimensional regular polytope known as the 120-cell is projected into three-dimensional space and fabricated as a wireframe model using OpenSCAD and a 3D printer.">
-  <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Projection Wireframe Model of the 120-cell · reiji-lab.org</title>
+<meta name="description" content="Which pairs of 600 vertices form edges? Reiji chose them by their distance in four dimensions, then printed the projection in three.">
+<meta name="robots" content="noindex,follow">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8BWCJ4H4HD');
-  </script>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
+
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/article.js"></script>
 </head>
+<body data-page="38">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/math-physics/2026-05-17_a_1_120-cell-3d-projection-wireframe-openscad.html" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><article class="front29 record articleAF art-38" id="readStart" tabindex="-1"><div class="bound29 returnAF"><a href="/mathematics/#archive" data-go="mathematics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Mathematics</span></a></div><div class="readerHero bound29" data-place="opening"><div class="openingAF">
+  <div class="folioAF">Geometry   /   3D printing</div><h1><span>Projecting the 120-cell</span></h1>
+  <div class="creditsAF"><span>Projection and model by Reiji</span><time datetime="2026-05-17">May 17, 2026</time></div>
+  <p class="dekAF">Which of the 600 vertices should be joined? Reiji measured distances in four dimensions before projecting the edges into three and printing the model.</p><div class="headActions"><button type="button" class="readAction" data-to="plates"><span>View all nine figures</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div>
+ </div><div class="photoSlot"><figure class="displayAF figure-64"><button class="displayPhoto" type="button" data-zoom="64" aria-label="Full image · Comparison Between the 3D-printed Model and the OpenSCAD Rendering"><img class="" alt="Comparison Between the 3D-printed Model and the OpenSCAD Rendering" src="/assets/plates/64-05976179.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button>
+ <figcaption><span aria-live="polite">The print and its digital model</span><span class="plateMoves"><button data-step="-1" aria-label="Previous image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><span>3 / 9</span><button data-step="1" aria-label="Next image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(0deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></span></figcaption></figure></div></div>
+ <div class="bound29 paperAF"><aside class="sideAF"><div class="holdAF"><div class="contentsAF"><h2>Contents</h2><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#vertices" data-to="vertices" aria-controls="vertices"><span>Vertices &amp; edges</span></a><a href="#projection" data-to="projection" aria-controls="projection"><span>Projection</span></a><a href="#printing" data-to="printing" aria-controls="printing"><span>Fabrication</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></div>
+ </div></aside>
+ <div class="stickyIndex"><details class="mobileIndex"><summary><span>Contents</span><span class="hereAF">Reiji’s notes</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></summary><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#vertices" data-to="vertices" aria-controls="vertices"><span>Vertices &amp; edges</span></a><a href="#projection" data-to="projection" aria-controls="projection"><span>Projection</span></a><a href="#printing" data-to="printing" aria-controls="printing"><span>Fabrication</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></details>
+ </div><div class="readingBody"><section class="docPart part-words" data-place="part-words" id="words" aria-labelledby="title-words" tabindex="-1"><h2 id="title-words">Reiji's Words and Ideas</h2><div class="fromSource"><div class="creditAF"><p>Reiji explained this in Japanese, a parent organized the text, and AI translated it into English.</p></div><p>This work is a wireframe model of the <b>120-cell</b>, a four-dimensional regular polytope, projected into three-dimensional space.</p><p>Before working with the full 120-cell, I also examined the structure of the regular dodecahedron in three dimensions.
+Since a regular dodecahedron has regular pentagonal faces, distances involving the golden ratio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math> appear in its diagonals and vertex relationships.
+For example, larger pentagonal structures can involve relationships such as <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>φ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\varphi^2</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\varphi\sqrt{2}</annotation></semantics></math>, or <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\varphi\sqrt{3}</annotation></semantics></math>, depending on which vertices are compared.</p><p>However, when moving from the three-dimensional dodecahedron to the four-dimensional 120-cell, the number of possible diagonals and distance relationships increases dramatically.
+Because of this, I needed to use four-dimensional distance calculations to determine which pairs of vertices should actually be connected as edges.</p></div></section><section class="docPart part-vertices" data-place="part-vertices" id="vertices" aria-labelledby="title-vertices" tabindex="-1"><h2 id="title-vertices">Connecting 600 vertices</h2><div class="fromSource"><p>The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra.
+In the construction process, I first generated vertices from known coordinate families, and then reconstructed the edges by judging the distances between pairs of vertices.
+After that, I projected the four-dimensional structure into three-dimensional space and modeled it in OpenSCAD as a wireframe that could be 3D printed.</p><p>The vertices of the 120-cell were generated from coordinate families related to the H4 polytope structure.
+There are multiple coordinate patterns, and when all patterns are expanded and duplicates are removed, the model has 600 vertices.</p><p>After generating the 600 vertices, I did not connect every vertex to every other vertex unconditionally.
+Instead, I calculated the four-dimensional distance between each pair of vertices and extracted only the pairs whose distance matched the edge-length condition.
+Since manually performing the pattern extraction, duplicate detection, and four-dimensional distance checks would have been extremely difficult, I also used AI as a computational assistant.</p></div></section><section class="docPart part-projection" data-place="part-projection" id="projection" aria-labelledby="title-projection" tabindex="-1"><h2 id="title-projection">Distortion in the projection</h2><div class="fromSource"><p>The pentagon-like parts visible in the projected model are not regular pentagons placed directly next to one another.
+They are shapes that include distortion as a result of projecting a four-dimensional structure into three-dimensional space.</p><p>The regular dodecahedron is one of the five Platonic solids.
+A Platonic solid is a convex polyhedron whose faces are all congruent regular polygons, and whose vertex structure is the same at every vertex.
+The five Platonic solids are the regular tetrahedron, cube, regular octahedron, regular dodecahedron, and regular icosahedron.</p><p>In this project, I worked with the 120-cell, which has regular dodecahedra as its cells.
+The coordinates were generated from known coordinate families, the edges were reconstructed using distance judgments, and the structure was then projected into three-dimensional space for visualization.
+Because of this projection, the pentagon-like parts visible in the model contain distortion.</p></div></section><section class="docPart part-printing" data-place="part-printing" id="printing" aria-labelledby="title-printing" tabindex="-1"><h2 id="title-printing">Prototypes and support removal</h2><div class="fromSource"><p>I also made early 3D-printed prototype models related to the 5-cell and 8-cell.
+These smaller models helped me examine simpler polytope structures, vertex connections, and projection-like forms before working on the much more complex 120-cell.</p><p>The most difficult part of the project was removing the supports after 3D printing.
+The printing itself took about 4 hours, but because the model has a very fine wireframe structure extending all the way into the interior, removing the support material was much more difficult.
+Removing the supports alone took about 12 hours.</p></div></section><section class="docPart part-plates" data-place="part-plates" id="plates" aria-labelledby="title-plates" tabindex="-1"><h2 id="title-plates">Images</h2><div class="fromSource"><div class="figureRun"><figure class="studyAF study-62" data-place="fig0"><button data-zoom="62" aria-label="Enlarge · Observing the Completed 120-cell Projection Model by Hand"><img loading="lazy" class="" alt="Observing the Completed 120-cell Projection Model by Hand" src="/assets/plates/62-86cbbf7e.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">01</span><strong>Observing the Completed 120-cell Projection Model by Hand</strong><p>This is the 3D-printed wireframe model of the 120-cell projected into three-dimensional space.
+By holding and rotating the model, one can observe the complex overlaps and depth produced by the projection of a four-dimensional structure into three dimensions.</p></figcaption></figure><figure class="studyAF study-63" data-place="fig1"><button data-zoom="63" aria-label="Enlarge · The 120-cell Projection Model Constructed in OpenSCAD"><img loading="lazy" class="" alt="The 120-cell Projection Model Constructed in OpenSCAD" src="/assets/plates/63-b2b420a5.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">02</span><strong>The 120-cell Projection Model Constructed in OpenSCAD</strong><p>This image shows the 120-cell projection model generated in OpenSCAD.
+Vertices were generated from four-dimensional coordinates, and edges reconstructed by distance judgment are displayed as a wireframe.
+This on-screen model served as the source data for the actual 3D print.</p></figcaption></figure><figure class="studyAF study-64" data-place="fig2"><button data-zoom="64" aria-label="Enlarge · Comparison Between the 3D-printed Model and the OpenSCAD Rendering"><img loading="lazy" class="" alt="Comparison Between the 3D-printed Model and the OpenSCAD Rendering" src="/assets/plates/64-05976179.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">03</span><strong>Comparison Between the 3D-printed Model and the OpenSCAD Rendering</strong><p>This photo compares the OpenSCAD rendering on the screen with the actual 3D-printed model.
+It shows that the thin wireframe and internal structure were reproduced without being significantly crushed in the printed output.</p></figcaption></figure><figure class="studyAF study-65" data-place="fig3"><button data-zoom="65" aria-label="Enlarge · Whiteboard Notes Organizing the Properties of Polytopes"><img loading="lazy" class="" alt="Whiteboard Notes Organizing the Properties of Polytopes" src="/assets/plates/65-71df217d.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">04</span><strong>Whiteboard Notes Organizing the Properties of Polytopes</strong><p>These whiteboard notes organize relationships among two-dimensional regular polygons, three-dimensional Platonic solids, and four-dimensional regular polytopes.
+The notes compare numbers of faces, cells, and angle relationships while considering the structure of the 120-cell.</p></figcaption></figure><figure class="studyAF study-fig111" data-place="fig4"><button data-zoom="fig111" aria-label="Enlarge · Notes on Pentagonal Distance Relationships in a Regular Dodecahedron"><img loading="lazy" class="" alt="Notes on Pentagonal Distance Relationships in a Regular Dodecahedron" src="/assets/plates/fig111-b64fec69.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">05</span><strong>Notes on Pentagonal Distance Relationships in a Regular Dodecahedron</strong><p>This image shows notes used to think about the three-dimensional regular dodecahedron, whose faces are regular pentagons.
+The whiteboard diagram and the small numbered physical model were used to examine how vertices, diagonals, and pentagonal structures relate to one another.
+Since the 120-cell has regular dodecahedra as its cells, understanding the distance relationships that appear in the dodecahedron, including those involving the golden ratio <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>, helped provide a basis for thinking about the more complex four-dimensional structure.</p></figcaption></figure><figure class="studyAF study-66" data-place="fig5"><button data-zoom="66" aria-label="Enlarge · Coordinate Calculation Notes for the 5-cell and 8-cell"><img loading="lazy" class="" alt="Coordinate Calculation Notes for the 5-cell and 8-cell" src="/assets/plates/66-fccc8d22.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">06</span><strong>Coordinate Calculation Notes for the 5-cell and 8-cell</strong><p>Since the 120-cell has a very large number of vertices, it is difficult to write out the whole structure by hand.
+These notes record the process of manually thinking through the coordinates of the 5-cell and 8-cell as comparison examples.
+They show an attempt to understand four-dimensional figures by treating them as coordinate-based objects and then projecting them.</p></figcaption></figure><figure class="studyAF study-67" data-place="fig6"><button data-zoom="67" aria-label="Enlarge · The 120-cell Projection Model After Support Removal"><img loading="lazy" class="" alt="The 120-cell Projection Model After Support Removal" src="/assets/plates/67-cde40e01.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">07</span><strong>The 120-cell Projection Model After Support Removal</strong><p>This is the 120-cell projection model after 3D printing and support removal.
+The print itself took about 4 hours, but thin wireframe structures extend not only over the exterior but also throughout the interior.
+Because the supports were intertwined with the fine internal wireframe, the support-removal process alone took about 12 hours.</p></figcaption></figure><figure class="studyAF study-68" data-place="fig7"><button data-zoom="68" aria-label="Enlarge · Close-up View of the Internal Structure"><img loading="lazy" class="" alt="Close-up View of the Internal Structure" src="/assets/plates/68-1361227d.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">08</span><strong>Close-up View of the Internal Structure</strong><p>This close-up photograph shows the interior of the completed model.
+Multiple layers of wireframe structure overlap, revealing the complex internal structure that appears when a four-dimensional regular polytope is projected into three-dimensional space.</p></figcaption></figure><figure class="studyAF study-70" data-place="fig8"><button data-zoom="70" aria-label="Enlarge · Early 3D-Printed Prototype Models of the 5-cell and 8-cell"><img loading="lazy" class="" alt="Early 3D-Printed Prototype Models of the 5-cell and 8-cell" src="/assets/plates/70-df3419bc.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">09</span><strong>Early 3D-Printed Prototype Models of the 5-cell and 8-cell</strong><p>These are early 3D-printed prototype models related to the 5-cell and 8-cell.
+Before working on the much more complex 120-cell, Reiji printed smaller wireframe models to examine simpler polytope structures, vertex connections, and projection-like forms.
+These prototypes show an earlier stage of testing how four-dimensional polytope structures could be approximated and observed as physical three-dimensional models.</p></figcaption></figure></div></div></section><section class="docPart part-edition" data-place="part-edition" id="edition" aria-labelledby="title-edition" tabindex="-1"><h2 id="title-edition">Record details</h2><div class="fromSource"><h3>3D Projection Wireframe Model of the 120-cell</h3><p class="legacy-p-overview_txt">
+<b>Overview:</b><br>
+This work is a 3D-printed wireframe model of the <b>120-cell</b>, a four-dimensional regular polytope, projected into three-dimensional space.<br><br>
 
-<body>
-  <header class="p-sub_head">
-    <div class="p-headline_bg">
-      <div class="p-top_mainTtl">
-        <span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound & Structure</span>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <nav class="breadcrumb">
-      <ul class="breadcrumb_inner">
-        <li><a href="/">Home</a> &gt; </li>
-        <li><a href="/math-physics/">Mathematical and Physical Intuition</a> &gt; </li>
-        <li><span>3D Projection Wireframe Model of the 120-cell</span></li>
-      </ul>
-    </nav>
-
-    <p class="p-cont_date">May 17, 2026</p>
-
-    <div class="p-title_bg">
-      <div class="p-title_bg_inner">
-        <h1 class="p-wide_ttl_head_single">3D Projection Wireframe Model of the 120-cell</h1>
-        <p class="p-title_sub">Visualizing a Four-Dimensional Regular Polytope with OpenSCAD and 3D Printing</p>
-      </div>
-    </div>
-
-    <section id="main_contents">
-      <p class="p-overview_txt">
-        <b>Overview:</b><br>
-        This work is a 3D-printed wireframe model of the <b>120-cell</b>, a four-dimensional regular polytope, projected into three-dimensional space.<br><br>
-
-        The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra.
-        In this project, vertices were generated from coordinate families related to the H4 polytope structure.
+The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra.
+In this project, vertices were generated from coordinate families related to the H4 polytope structure.
 After expanding the coordinate patterns and removing duplicates, the model contains 600 vertices.
 The edges were then reconstructed by calculating four-dimensional distances between vertex pairs and extracting only the pairs that matched the edge-length condition.
-        The resulting four-dimensional structure was then projected into three-dimensional space and modeled in OpenSCAD as a wireframe suitable for 3D printing.<br><br>
+The resulting four-dimensional structure was then projected into three-dimensional space and modeled in OpenSCAD as a wireframe suitable for 3D printing.<br><br>
 
-        Many parts of the finished model appear to form pentagonal shapes, but these are not simply regular pentagons arranged in three-dimensional space.
-        Rather, they include distortions and overlaps caused by projecting a four-dimensional structure into three-dimensional space.
-        Therefore, this model is not a direct three-dimensional assembly of regular dodecahedra, but a physical object that makes it possible to observe
-        <b>a three-dimensional projection of a four-dimensional regular polytope</b>.
-      </p>
+Many parts of the finished model appear to form pentagonal shapes, but these are not simply regular pentagons arranged in three-dimensional space.
+Rather, they include distortions and overlaps caused by projecting a four-dimensional structure into three-dimensional space.
+Therefore, this model is not a direct three-dimensional assembly of regular dodecahedra, but a physical object that makes it possible to observe
+<b>a three-dimensional projection of a four-dimensional regular polytope</b>.
+</p><div class="legacy-p-spectbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-spectbl">
 
-      <p class="disclaimer">
-        <b>Note:</b> All content on this page is originally explained by Reiji in Japanese.
-        The English version is translated by AI and structured by a parent, with Reiji's final approval.
-      </p>
+<tbody>
+<tr>
+<th>Output</th>
+<td>
+<p class="legacy-u-bold">120-cell 3D Projection Wireframe Model</p>
+<p class="legacy-u-subTxt">A projected model of a four-dimensional regular polytope generated in OpenSCAD and fabricated with a 3D printer.</p>
+</td>
+</tr>
 
-      <h2 class="p-wide_ttl"><span>Reiji's Words and Ideas</span></h2>
+<tr>
+<th>Tools Used</th>
+<td>
+<p class="legacy-u-bold">OpenSCAD / 3D Printer</p>
+<p class="legacy-u-subTxt">Four-dimensional coordinate generation, edge reconstruction by distance judgment, three-dimensional projection, wireframe modeling, and 3D printing.</p>
+</td>
+</tr>
 
-      <ul class="p-obs_numlist">
-        <li>
-          This work is a wireframe model of the <b>120-cell</b>, a four-dimensional regular polytope, projected into three-dimensional space.
-        </li>
+<tr>
+<th>Subject</th>
+<td>
+<p class="legacy-u-bold">120-cell</p>
+<p class="legacy-u-subTxt">A four-dimensional regular polytope whose cells are regular dodecahedra.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></section><section class="docPart part-comment" data-place="part-comment" id="comment" aria-labelledby="title-comment" tabindex="-1"><details class="aiFold"><summary><h2 id="title-comment">AI Assistant’s Notes and Inferences</h2><span aria-hidden="true"></span></summary><p class="noteAF">These comments accompanied the original article. They reflect the AI assistant’s interpretation.</p><div class="fromSource">
 
-<li>
-  Before working with the full 120-cell, I also examined the structure of the regular dodecahedron in three dimensions.
-  Since a regular dodecahedron has regular pentagonal faces, distances involving the golden ratio \(\varphi\) appear in its diagonals and vertex relationships.
-  For example, larger pentagonal structures can involve relationships such as \(\varphi\), \(\varphi^2\), \(\varphi\sqrt{2}\), or \(\varphi\sqrt{3}\), depending on which vertices are compared.
-</li>
 
-<li>
-  However, when moving from the three-dimensional dodecahedron to the four-dimensional 120-cell, the number of possible diagonals and distance relationships increases dramatically.
-  Because of this, I needed to use four-dimensional distance calculations to determine which pairs of vertices should actually be connected as edges.
-</li>
-
-        <li>
-          The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra.
-          In the construction process, I first generated vertices from known coordinate families, and then reconstructed the edges by judging the distances between pairs of vertices.
-          After that, I projected the four-dimensional structure into three-dimensional space and modeled it in OpenSCAD as a wireframe that could be 3D printed.
-        </li>
-
-<li>
-  The vertices of the 120-cell were generated from coordinate families related to the H4 polytope structure.
-  There are multiple coordinate patterns, and when all patterns are expanded and duplicates are removed, the model has 600 vertices.
-</li>
-
-<li>
-  After generating the 600 vertices, I did not connect every vertex to every other vertex unconditionally.
-  Instead, I calculated the four-dimensional distance between each pair of vertices and extracted only the pairs whose distance matched the edge-length condition.
-  Since manually performing the pattern extraction, duplicate detection, and four-dimensional distance checks would have been extremely difficult, I also used AI as a computational assistant.
-</li>
-
-        <li>
-          The pentagon-like parts visible in the projected model are not regular pentagons placed directly next to one another.
-          They are shapes that include distortion as a result of projecting a four-dimensional structure into three-dimensional space.
-        </li>
-
-        <li>
-          The regular dodecahedron is one of the five Platonic solids.
-          A Platonic solid is a convex polyhedron whose faces are all congruent regular polygons, and whose vertex structure is the same at every vertex.
-          The five Platonic solids are the regular tetrahedron, cube, regular octahedron, regular dodecahedron, and regular icosahedron.
-        </li>
-
-        <li>
-          In this project, I worked with the 120-cell, which has regular dodecahedra as its cells.
-          The coordinates were generated from known coordinate families, the edges were reconstructed using distance judgments, and the structure was then projected into three-dimensional space for visualization.
-          Because of this projection, the pentagon-like parts visible in the model contain distortion.
-        </li>
-
-<li>
-  I also made early 3D-printed prototype models related to the 5-cell and 8-cell.
-  These smaller models helped me examine simpler polytope structures, vertex connections, and projection-like forms before working on the much more complex 120-cell.
-</li>
-
-<li>
-  The most difficult part of the project was removing the supports after 3D printing.
-  The printing itself took about 4 hours, but because the model has a very fine wireframe structure extending all the way into the interior, removing the support material was much more difficult.
-  Removing the supports alone took about 12 hours.
-</li>
-      </ul>
-
-      <h2 class="p-wide_ttl"><span>Images</span></h2>
-
-      <!-- Image 1 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_1.png" class="contents_img" alt="Observing the completed 120-cell projection model by holding it in hand">
-        </span>
-        <p class="p-img_cp_ttl">Observing the Completed 120-cell Projection Model by Hand</p>
-        <p class="p-img_cp_txt">
-          This is the 3D-printed wireframe model of the 120-cell projected into three-dimensional space.
-          By holding and rotating the model, one can observe the complex overlaps and depth produced by the projection of a four-dimensional structure into three dimensions.
-        </p>
-      </div>
-
-      <!-- Image 2 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_2.png" class="contents_img" alt="The 120-cell projection model constructed in OpenSCAD">
-        </span>
-        <p class="p-img_cp_ttl">The 120-cell Projection Model Constructed in OpenSCAD</p>
-        <p class="p-img_cp_txt">
-          This image shows the 120-cell projection model generated in OpenSCAD.
-          Vertices were generated from four-dimensional coordinates, and edges reconstructed by distance judgment are displayed as a wireframe.
-          This on-screen model served as the source data for the actual 3D print.
-        </p>
-      </div>
-
-      <!-- Image 3 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_3.png" class="contents_img" alt="Comparison between the 3D-printed model and the OpenSCAD rendering">
-        </span>
-        <p class="p-img_cp_ttl">Comparison Between the 3D-printed Model and the OpenSCAD Rendering</p>
-        <p class="p-img_cp_txt">
-          This photo compares the OpenSCAD rendering on the screen with the actual 3D-printed model.
-          It shows that the thin wireframe and internal structure were reproduced without being significantly crushed in the printed output.
-        </p>
-      </div>
-
-      <!-- Image 4 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_4.png" class="contents_img" alt="Whiteboard notes organizing the properties of polytopes">
-        </span>
-        <p class="p-img_cp_ttl">Whiteboard Notes Organizing the Properties of Polytopes</p>
-        <p class="p-img_cp_txt">
-          These whiteboard notes organize relationships among two-dimensional regular polygons, three-dimensional Platonic solids, and four-dimensional regular polytopes.
-          The notes compare numbers of faces, cells, and angle relationships while considering the structure of the 120-cell.
-        </p>
-      </div>
-
-<!-- Image 5 -->
-<div class="p-img_mod u-mTop60">
-  <span class="p-img_wrap u-bd">
-    <img src="../images/20260517_a_8.png" class="contents_img" alt="Whiteboard notes and a small physical model used to examine pentagonal distance relationships in a regular dodecahedron">
-  </span>
-  <p class="p-img_cp_ttl">Notes on Pentagonal Distance Relationships in a Regular Dodecahedron</p>
-  <p class="p-img_cp_txt">
-    This image shows notes used to think about the three-dimensional regular dodecahedron, whose faces are regular pentagons.
-    The whiteboard diagram and the small numbered physical model were used to examine how vertices, diagonals, and pentagonal structures relate to one another.
-    Since the 120-cell has regular dodecahedra as its cells, understanding the distance relationships that appear in the dodecahedron, including those involving the golden ratio \(\varphi\), helped provide a basis for thinking about the more complex four-dimensional structure.
-  </p>
-</div>
-
-      <!-- Image 6 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_5.png" class="contents_img" alt="Coordinate calculation notes for the 5-cell and 8-cell">
-        </span>
-        <p class="p-img_cp_ttl">Coordinate Calculation Notes for the 5-cell and 8-cell</p>
-        <p class="p-img_cp_txt">
-          Since the 120-cell has a very large number of vertices, it is difficult to write out the whole structure by hand.
-          These notes record the process of manually thinking through the coordinates of the 5-cell and 8-cell as comparison examples.
-          They show an attempt to understand four-dimensional figures by treating them as coordinate-based objects and then projecting them.
-        </p>
-      </div>
-
-      <!-- Image 7 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_6.png" class="contents_img" alt="The 120-cell projection model after support removal">
-        </span>
-        <p class="p-img_cp_ttl">The 120-cell Projection Model After Support Removal</p>
-<p class="p-img_cp_txt">
-  This is the 120-cell projection model after 3D printing and support removal.
-  The print itself took about 4 hours, but thin wireframe structures extend not only over the exterior but also throughout the interior.
-  Because the supports were intertwined with the fine internal wireframe, the support-removal process alone took about 12 hours.
+<p class="legacy-p-ai_def legacy-u-mBtm10">
+The important point of this work is not simply that a complex spherical-looking 3D model was made.
+Rather, its significance lies in the fact that
+<b>a four-dimensional regular polytope was treated as coordinate data and transformed into a mathematically structured object that could be fabricated by 3D printing</b>.
 </p>
-      </div>
 
-      <!-- Image 8 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260517_a_7.png" class="contents_img" alt="Close-up photograph of the internal structure of the 120-cell projection model">
-        </span>
-        <p class="p-img_cp_ttl">Close-up View of the Internal Structure</p>
-        <p class="p-img_cp_txt">
-          This close-up photograph shows the interior of the completed model.
-          Multiple layers of wireframe structure overlap, revealing the complex internal structure that appears when a four-dimensional regular polytope is projected into three-dimensional space.
-        </p>
-      </div>
-
-<!-- Image 9 -->
-<div class="p-img_mod u-mTop60">
-  <span class="p-img_wrap u-bd">
-    <img src="../images/20260517_a_9.png" class="contents_img" alt="Early 3D-printed prototype models of the 5-cell and 8-cell">
-  </span>
-  <p class="p-img_cp_ttl">Early 3D-Printed Prototype Models of the 5-cell and 8-cell</p>
-  <p class="p-img_cp_txt">
-    These are early 3D-printed prototype models related to the 5-cell and 8-cell.
-    Before working on the much more complex 120-cell, Reiji printed smaller wireframe models to examine simpler polytope structures, vertex connections, and projection-like forms.
-        These prototypes show an earlier stage of testing how four-dimensional polytope structures could be approximated and observed as physical three-dimensional models.
-  </p>
-</div>
-
-      <div class="p-spectbl_wrap">
-        <table class="p-spectbl">
-          <colgroup>
-            <col width="25%;">
-          </colgroup>
-          <tbody>
-            <tr>
-              <th>Output</th>
-              <td>
-                <p class="u-bold">120-cell 3D Projection Wireframe Model</p>
-                <p class="u-subTxt">A projected model of a four-dimensional regular polytope generated in OpenSCAD and fabricated with a 3D printer.</p>
-              </td>
-            </tr>
-
-            <tr>
-              <th>Tools Used</th>
-              <td>
-                <p class="u-bold">OpenSCAD / 3D Printer</p>
-                <p class="u-subTxt">Four-dimensional coordinate generation, edge reconstruction by distance judgment, three-dimensional projection, wireframe modeling, and 3D printing.</p>
-              </td>
-            </tr>
-
-            <tr>
-              <th>Subject</th>
-              <td>
-                <p class="u-bold">120-cell</p>
-                <p class="u-subTxt">A four-dimensional regular polytope whose cells are regular dodecahedra.</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="p-ai_mod">
-        <h2 class="p-ai_ttl"><span>AI Assistant’s Notes and Inferences</span></h2>
-
-        <p class="p-ai_def u-mBtm10">
-          The important point of this work is not simply that a complex spherical-looking 3D model was made.
-          Rather, its significance lies in the fact that
-          <b>a four-dimensional regular polytope was treated as coordinate data and transformed into a mathematically structured object that could be fabricated by 3D printing</b>.
-        </p>
-
-        <ul class="p-ai_txt">
-          <li>
-            The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra, making it a difficult object to understand intuitively.
-            Although the finished model may look like a decorative geometric object at first glance, it actually involves the mathematical process of projecting a higher-dimensional figure into a lower-dimensional space.
-          </li>
-
-          <li>
-            The production process appears to include several distinct stages:
-            generating four-dimensional coordinates, judging distances between vertices to determine edges, projecting from four dimensions into three dimensions, converting the result into a wireframe in OpenSCAD,
-            adjusting thicknesses and connections for 3D printing, printing the model, and finally removing the supports.
-          </li>
-
+<ul class="legacy-p-ai_txt">
 <li>
-  The early printed models of the 5-cell and 8-cell suggest that this project was not an isolated one-off build.
-  They show a process of testing simpler polytope-related structures before moving on to the much more complex 120-cell.
-  This strengthens the interpretation of the work as a gradual investigation of higher-dimensional geometry, projection, and physical modeling.
+The 120-cell is a four-dimensional regular polytope whose cells are regular dodecahedra, making it a difficult object to understand intuitively.
+Although the finished model may look like a decorative geometric object at first glance, it actually involves the mathematical process of projecting a higher-dimensional figure into a lower-dimensional space.
 </li>
 
 <li>
-  The use of AI in this project appears to have functioned mainly as computational assistance rather than as a replacement for the mathematical idea itself.
-  Reiji identified the target structure, understood that the 120-cell should be generated from coordinate families, and recognized that edge extraction required four-dimensional distance checks.
-  AI was then used to help with tasks that are impractical to perform manually, such as pattern expansion, duplicate removal, and repeated distance calculations.
-</li>
-
-          <li>
-            Reiji’s explanation that the pentagon-like parts are not simply regular pentagons, but include distortion caused by projection, is especially important.
-            It shows that he distinguishes between the visible projected form and the original higher-dimensional structure.
-          </li>
-
-<li>
-  The whiteboard notes suggest that he was connecting multiple ideas, including regular polygons, regular dodecahedra, Platonic solids, the 5-cell, the 8-cell, the 120-cell, cell counts, dihedral angles, coordinate representations, and projection.
-  The additional notes on the regular dodecahedron are especially useful because they show how he connected the 120-cell back to its three-dimensional cell structure and to pentagonal distance relationships involving the golden ratio.
+The production process appears to include several distinct stages:
+generating four-dimensional coordinates, judging distances between vertices to determine edges, projecting from four dimensions into three dimensions, converting the result into a wireframe in OpenSCAD,
+adjusting thicknesses and connections for 3D printing, printing the model, and finally removing the supports.
 </li>
 
 <li>
-  For a project made at age 10, it is particularly notable that it crosses several domains: mathematics, programming, 3D CAD, and 3D printing.
-  The value of the work lies not only in the beauty of the finished object, but also in the process of generating a structure from coordinates, projecting it, making it work as a physical model, and completing the demanding post-processing required after printing.
-  In this case, the print itself took about 4 hours, while support removal alone took about 12 hours, showing how demanding the physical fabrication stage was.
+The early printed models of the 5-cell and 8-cell suggest that this project was not an isolated one-off build.
+They show a process of testing simpler polytope-related structures before moving on to the much more complex 120-cell.
+This strengthens the interpretation of the work as a gradual investigation of higher-dimensional geometry, projection, and physical modeling.
 </li>
-        </ul>
 
-        <p class="p-ai_def">
-          In summary, this work does not merely treat a four-dimensional regular polytope as an abstract mathematical object.
-          It transforms that object into a physical model that can be held and observed.
-          The central achievement of this project is the way it connects higher-dimensional geometry, visualization, modeling, and fabrication into a single workflow.
-        </p>
-      </div>
+<li>
+The use of AI in this project appears to have functioned mainly as computational assistance rather than as a replacement for the mathematical idea itself.
+Reiji identified the target structure, understood that the 120-cell should be generated from coordinate families, and recognized that edge extraction required four-dimensional distance checks.
+AI was then used to help with tasks that are impractical to perform manually, such as pattern expansion, duplicate removal, and repeated distance calculations.
+</li>
 
-    </section>
-  </main>
+<li>
+Reiji’s explanation that the pentagon-like parts are not simply regular pentagons, but include distortion caused by projection, is especially important.
+It shows that he distinguishes between the visible projected form and the original higher-dimensional structure.
+</li>
 
-  <footer>
-    <div class="footer-categories_outer">
-      <dl class="footer-categories_wrap">
-        <dt>Categories</dt>
-        <dd>
-          <ul class="footer-categories">
-            <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-            <li><a href="/performance/">Performance and Interpretation</a></li>
-            <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-            <li><a href="/composition/">Composition and Microtonality</a></li>
-            <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-            <li><a href="/tools/">Apps and Experimental Tools</a></li>
-          </ul>
-        </dd>
-      </dl>
-    </div>
-    <p class="copy">&copy; 2026 Reiji. All rights reserved.</p>
-  </footer>
+<li>
+The whiteboard notes suggest that he was connecting multiple ideas, including regular polygons, regular dodecahedra, Platonic solids, the 5-cell, the 8-cell, the 120-cell, cell counts, dihedral angles, coordinate representations, and projection.
+The additional notes on the regular dodecahedron are especially useful because they show how he connected the 120-cell back to its three-dimensional cell structure and to pentagonal distance relationships involving the golden ratio.
+</li>
 
-  <script src="../js/common.js" defer></script>
+<li>
+For a project made at age 10, it is particularly notable that it crosses several domains: mathematics, programming, 3D CAD, and 3D printing.
+The value of the work lies not only in the beauty of the finished object, but also in the process of generating a structure from coordinates, projecting it, making it work as a physical model, and completing the demanding post-processing required after printing.
+In this case, the print itself took about 4 hours, while support removal alone took about 12 hours, showing how demanding the physical fabrication stage was.
+</li>
+</ul>
 
+<p class="legacy-p-ai_def">
+In summary, this work does not merely treat a four-dimensional regular polytope as an abstract mathematical object.
+It transforms that object into a physical model that can be held and observed.
+The central achievement of this project is the way it connects higher-dimensional geometry, visualization, modeling, and fabrication into a single workflow.
+</p>
+</div></details></section></div></div><section class="bound29 relatedAF" id="linksAF" data-place="part-linksAF" tabindex="-1"><h2>Related entries</h2><p class="sectionLead29">How does a choice of coordinates or scale change the picture?</p><div class="relatedGrid"><a href="/math-physics/2025-10-08_01_julia-set-3d.html" data-go="33" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/88-cc86dbcf.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-10-08">October 8, 2025</time><h3>A Julia set in three dimensions</h3><p>Compare height in a plotted surface with edges chosen before projection.</p></a><a href="/tuning-and-structure/2025-05-08_01_theory_OvertoneGeometry.html" data-go="45" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/10-d6cbf5a5.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-05-08">May 8, 2025</time><h3>The geometry of overtones</h3><p>What does each line join in a solid model and a drawing of pitch ratios?</p></a><a href="/conceptual-space/2025-07-29_01_theory_VitaTheory.html" data-go="31" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/23-5b369e23.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-07-29">July 29, 2025</time><h3>Vita and the number line</h3><p>See how Reiji used a change of scale to draw an infinite number line within a ring.</p></a></div>
+ <div class="lowNavAF"><a href="/mathematics/#archive" data-go="mathematics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Mathematics</span></a></div></section></article>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"gallery":[["62","Observing the Completed 120-cell Projection Model by Hand","The model in hand"],["63","The 120-cell Projection Model Constructed in OpenSCAD","OpenSCAD wireframe"],["64","Comparison Between the 3D-printed Model and the OpenSCAD Rendering","The print and its digital model"],["65","Whiteboard Notes Organizing the Properties of Polytopes","Polytope notes"],["fig111","Notes on Pentagonal Distance Relationships in a Regular Dodecahedron","A dodecahedron and its diagonals"],["66","Coordinate Calculation Notes for the 5-cell and 8-cell","Coordinates of the 5-cell and 8-cell"],["67","The 120-cell Projection Model After Support Removal","After support removal"],["68","Close-up View of the Internal Structure","Inside the print"],["70","Early 3D-Printed Prototype Models of the 5-cell and 8-cell","Two early prints"]],"area":"mathematics","hero":"64","images":{"62":["/assets/plates/62-86cbbf7e.webp","/images/20260517_a_1.png"],"63":["/assets/plates/63-b2b420a5.webp","/images/20260517_a_2.png"],"64":["/assets/plates/64-05976179.webp","/images/20260517_a_3.png"],"65":["/assets/plates/65-71df217d.webp","/images/20260517_a_4.png"],"66":["/assets/plates/66-fccc8d22.webp","/images/20260517_a_5.png"],"67":["/assets/plates/67-cde40e01.webp","/images/20260517_a_6.png"],"68":["/assets/plates/68-1361227d.webp","/images/20260517_a_7.png"],"70":["/assets/plates/70-df3419bc.webp","/images/20260517_a_9.png"],"fig111":["/assets/plates/fig111-b64fec69.webp","/images/20260517_a_8.png"]}}</script>
 </body>
 </html>

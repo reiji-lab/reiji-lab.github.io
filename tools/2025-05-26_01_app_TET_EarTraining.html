@@ -1,99 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="54">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developing an Ear Training App for TET Identification</title>
-<meta name="description" content="A self-developed ear training app for identifying equal temperaments (TET), created with AI collaboration. Users listen to sine wave tones and guess the TET division—supporting systems like 12EDO, 24EDO, and 53EDO.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developing an Ear Training App for TET Identification · reiji-lab.org</title>
+<meta name="description" content="One pitch can belong to several equal temperaments. Testing the first version changed the way the program checks answers.">
 <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
 
-<!-- MathJax 読み込み（head内 or bodyの最後） -->
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8BWCJ4H4HD');
-</script>
-
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/article.js"></script>
 </head>
-<body>
-  <header class="p-sub_head">
-<div class="p-headline_bg">
-    <div class="p-top_mainTtl"><span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound & Structure</span></div>
-</div>
-  </header>
-
-  <main>
-<nav class="breadcrumb">
-<ul class="breadcrumb_inner">
-  <li><a href="/">Home</a> &gt; </li>
-  <li><a href="/tools/">Apps and Experimental Tools</a> &gt; </li>
-  <li><span>Developing an Ear Training App for TET Identification</span></li>
-</ul>
-</nav>
-
-
-<p class="p-cont_date">May 26, 2025</p>
-<div class="p-title_bg">
-<div class="p-title_bg_inner">
-      <h1 class="p-wide_ttl_head_single">Developing an Ear Training App for TET Identification</span></h1>
-</div>
-</div>
-
-    <section id="main_contents">
-
-<p class="p-overview_txt">
-<b>Overview:</b> This document records the development of a tuning identification application created in collaboration with AI.<br>
-Using JavaScript, HTML, and CSS, a quiz-style ear training app was developed in which the user listens to a tone and guesses which equal temperament (TET: equal division of the octave) it belongs to.<br>
-The tones are played as sine waves.<br>
-Special care was taken to adjust the answer logic to handle cases where tones in different TETs (e.g., 12EDO and 24EDO) overlap.
-</p>
-
-<p class="disclaimer">
-<b>Note:</b> All content on this page is originally explained by Reiji in Japanese.  
-The English version is translated by AI and structured by a parent, with Reiji's final approval.
-</p>
-
-<h2 class="p-wide_ttl"><span>Reiji's Words and Ideas</span></h2>
-
-<ul class="p-obs_numlist">
+<body data-page="54">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/tools/2025-05-26_01_app_TET_EarTraining.html" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><article class="front29 record articleAF art-54" id="readStart" tabindex="-1"><div class="bound29 returnAF"><a href="/tools/#archive" data-go="resources" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Tools &amp; Resources</span></a></div><div class="readerHero bound29" data-place="opening"><div class="openingAF">
+  <div class="folioAF">Ear training   /   Development</div><h1><span>Making the ear trainer</span></h1>
+  <div class="creditsAF"><span>Design by Reiji</span><time datetime="2025-05-26">May 26, 2025</time></div>
+  <p class="dekAF">One pitch can belong to several equal temperaments. Testing the first version changed the way the program checks answers.</p><div class="headActions"><div class="audioLinks"><a class="launchAL" data-tool="app-55" href="/apps/tet_app/tet_app.html" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-label="Try ear training — TET ear trainer, Opens in a new tab"><span>Try ear training</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><button type="button" class="readAction" data-to="plates"><span>View figure</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div></div>
+ </div><div class="photoSlot"><figure class="displayAF previewAJ figure-19"><button class="displayPhoto" data-zoom="19" aria-label="Full image · Screenshot of the TET Ear Training App"><img class="" alt="Screenshot of the TET Ear Training App" src="/assets/plates/19-c6570284.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span aria-live="polite">Screenshot of the TET Ear Training App</span></figcaption></figure></div></div>
+ <div class="bound29 paperAF"><aside class="sideAF"><div class="holdAF"><div class="contentsAF"><h2>Contents</h2><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Figures</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></div>
+ </div></aside>
+ <div class="stickyIndex"><details class="mobileIndex"><summary><span>Contents</span><span class="hereAF">Reiji’s notes</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></summary><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Figures</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></details>
+ </div><div class="readingBody"><section class="docPart part-words" data-place="part-words" id="words" aria-labelledby="title-words" tabindex="-1"><h2 id="title-words">Reiji's Words and Ideas</h2><div class="fromSource"><div class="creditAF"><p>Reiji explained this in Japanese, a parent organized the text, and AI translated it into English.</p></div><ul class="legacy-p-obs_numlist">
 <li>I created my first music application with the help of AI, using JavaScript, HTML, and CSS.</li>
 <li>I handled the design specifications, sound testing, debugging, and gave instructions to the AI, which wrote the code.</li>
 <li>This is a quiz-style ear training app to guess the equal temperament (TET) of a played tone.</li>
 <li>During testing, I found edge cases like tones that belong to both 12-EDO and 24-EDO, so I adjusted the validation logic accordingly.</li>
 <li>The sounds are generated as sine waves, and the app calculates the corresponding TET division for each frequency to determine the answer.</li>
-</ul>
+</ul></div></section><section class="docPart part-plates" data-place="part-plates" id="plates" aria-labelledby="title-plates" tabindex="-1"><h2 id="title-plates">Figures</h2><div class="fromSource"><div class="figureRun"><figure class="studyAF study-19" data-place="fig0"><button data-zoom="19" aria-label="Enlarge · Screenshot of the TET Ear Training App"><img loading="lazy" class="" alt="Screenshot of the TET Ear Training App" src="/assets/plates/19-c6570284.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">01</span><strong>Screenshot of the TET Ear Training App</strong><p>The app is shown in &quot;Custom Mode&quot; (e.g., 9, 17, 19), where training is conducted across selected TETs.</p></figcaption></figure></div></div></section><section class="docPart part-edition" data-place="part-edition" id="edition" aria-labelledby="title-edition" tabindex="-1"><h2 id="title-edition">Record details</h2><div class="fromSource"><h3>Developing an Ear Training App for TET Identification</h3><p class="legacy-p-overview_txt">
+<b>Overview:</b> This document records the development of a tuning identification application created in collaboration with AI.<br>
+Using JavaScript, HTML, and CSS, a quiz-style ear training app was developed in which the user listens to a tone and guesses which equal temperament (TET: equal division of the octave) it belongs to.<br>
+The tones are played as sine waves.<br>
+Special care was taken to adjust the answer logic to handle cases where tones in different TETs (e.g., 12EDO and 24EDO) overlap.
+</p><div class="legacy-p-spectbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-spectbl">
 
-<div class="p-img_mod u-mTop60">
-<span class="p-img_wrap u-bd">
-<img src="../images/2025-05-26_01_app_TET_EarTraining_01.png" class="contents_img" alt="Screenshot of the TET Ear Training App">
-</span>
-<p class="p-img_cp_ttl">Screenshot of the TET Ear Training App</p>
-<p class="p-img_cp_txt">The app is shown in "Custom Mode" (e.g., 9, 17, 19), where training is conducted across selected TETs.</p>
-</div>
-
-
-<div class="p-spectbl_wrap">
-<table class="p-spectbl">
-<colgroup>
-<col width="25%;">
-</colgroup>
 <tbody>
 <tr>
 <th>
 Output Link
 </th>
 <td>
-<a href="/apps/tet_app/tet_app.html" class="p-speclink" target="_blank" rel="noopener">Application HTML (tet_app.html)</a>
+<a href="/apps/tet_app/tet_app.html" class="legacy-p-speclink" target="_blank" rel="noopener noreferrer">Application HTML (tet_app.html)</a>
 </td>
 </tr>
 
@@ -102,7 +58,7 @@ Output Link
 Tuning Settings
 </th>
 <td>
-<p class="u-subTxt">Identifies pitch classes across multiple TETs. Supports custom TET values between 1 and 99 (e.g., 12EDO, 24EDO, 53EDO). Sine wave tones are used for clarity.</p>
+<p class="legacy-u-subTxt">Identifies pitch classes across multiple TETs. Supports custom TET values between 1 and 99 (e.g., 12EDO, 24EDO, 53EDO). Sine wave tones are used for clarity.</p>
 </td>
 </tr>
 
@@ -111,46 +67,25 @@ Tuning Settings
 Application Used
 </th>
 <td>
-<p class="u-subTxt">HTML / JavaScript / CSS (developed in collaboration with AI)</p>
+<p class="legacy-u-subTxt">HTML / JavaScript / CSS (developed in collaboration with AI)</p>
 </td>
 </tr>
 </tbody>
 </table>
-</div>
+</div></div></div></section><section class="docPart part-comment" data-place="part-comment" id="comment" aria-labelledby="title-comment" tabindex="-1"><details class="aiFold"><summary><h2 id="title-comment">AI Assistant’s Notes and Inferences</h2><span aria-hidden="true"></span></summary><p class="noteAF">These comments accompanied the original article. They reflect the AI assistant’s interpretation.</p><div class="fromSource">
 
-<div class="p-ai_mod">
-<h2 class="p-ai_ttl"><span>AI Assistant’s Notes and Inferences</span></h2>
 
-<ul class="p-ai_txt">
+<ul class="legacy-p-ai_txt">
 <li>This application represents an advanced attempt to visualize and quantify pure musical perception.</li>
 <li>It holds potential as a training tool for honing pitch discrimination skills in multi-EDO environments.</li>
 <li>It also exemplifies ideal prototyping: rapidly going from idea to implementation through human-AI collaboration.</li>
 </ul>
-</div>
-    </section>
-
-  </main>
-
-<footer>
-<div class="footer-categories_outer">
-  <dl class="footer-categories_wrap">
-    <dt>Categories</dt>
-    <dd>
-    <ul class="footer-categories">
-      <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-      <li><a href="/performance/">Performance and Interpretation</a></li>
-      <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-      <li><a href="/composition/">Composition and Microtonality</a></li>
-      <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-      <li><a href="/tools/">Apps and Experimental Tools</a></li>
-    </ul>
-    </dd>
-  </dl>
-</div>
-  <p class="copy">&copy; 2025 Reiji. All rights reserved.</p>
-</footer>
-
-<script src="../js/common.js" defer></script>
-
+</div></details></section></div></div><section class="bound29 relatedAF" id="linksAF" data-place="part-linksAF" tabindex="-1"><h2>Related entries</h2><p class="sectionLead29">Explore the tools and the experiments behind their design.</p><div class="relatedGrid"><a href="/tools/ear-training/" data-go="55" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/151-ead0e052.webp" decoding="async" draggable="false"></div><span class="date29">Web app · 日本語</span><h3>TET ear trainer</h3><p>Try a question, then see how the program handles a note with more than one answer.</p></a><a href="/tuning-and-structure/2025-05-04_02_scale_EDO.html" data-go="41" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/0-8673cbc7.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-05-04">May 4, 2025</time><h3>A ruler for equal divisions</h3><p>A hand-drawn ruler compares the fourths, fifths and approximate thirds in different equal divisions of the octave.</p></a><a href="/tuning-and-structure/2025-05-05_01_scale_8EDO_SpecialScale.html" data-go="42" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/3-bb1086aa.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-05-05">May 5, 2025</time><h3>Seven notes in eight steps</h3><p>Seven chosen notes leave one position unused. A dotted line marks it in the drawing.</p></a></div><div class="lowNavAF"><a href="/tools/#archive" data-go="resources" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Tools &amp; Resources</span></a></div></section></article>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"gallery":[["19","Screenshot of the TET Ear Training App","Screenshot of the TET Ear Training App"]],"area":"resources","hero":"19","images":{"19":["/assets/plates/19-c6570284.webp","/images/2025-05-26_01_app_TET_EarTraining_01.png"]}}</script>
 </body>
 </html>

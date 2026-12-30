@@ -1,779 +1,618 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="39">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newton’s Method Behavior Simulator · reiji-lab.org</title>
+<meta name="description" content="A graph traces the successive tangents. For some starting points the values jump back and forth between zero and one.">
+<meta name="robots" content="noindex,follow">
 
-  <title>Newton’s Method Behavior Simulator — Exploring Convergence, Irregular Motion, and Cyclic Behavior in Desmos</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
 
-  <meta name="description" content="A Desmos simulator created by Reiji, age 10, to explore how Newton’s method behaves with different functions and initial guesses, including convergence, large jumps, irregular-looking motion, and attracting cycles.">
-
-  <meta name="robots" content="noindex,follow">
-
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
-
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8BWCJ4H4HD');
-  </script>
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/article.js"></script>
 </head>
+<body data-page="39">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/math-physics/2026-08-01_a_1_newtons-method-behavior-simulator-desmos.html" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><article class="front29 record articleAF art-39" id="readStart" tabindex="-1"><div class="bound29 returnAF"><a href="/mathematics/#archive" data-go="mathematics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Mathematics</span></a></div><div class="readerHero bound29" data-place="opening"><div class="openingAF">
+  <div class="folioAF">Numerical methods   /   Iteration</div><h1><span>Newton’s method in motion</span></h1>
+  <div class="creditsAF"><span>Desmos model by Reiji</span><time datetime="2026-08-01">August 1, 2026</time></div>
+  <p class="dekAF">A graph traces the successive tangents. For some starting points the values jump back and forth between zero and one.</p><div class="headActions"><div class="audioLinks"><a class="launchAL" data-tool="desmos" href="https://www.desmos.com/calculator/k72vtia4sd" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-label="Try in Desmos — Newton’s method in motion, Opens in a new tab"><span>Try in Desmos</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><button type="button" class="readAction" data-to="plates"><span>View 6 figures</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div></div>
+ </div><div class="photoSlot"><figure class="displayAF previewAJ figure-77"><button class="displayPhoto" data-zoom="77" aria-label="Full image · Whiteboard Calculations and Sketches"><img loading="lazy" class="" alt="Whiteboard Calculations and Sketches" src="/assets/plates/77-a8cc2aef.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span aria-live="polite">Whiteboard Calculations and Sketches</span><span class="plateMoves"><button data-step="-1" aria-label="Previous image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><span>6 / 6</span><button data-step="1" aria-label="Next image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(0deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></span></figcaption></figure></div></div>
+ <div class="bound29 paperAF"><aside class="sideAF"><div class="holdAF"><div class="contentsAF"><h2>Contents</h2><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></div>
+ </div></aside>
+ <div class="stickyIndex"><details class="mobileIndex"><summary><span>Contents</span><span class="hereAF">Reiji’s notes</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></summary><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Images</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></details>
+ </div><div class="readingBody"><section class="docPart part-words" data-place="part-words" id="words" aria-labelledby="title-words" tabindex="-1"><h2 id="title-words">Reiji's Words and Ideas</h2><div class="fromSource"><div class="creditAF"><p>Reiji explained this in Japanese, a parent organized the text, and AI translated it into English.</p></div><ul class="legacy-p-obs_numlist">
 
-<body>
+<li>
+This is a simulator that I implemented in Desmos to use Newton’s method to approximate the roots of a function <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x)</annotation></semantics></math>, meaning the points where its graph reaches zero, and to observe the process by which those roots are found.
+</li>
 
-  <header class="p-sub_head">
-    <div class="p-headline_bg">
-      <div class="p-top_mainTtl">
-        <span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound & Structure</span>
-      </div>
-    </div>
-  </header>
+<li>
+I made it because I wanted to see how Newton’s method behaves with many different kinds of functions, including polynomials, trigonometric functions, exponential functions, and logarithmic functions.
+For example, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> itself has no real root, so changing it to something such as <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^x-1</annotation></semantics></math> makes it possible to observe behavior toward a root.
+</li>
 
-  <main>
+<li>
+I wanted to understand Newton’s method more deeply by watching its behavior and understanding what the method is actually doing.
+At first I tried calculating it by hand, but after repeatedly doing the calculations I ended up in a nightmare of long calculations.
+Because of that, I implemented this simulator so that I could observe many different patterns by changing the function and the initial guess.
+</li>
 
-    <nav class="breadcrumb">
-      <ul class="breadcrumb_inner">
-        <li><a href="/">Home</a> &gt; </li>
-        <li><a href="/math-physics/">Mathematical and Physical Intuition</a> &gt; </li>
-        <li><span>Newton’s Method Behavior Simulator</span></li>
-      </ul>
-    </nav>
+<li>
+One thing I found by using this simulator is that there are cases where the points show irregular behavior that looks chaotic, and cases where they do not.
+</li>
 
-    <p class="p-cont_date">August 1, 2026</p>
+<li>
+In other cases, the points may find a root and converge toward it, or they may enter something like an attracting cycle in which they repeatedly move between two or three points.
+</li>
 
-    <div class="p-title_bg">
-      <div class="p-title_bg_inner">
-        <h1 class="p-wide_ttl_head_single">Newton’s Method Behavior Simulator</h1>
-        <p class="p-title_sub">Exploring Convergence, Irregular Motion, and Cyclic Behavior in Desmos</p>
-      </div>
-    </div>
+<li>
+When the motion looks chaotic or irregular, I found that this can happen when the initial guess is far from the root, especially near local maxima or minima where the slope of the tangent becomes small.
+In those situations, the next point can jump a long distance and the sequence can appear to move irregularly.
+</li>
 
-    <section id="main_contents">
+<li>
+Entering an attracting cycle seems to be fairly rare, but one example is
 
-      <p class="p-overview_txt">
-        <b>Overview:</b><br>
-        This project is a simulator implemented in Desmos to explore how Newton’s method behaves when applied to different functions and different initial guesses.<br><br>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2.</mn></mrow><annotation encoding="application/x-tex">
+P(x)=x^3-2x+2.
+</annotation></semantics></math>
 
-        Rather than using Newton’s method only as a procedure for calculating roots, Reiji created the simulator in order to observe what happens to the sequence of approximations itself.
-        By moving the initial value \(x_0\), changing the function \(P(x)\), and displaying successive iterations on the \(x\)-axis, he investigated cases in which the approximations converge toward a root, make unexpectedly large jumps, appear to move irregularly, or become trapped in periodic cycles.<br><br>
+If the first estimate is
 
-        The project began when he attempted to calculate repeated Newton iterations by hand.
-        Because examining many different cases quickly became what he described as <b>“a nightmare of long calculations”</b>, he implemented the process in Desmos so that he could experiment with many functions and initial values and observe their behavior directly.
-      </p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=0,
+</annotation></semantics></math>
 
-      <p class="disclaimer">
-        <b>Note:</b> All content on this page is originally explained by Reiji in Japanese.
-        The English version is translated by AI and structured by a parent, with Reiji's final approval.
-      </p>
+then Newton’s method gives
 
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">
+0\rightarrow1\rightarrow0\rightarrow1\rightarrow\cdots
+</annotation></semantics></math>
 
-      <h2 class="p-wide_ttl"><span>Reiji's Words and Ideas</span></h2>
+so the sequence continues moving back and forth between 0 and 1.
+</li>
 
-      <ul class="p-obs_numlist">
+<li class="legacy-u-mBtm60">
+When I moved the initial guess little by little around 0 and observed what happened, within the range I tested I could see behavior that was drawn into this 0–1 cycle until approximately a boundary near
 
-        <li>
-          This is a simulator that I implemented in Desmos to use Newton’s method to approximate the roots of a function \(P(x)\), meaning the points where its graph reaches zero, and to observe the process by which those roots are found.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.133333</mn><mo>…</mo></mrow><annotation encoding="application/x-tex">
+0.133333\ldots
+</annotation></semantics></math>
 
-        <li>
-          I made it because I wanted to see how Newton’s method behaves with many different kinds of functions, including polynomials, trigonometric functions, exponential functions, and logarithmic functions.
-          For example, \(e^x\) itself has no real root, so changing it to something such as \(e^x-1\) makes it possible to observe behavior toward a root.
-        </li>
+was crossed.
+</li>
 
-        <li>
-          I wanted to understand Newton’s method more deeply by watching its behavior and understanding what the method is actually doing.
-          At first I tried calculating it by hand, but after repeatedly doing the calculations I ended up in a nightmare of long calculations.
-          Because of that, I implemented this simulator so that I could observe many different patterns by changing the function and the initial guess.
-        </li>
+<li class="legacy-u-mBtm60">
+<b>Example: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(x)=5x^5-2x^4-6x^3+x^2+x-1</annotation></semantics></math></b><span class="blockGapAJ"></span>
 
-        <li>
-          One thing I found by using this simulator is that there are cases where the points show irregular behavior that looks chaotic, and cases where they do not.
-        </li>
+As an example, consider the polynomial
 
-        <li>
-          In other cases, the points may find a root and converge toward it, or they may enter something like an attracting cycle in which they repeatedly move between two or three points.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">
+P(x)=5x^5-2x^4-6x^3+x^2+x-1.
+</annotation></semantics></math>
 
-        <li>
-          When the motion looks chaotic or irregular, I found that this can happen when the initial guess is far from the root, especially near local maxima or minima where the slope of the tangent becomes small.
-          In those situations, the next point can jump a long distance and the sequence can appear to move irregularly.
-        </li>
+There is no general formula using only arithmetic operations and radicals that solves every fifth-degree equation.
 
-        <li>
-          Entering an attracting cycle seems to be fairly rare, but one example is
+For this particular polynomial, Newton’s method can be used to obtain a numerical approximation of its real root:
 
-          \[
-          P(x)=x^3-2x+2.
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>1.22582899678.</mn></mrow><annotation encoding="application/x-tex">
+x\approx1.22582899678.
+</annotation></semantics></math>
 
-          If the first estimate is
+Since a value like this is difficult to predict accurately in advance, the graph can be drawn and Newton’s method can be applied repeatedly from an initial guess in order to search for the root.
+</li>
 
-          \[
-          x_0=0,
-          \]
+<li class="legacy-u-mBtm60">
+<b>Calculating the derivative</b><span class="blockGapAJ"></span>
 
-          then Newton’s method gives
+Each term of <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x)</annotation></semantics></math> can be differentiated using
 
-          \[
-          0\rightarrow1\rightarrow0\rightarrow1\rightarrow\cdots
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mi>a</mi><msup><mi>x</mi><mi>b</mi></msup><mo>=</mo><mi>a</mi><mi>b</mi><msup><mi>x</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\frac{d}{dx}ax^b=abx^{b-1}.
+</annotation></semantics></math>
 
-          so the sequence continues moving back and forth between 0 and 1.
-        </li>
+Therefore,
 
-        <li class="u-mBtm60">
-          When I moved the initial guess little by little around 0 and observed what happened, within the range I tested I could see behavior that was drawn into this 0–1 cycle until approximately a boundary near
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>25</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>18</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">
+P&#x27;(x)=25x^4-8x^3-18x^2+2x+1.
+</annotation></semantics></math>
+</li>
 
-          \[
-          0.133333\ldots
-          \]
+<li>
+<b>Newton’s iteration</b><span class="blockGapAJ"></span>
 
-          was crossed.
-        </li>
+Newton’s method repeatedly uses the formula
 
-        <li class="u-mBtm60">
-          <b>Example: \(P(x)=5x^5-2x^4-6x^3+x^2+x-1\)</b><br><br>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+x_{n+1}
+=
+x_n-\frac{P(x_n)}{P&#x27;(x_n)}.
+</annotation></semantics></math>
 
-          As an example, consider the polynomial
+For example, if the first estimate is
 
-          \[
-          P(x)=5x^5-2x^4-6x^3+x^2+x-1.
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=-0.54,
+</annotation></semantics></math>
 
-          There is no general formula using only arithmetic operations and radicals that solves every fifth-degree equation.
+then
 
-          For this particular polynomial, Newton’s method can be used to obtain a numerical approximation of its real root:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn><mo>−</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mo>−</mo><mn>0.54</mn><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mo>−</mo><mn>0.54</mn><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_1
+=
+-0.54-\frac{P(-0.54)}{P&#x27;(-0.54)},
+</annotation></semantics></math>
 
-          \[
-          x\approx1.22582899678.
-          \]
+giving approximately
 
-          Since a value like this is difficult to predict accurately in advance, the graph can be drawn and Newton’s method can be applied repeatedly from an initial guess in order to search for the root.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>≈</mo><mo>−</mo><mn>0.90188491.</mn></mrow><annotation encoding="application/x-tex">
+x_1\approx-0.90188491.
+</annotation></semantics></math>
 
-        <li class="u-mBtm60">
-          <b>Calculating the derivative</b><br><br>
+The next value is then calculated using
 
-          Each term of \(P(x)\) can be differentiated using
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_2
+=
+x_1-\frac{P(x_1)}{P&#x27;(x_1)},
+</annotation></semantics></math>
 
-          \[
-          \frac{d}{dx}ax^b=abx^{b-1}.
-          \]
+and the same process is repeated.
+</li>
 
-          Therefore,
+<li>
+On the graph, this can be understood as drawing the tangent line to the function at the current estimate and using the point where that tangent crosses the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis as the next estimate.
+When the conditions are favorable, repeating this process brings the sequence closer to a root.
+</li>
 
-          \[
-          P'(x)=25x^4-8x^3-18x^2+2x+1.
-          \]
-        </li>
+<li>
+When considering the limiting behavior mathematically, the iteration can continue indefinitely.
+For this simulator, however, I chose to calculate up to 32 iterations because that was a practical number for observing the behavior.
+</li>
 
-        <li>
-          <b>Newton’s iteration</b><br><br>
+<li>
+When the first estimate is already near the root, the sequence often reaches a point where its displayed value changes very little within roughly ten iterations.
+</li>
 
-          Newton’s method repeatedly uses the formula
+<li>
+With this example polynomial, even an initial estimate as far away as
 
-          \[
-          x_{n+1}
-          =
-          x_n-\frac{P(x_n)}{P'(x_n)}.
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">
+x_0=500
+</annotation></semantics></math>
 
-          For example, if the first estimate is
+begins to approach the root rapidly after more than 30 iterations, and by approximately the 32nd iteration it is already very close to the root.
+</li>
 
-          \[
-          x_0=-0.54,
-          \]
+<li class="legacy-u-mBtm60">
+If the number of iterations is increased, this particular polynomial can even be observed moving toward the root from an extremely distant initial estimate such as
 
-          then
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>100000000.</mn></mrow><annotation encoding="application/x-tex">
+x_0=100000000.
+</annotation></semantics></math>
 
-          \[
-          x_1
-          =
-          -0.54-\frac{P(-0.54)}{P'(-0.54)},
-          \]
+However, Newton’s method does not necessarily find a root for every function and every initial estimate.
+It may converge to a root, jump to very distant values, or enter a cycle among several points.
+Observing these differences is one of the reasons I created the simulator.
+</li>
 
-          giving approximately
+<li class="legacy-u-mBtm60">
+<b>Different behavior from different initial guesses</b><span class="blockGapAJ"></span>
 
-          \[
-          x_1\approx-0.90188491.
-          \]
+The initial estimate <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math> can be changed by moving the pointer inside the graph.
 
-          The next value is then calculated using
+Using the same polynomial,
 
-          \[
-          x_2
-          =
-          x_1-\frac{P(x_1)}{P'(x_1)},
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+P(x)=5x^5-2x^4-6x^3+x^2+x-1,
+</annotation></semantics></math>
 
-          and the same process is repeated.
-        </li>
+different starting positions produce very different paths.
+</li>
 
-        <li>
-          On the graph, this can be understood as drawing the tangent line to the function at the current estimate and using the point where that tangent crosses the \(x\)-axis as the next estimate.
-          When the conditions are favorable, repeating this process brings the sequence closer to a root.
-        </li>
+<li class="legacy-u-mBtm60">
+<b><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">x_0=-0.54</annotation></semantics></math></b><span class="blockGapAJ"></span>
 
-        <li>
-          When considering the limiting behavior mathematically, the iteration can continue indefinitely.
-          For this simulator, however, I chose to calculate up to 32 iterations because that was a practical number for observing the behavior.
-        </li>
+If the initial estimate is
 
-        <li>
-          When the first estimate is already near the root, the sequence often reaches a point where its displayed value changes very little within roughly ten iterations.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=-0.54,
+</annotation></semantics></math>
 
-        <li>
-          With this example polynomial, even an initial estimate as far away as
+then after 32 iterations,
 
-          \[
-          x_0=500
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>≈</mo><mn>1.22595521.</mn></mrow><annotation encoding="application/x-tex">
+x_{32}\approx1.22595521.
+</annotation></semantics></math>
 
-          begins to approach the root rapidly after more than 30 iterations, and by approximately the 32nd iteration it is already very close to the root.
-        </li>
+This is already quite close to the real root,
 
-        <li class="u-mBtm60">
-          If the number of iterations is increased, this particular polynomial can even be observed moving toward the root from an extremely distant initial estimate such as
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>1.22582899678.</mn></mrow><annotation encoding="application/x-tex">
+x\approx1.22582899678.
+</annotation></semantics></math>
 
-          \[
-          x_0=100000000.
-          \]
+The numbers 1, 2, 3, and so on displayed along the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis show the positions produced by each iteration.
+The position marked “32” therefore shows where the 32nd estimate has reached.
+</li>
 
-          However, Newton’s method does not necessarily find a root for every function and every initial estimate.
-          It may converge to a root, jump to very distant values, or enter a cycle among several points.
-          Observing these differences is one of the reasons I created the simulator.
-        </li>
+<li class="legacy-u-mBtm60">
+<b><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2.086</mn></mrow><annotation encoding="application/x-tex">x_0=2.086</annotation></semantics></math></b><span class="blockGapAJ"></span>
 
-        <li class="u-mBtm60">
-          <b>Different behavior from different initial guesses</b><br><br>
+If the initial estimate is changed to
 
-          The initial estimate \(x_0\) can be changed by moving the pointer inside the graph.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2.086</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=2.086,
+</annotation></semantics></math>
 
-          Using the same polynomial,
+then
 
-          \[
-          P(x)=5x^5-2x^4-6x^3+x^2+x-1,
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>≈</mo><mn>1.225829</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{32}\approx1.225829,
+</annotation></semantics></math>
 
-          different starting positions produce very different paths.
-        </li>
+which is essentially at the position of the root.
+</li>
 
-        <li class="u-mBtm60">
-          <b>\(x_0=-0.54\)</b><br><br>
+<li class="legacy-u-mBtm60">
+<b><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">x_0=-1.6</annotation></semantics></math></b><span class="blockGapAJ"></span>
 
-          If the initial estimate is
+In contrast, when the initial estimate is
 
-          \[
-          x_0=-0.54,
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>1.6</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=-1.6,
+</annotation></semantics></math>
 
-          then after 32 iterations,
+the 32nd value is
 
-          \[
-          x_{32}\approx1.22595521.
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>≈</mo><mo>−</mo><mn>7.82810773</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{32}\approx-7.82810773,
+</annotation></semantics></math>
 
-          This is already quite close to the real root,
+so at that point it is still far away from the root.
 
-          \[
-          x\approx1.22582899678.
-          \]
+From the first 32 iterations alone, I do not know what will happen after that.
 
-          The numbers 1, 2, 3, and so on displayed along the \(x\)-axis show the positions produced by each iteration.
-          The position marked “32” therefore shows where the 32nd estimate has reached.
-        </li>
+If the iteration is continued, it might eventually find a root and converge, or it might enter an attracting cycle in which it repeatedly moves between two, three, or more points.
 
-        <li class="u-mBtm60">
-          <b>\(x_0=2.086\)</b><br><br>
+Therefore, if the number “32” appears somewhere other than near an intersection between the graph and the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis, that alone does not mean that Newton’s method will never find a root.
 
-          If the initial estimate is changed to
+At the 32nd iteration, the sequence might still be on its way toward a root, it might be passing through very distant values, or it might later enter an attracting cycle.
 
-          \[
-          x_0=2.086,
-          \]
+In this way, even for the same function, changing the initial estimate can greatly change the path followed by the iteration.
+The simulator makes it possible to observe these differences simply by moving the pointer.
+</li>
 
-          then
+<li class="legacy-u-mBtm60">
+<b>Using functions other than polynomials</b><span class="blockGapAJ"></span>
 
-          \[
-          x_{32}\approx1.225829,
-          \]
+The expression after <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo></mrow><annotation encoding="application/x-tex">P(x)=</annotation></semantics></math> can be replaced in order to observe Newton’s method with functions other than polynomials.
 
-          which is essentially at the position of the root.
-        </li>
+For example, a trigonometric function such as
 
-        <li class="u-mBtm60">
-          <b>\(x_0=-1.6\)</b><br><br>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+P(x)=\sin(x)
+</annotation></semantics></math>
 
-          In contrast, when the initial estimate is
+can be entered.
 
-          \[
-          x_0=-1.6,
-          \]
+Exponential and logarithmic functions can also be tested to observe how the iteration behaves with different kinds of functions.
+</li>
 
-          the 32nd value is
+<li class="legacy-u-mBtm60">
+<b>When the tangent slope becomes zero</b><span class="blockGapAJ"></span>
 
-          \[
-          x_{32}\approx-7.82810773,
-          \]
+One interesting example is
 
-          so at that point it is still far away from the root.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+P(x)=\sin(x)+\frac12\sin(2x).
+</annotation></semantics></math>
 
-          From the first 32 iterations alone, I do not know what will happen after that.
+This function has infinitely many roots.
 
-          If the iteration is continued, it might eventually find a root and converge, or it might enter an attracting cycle in which it repeatedly moves between two, three, or more points.
+Consider one of its valleys at
 
-          Therefore, if the number “32” appears somewhere other than near an intersection between the graph and the \(x\)-axis, that alone does not mean that Newton’s method will never find a root.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+x=-\frac{\pi}{3}.
+</annotation></semantics></math>
 
-          At the 32nd iteration, the sequence might still be on its way toward a root, it might be passing through very distant values, or it might later enter an attracting cycle.
+Differentiating the function gives
 
-          In this way, even for the same function, changing the initial estimate can greatly change the path followed by the iteration.
-          The simulator makes it possible to observe these differences simply by moving the pointer.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+P&#x27;(x)=\cos(x)+\cos(2x).
+</annotation></semantics></math>
 
-        <li class="u-mBtm60">
-          <b>Using functions other than polynomials</b><br><br>
+Substituting
 
-          The expression after \(P(x)=\) can be replaced in order to observe Newton’s method with functions other than polynomials.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">
+x=-\frac{\pi}{3}
+</annotation></semantics></math>
 
-          For example, a trigonometric function such as
+gives
 
-          \[
-          P(x)=\sin(x)
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mi>cos</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo fence="true">)</mo></mrow><mo>+</mo><mi>cos</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac><mo fence="true">)</mo></mrow><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+P&#x27;\left(-\frac{\pi}{3}\right)
+=
+\cos\left(-\frac{\pi}{3}\right)
++
+\cos\left(-\frac{2\pi}{3}\right),
+</annotation></semantics></math>
 
-          can be entered.
+and therefore
 
-          Exponential and logarithmic functions can also be tested to observe how the iteration behaves with different kinds of functions.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">
+P&#x27;\left(-\frac{\pi}{3}\right)
+=
+\frac12-\frac12
+=
+0.
+</annotation></semantics></math>
 
-        <li class="u-mBtm60">
-          <b>When the tangent slope becomes zero</b><br><br>
+This means that the tangent line is horizontal at this position and its slope is zero.
+</li>
 
-          One interesting example is
+<li>
+Since Newton’s method uses
 
-          \[
-          P(x)=\sin(x)+\frac12\sin(2x).
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{n+1}
+=
+x_n-\frac{P(x_n)}{P&#x27;(x_n)},
+</annotation></semantics></math>
 
-          This function has infinitely many roots.
+choosing this point exactly as an estimate makes the denominator
 
-          Consider one of its valleys at
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+P&#x27;(x_n)
+</annotation></semantics></math>
 
-          \[
-          x=-\frac{\pi}{3}.
-          \]
+equal to zero, so the next value is undefined.
+</li>
 
-          Differentiating the function gives
+<li>
+Even when the estimate is not exactly at that position, if it is extremely close, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P&#x27;(x_n)</annotation></semantics></math> can become a very small value close to zero.
 
-          \[
-          P'(x)=\cos(x)+\cos(2x).
-          \]
+In that case,
 
-          Substituting
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{P(x_n)}{P&#x27;(x_n)}
+</annotation></semantics></math>
 
-          \[
-          x=-\frac{\pi}{3}
-          \]
+can become extremely large, causing the next estimate to jump a very long distance.
+</li>
 
-          gives
+<li>
+Through these experiments, I found that Newton’s method does not always move toward a root in a simple sequence of gradually smaller steps.
+Depending on the shape of the function and the initial estimate, the points can behave in very different ways.
+</li>
 
-          \[
-          P'\left(-\frac{\pi}{3}\right)
-          =
-          \cos\left(-\frac{\pi}{3}\right)
-          +
-          \cos\left(-\frac{2\pi}{3}\right),
-          \]
+</ul></div></section><section class="docPart part-plates" data-place="part-plates" id="plates" aria-labelledby="title-plates" tabindex="-1"><h2 id="title-plates">Images</h2><div class="fromSource"><div class="figureRun"><figure class="studyAF study-fig112" data-place="fig0"><button data-zoom="fig112" aria-label="Enlarge · Polynomial Used for Observing Newton’s Method"><img loading="lazy" class="" alt="Polynomial Used for Observing Newton’s Method" src="/assets/plates/fig112-bfe9775a.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">01</span><strong>Polynomial Used for Observing Newton’s Method</strong><p>The graph shows
 
-          and therefore
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">
+P(x)=5x^5-2x^4-6x^3+x^2+x-1.
+</annotation></semantics></math>
 
-          \[
-          P'\left(-\frac{\pi}{3}\right)
-          =
-          \frac12-\frac12
-          =
-          0.
-          \]
+The numbered positions along the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis show successive estimates generated by Newton’s method from the chosen initial value.</p></figcaption></figure><figure class="studyAF study-fig113" data-place="fig1"><button data-zoom="fig113" aria-label="Enlarge · Iteration from x₀ = -0.54"><img loading="lazy" class="" alt="Iteration from x₀ = -0.54" src="/assets/plates/fig113-ac068a86.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">02</span><strong>Iteration from x₀ = -0.54</strong><p>With the initial estimate
 
-          This means that the tangent line is horizontal at this position and its slope is zero.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=-0.54,
+</annotation></semantics></math>
 
-        <li>
-          Since Newton’s method uses
+the 32nd iteration gives
 
-          \[
-          x_{n+1}
-          =
-          x_n-\frac{P(x_n)}{P'(x_n)},
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>≈</mo><mn>1.22595521</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{32}\approx1.22595521,
+</annotation></semantics></math>
 
-          choosing this point exactly as an estimate makes the denominator
+placing the estimate close to the real root.</p></figcaption></figure><figure class="studyAF study-fig114" data-place="fig2"><button data-zoom="fig114" aria-label="Enlarge · Iteration from x₀ = 2.086"><img loading="lazy" class="" alt="Iteration from x₀ = 2.086" src="/assets/plates/fig114-e069a3a8.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">03</span><strong>Iteration from x₀ = 2.086</strong><p>When the initial estimate is
 
-          \[
-          P'(x_n)
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2.086</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=2.086,
+</annotation></semantics></math>
 
-          equal to zero, so the next value is undefined.
-        </li>
+the 32nd iteration reaches approximately
 
-        <li>
-          Even when the estimate is not exactly at that position, if it is extremely close, \(P'(x_n)\) can become a very small value close to zero.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>=</mo><mn>1.225829</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{32}=1.225829,
+</annotation></semantics></math>
 
-          In that case,
+essentially coinciding with the real root.</p></figcaption></figure><figure class="studyAF study-fig115" data-place="fig3"><button data-zoom="fig115" aria-label="Enlarge · A Distant 32nd Iteration from x₀ = -1.6"><img loading="lazy" class="" alt="A Distant 32nd Iteration from x₀ = -1.6" src="/assets/plates/fig115-1f85ee43.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">04</span><strong>A Distant 32nd Iteration from x₀ = -1.6</strong><p>With
 
-          \[
-          \frac{P(x_n)}{P'(x_n)}
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>1.6</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_0=-1.6,
+</annotation></semantics></math>
 
-          can become extremely large, causing the next estimate to jump a very long distance.
-        </li>
+the 32nd estimate is
 
-        <li>
-          Through these experiments, I found that Newton’s method does not always move toward a root in a simple sequence of gradually smaller steps.
-          Depending on the shape of the function and the initial estimate, the points can behave in very different ways.
-        </li>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>32</mn></msub><mo>≈</mo><mo>−</mo><mn>7.82810773</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x_{32}\approx-7.82810773,
+</annotation></semantics></math>
 
-      </ul>
+far from the visible root at this stage.
+From these 32 iterations alone, it is not yet known whether continued iteration would eventually converge to a root, enter an attracting cycle, or follow some other path.</p></figcaption></figure><figure class="studyAF study-fig116" data-place="fig4"><button data-zoom="fig116" aria-label="Enlarge · Exploring a Trigonometric Function with Infinitely Many Roots"><img loading="lazy" class="" alt="Exploring a Trigonometric Function with Infinitely Many Roots" src="/assets/plates/fig116-6794cf58.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">05</span><strong>Exploring a Trigonometric Function with Infinitely Many Roots</strong><p>This screen shows the simulator applied to
 
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+P(x)=\sin(x)+\frac12\sin(2x).
+</annotation></semantics></math>
 
-      <h2 class="p-wide_ttl"><span>Images</span></h2>
+The initial estimate can be moved interactively to observe how Newton’s method behaves near roots, extrema, and points where the derivative becomes very small or zero.</p></figcaption></figure><figure class="studyAF study-77" data-place="fig5"><button data-zoom="77" aria-label="Enlarge · Whiteboard Calculations and Sketches"><img loading="lazy" class="" alt="Whiteboard Calculations and Sketches" src="/assets/plates/77-a8cc2aef.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">06</span><strong>Whiteboard Calculations and Sketches</strong><p>These notes were written by Reiji while explaining the simulator.
+They show the derivative of the example polynomial, the Newton iteration formula, the first calculations beginning from <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">x_0=-0.54</annotation></semantics></math>, and sketches used to think about tangent lines and the movement of successive estimates.</p></figcaption></figure></div></div></section><section class="docPart part-edition" data-place="part-edition" id="edition" aria-labelledby="title-edition" tabindex="-1"><h2 id="title-edition">Record details</h2><div class="fromSource"><h3>Newton’s Method Behavior Simulator</h3><p class="legacy-p-overview_txt">
+<b>Overview:</b><br>
+This project is a simulator implemented in Desmos to explore how Newton’s method behaves when applied to different functions and different initial guesses.<span class="blockGapAJ"></span>
 
+Rather than using Newton’s method only as a procedure for calculating roots, Reiji created the simulator in order to observe what happens to the sequence of approximations itself.
+By moving the initial value <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math>, changing the function <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x)</annotation></semantics></math>, and displaying successive iterations on the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis, he investigated cases in which the approximations converge toward a root, make unexpectedly large jumps, appear to move irregularly, or become trapped in periodic cycles.<span class="blockGapAJ"></span>
 
-      <!-- Image 1 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_1.png" class="contents_img" alt="Polynomial graph used in the Newton's method behavior simulator">
-        </span>
+The project began when he attempted to calculate repeated Newton iterations by hand.
+Because examining many different cases quickly became what he described as <b>“a nightmare of long calculations”</b>, he implemented the process in Desmos so that he could experiment with many functions and initial values and observe their behavior directly.
+</p><div class="legacy-p-spectbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-spectbl">
 
-        <p class="p-img_cp_ttl">Polynomial Used for Observing Newton’s Method</p>
 
-        <p class="p-img_cp_txt">
-          The graph shows
 
-          \[
-          P(x)=5x^5-2x^4-6x^3+x^2+x-1.
-          \]
+<tbody>
 
-          The numbered positions along the \(x\)-axis show successive estimates generated by Newton’s method from the chosen initial value.
-        </p>
-      </div>
+<tr>
+<th>Output</th>
+<td>
+<p class="legacy-u-bold">Newton’s Method Behavior Simulator</p>
+<p class="legacy-u-subTxt">
+An interactive Desmos simulator for observing repeated Newton iterations with different functions and initial estimates.
+</p>
+<p class="legacy-u-subTxt">
+<a href="https://www.desmos.com/calculator/k72vtia4sd" target="_blank" rel="noopener noreferrer">
+Open the simulator in Desmos
+</a>
+</p>
+</td>
+</tr>
 
+<tr>
+<th>Application Used</th>
+<td>
+<p class="legacy-u-bold">Desmos Graphing Calculator</p>
+<p class="legacy-u-subTxt">
+Used to define the function and its derivative, calculate 32 successive Newton iterations, display each estimate on the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis, and interactively change the initial value.
+</p>
+</td>
+</tr>
 
-      <!-- Image 2 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_2.png" class="contents_img" alt="Newton's method iteration from an initial estimate of negative 0.54">
-        </span>
+<tr>
+<th>Method</th>
+<td>
+<p class="legacy-u-bold">Newton’s Method</p>
+<p class="legacy-u-subTxt">
+Repeated numerical approximation using
 
-        <p class="p-img_cp_ttl">Iteration from \(x_0=-0.54\)</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+x_{n+1}=x_n-\frac{P(x_n)}{P&#x27;(x_n)}.
+</annotation></semantics></math>
+</p>
+</td>
+</tr>
 
-        <p class="p-img_cp_txt">
-          With the initial estimate
+</tbody>
 
-          \[
-          x_0=-0.54,
-          \]
+</table>
+</div></div></div></section><section class="docPart part-comment" data-place="part-comment" id="comment" aria-labelledby="title-comment" tabindex="-1"><details class="aiFold"><summary><h2 id="title-comment">AI Assistant’s Notes and Inferences</h2><span aria-hidden="true"></span></summary><p class="noteAF">These comments accompanied the original article. They reflect the AI assistant’s interpretation.</p><div class="fromSource">
 
-          the 32nd iteration gives
 
-          \[
-          x_{32}\approx1.22595521,
-          \]
 
-          placing the estimate close to the real root.
-        </p>
-      </div>
+<p class="legacy-p-ai_def legacy-u-mBtm10">
+The central value of this project is not simply that Newton’s method was implemented correctly.
+More importantly,
+<b>the algorithm was turned into an experimental system for observing the dynamics of repeated numerical approximation</b>.
+</p>
 
+<ul class="legacy-p-ai_txt">
 
-      <!-- Image 3 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_3.png" class="contents_img" alt="Newton's method iteration from an initial estimate of 2.086">
-        </span>
+<li>
+Reiji’s stated purpose was to understand Newton’s method by observing its behavior rather than only learning the formula.
+This shifts the activity from carrying out a prescribed numerical procedure to investigating how an iterative process behaves under changing conditions.
+</li>
 
-        <p class="p-img_cp_ttl">Iteration from \(x_0=2.086\)</p>
+<li>
+The decision to build the simulator emerged directly from a limitation encountered during manual calculation.
+Repeated calculations quickly became impractical when many initial values and different functions were to be compared.
+Implementing the process in Desmos therefore allowed the same mathematical rule to become an experimental object that could be manipulated repeatedly.
+</li>
 
-        <p class="p-img_cp_txt">
-          When the initial estimate is
+<li>
+The displayed sequence
 
-          \[
-          x_0=2.086,
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>x</mi><mn>32</mn></msub></mrow><annotation encoding="application/x-tex">
+x_0,x_1,x_2,\ldots,x_{32}
+</annotation></semantics></math>
 
-          the 32nd iteration reaches approximately
+effectively treats Newton’s method as an iterated map.
+A root corresponds to a fixed point of this iteration, while other starting values may produce long transients, large jumps, or periodic behavior.
+</li>
 
-          \[
-          x_{32}=1.225829,
-          \]
+<li>
+The example
 
-          essentially coinciding with the real root.
-        </p>
-      </div>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
+P(x)=x^3-2x+2
+</annotation></semantics></math>
 
+is particularly significant.
+From <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0=0</annotation></semantics></math>, Newton’s method produces the exact periodic orbit
 
-      <!-- Image 4 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_4.png" class="contents_img" alt="Newton's method iteration from an initial estimate of negative 1.6">
-        </span>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mo>⋯</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+0\rightarrow1\rightarrow0\rightarrow1\rightarrow\cdots.
+</annotation></semantics></math>
 
-        <p class="p-img_cp_ttl">A Distant 32nd Iteration from \(x_0=-1.6\)</p>
+This demonstrates directly that Newton’s method is not guaranteed to converge to a root from every starting value.
+</li>
 
-        <p class="p-img_cp_txt">
-          With
+<li>
+Reiji also explored how changing the initial value around this example altered the observed behavior.
+His observation of an approximate boundary near <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.133333</mn><mo>…</mo></mrow><annotation encoding="application/x-tex">0.133333\ldots</annotation></semantics></math> should be understood as an experimentally observed transition within the range he tested, rather than as a formally proved mathematical boundary.
+</li>
 
-          \[
-          x_0=-1.6,
-          \]
+<li>
+His use of the phrase “chaotic-looking” is also important to interpret carefully.
+The simulator clearly reveals irregular and highly sensitive-looking numerical behavior, especially when an iteration approaches a point where the derivative is small.
+However, the project does not attempt to establish chaos in the formal dynamical-systems sense.
+</li>
 
-          the 32nd estimate is
+<li>
+The trigonometric example
 
-          \[
-          x_{32}\approx-7.82810773,
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+P(x)=\sin(x)+\frac12\sin(2x)
+</annotation></semantics></math>
 
-          far from the visible root at this stage.
-          From these 32 iterations alone, it is not yet known whether continued iteration would eventually converge to a root, enter an attracting cycle, or follow some other path.
-        </p>
-      </div>
+makes another structural feature of Newton’s method visible.
 
+At
 
-      <!-- Image 5 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_5.png" class="contents_img" alt="Newton's method simulator applied to a trigonometric function with infinitely many roots">
-        </span>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+x=-\frac{\pi}{3},
+</annotation></semantics></math>
 
-        <p class="p-img_cp_ttl">Exploring a Trigonometric Function with Infinitely Many Roots</p>
+the derivative is zero.
+Because <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P&#x27;(x)</annotation></semantics></math> appears in the denominator of Newton’s formula, the next iteration is undefined at the exact point and can become extremely large for nearby values where the derivative is very small.
+</li>
 
-        <p class="p-img_cp_txt">
-          This screen shows the simulator applied to
+<li>
+The case beginning from
 
-          \[
-          P(x)=\sin(x)+\frac12\sin(2x).
-          \]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">
+x_0=-1.6
+</annotation></semantics></math>
 
-          The initial estimate can be moved interactively to observe how Newton’s method behaves near roots, extrema, and points where the derivative becomes very small or zero.
-        </p>
-      </div>
+is also useful because the project intentionally does not infer a final outcome from only 32 observed iterations.
+At the 32nd step the estimate is far from the root, but the simulator as configured does not determine from that fact alone whether later iterations would converge, enter a periodic cycle, or exhibit another form of behavior.
+Preserving that uncertainty is consistent with the exploratory nature of the work.
+</li>
 
+<li>
+For a project created at age 10, a particularly notable feature is the transition from a textbook numerical method to questions about iteration, initial-value dependence, periodic orbits, derivative singularities, and the visual behavior of an algorithm.
+These questions connect naturally with ideas that are later formalized in numerical analysis and dynamical systems.
+</li>
 
-      <!-- Image 6 -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/20260801_a_6.png" class="contents_img" alt="Whiteboard notes showing Newton's method calculations and sketches">
-        </span>
+</ul>
 
-        <p class="p-img_cp_ttl">Whiteboard Calculations and Sketches</p>
+<p class="legacy-p-ai_def">
+In summary, this simulator transforms Newton’s method from a static formula into something that can be experimented with.
+By varying functions and initial estimates and observing the sequence of generated points, the project investigates not only when the method succeeds in finding a root, but also what the iteration itself can do when convergence is not immediate or straightforward.
+</p>
 
-        <p class="p-img_cp_txt">
-          These notes were written by Reiji while explaining the simulator.
-          They show the derivative of the example polynomial, the Newton iteration formula, the first calculations beginning from \(x_0=-0.54\), and sketches used to think about tangent lines and the movement of successive estimates.
-        </p>
-      </div>
-
-
-      <div class="p-spectbl_wrap">
-        <table class="p-spectbl">
-
-          <colgroup>
-            <col width="25%;">
-          </colgroup>
-
-          <tbody>
-
-            <tr>
-              <th>Output</th>
-              <td>
-                <p class="u-bold">Newton’s Method Behavior Simulator</p>
-                <p class="u-subTxt">
-                  An interactive Desmos simulator for observing repeated Newton iterations with different functions and initial estimates.
-                </p>
-                <p class="u-subTxt">
-                  <a href="https://www.desmos.com/calculator/k72vtia4sd" target="_blank" rel="noopener noreferrer">
-                    Open the simulator in Desmos
-                  </a>
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <th>Application Used</th>
-              <td>
-                <p class="u-bold">Desmos Graphing Calculator</p>
-                <p class="u-subTxt">
-                  Used to define the function and its derivative, calculate 32 successive Newton iterations, display each estimate on the \(x\)-axis, and interactively change the initial value.
-                </p>
-              </td>
-            </tr>
-
-            <tr>
-              <th>Method</th>
-              <td>
-                <p class="u-bold">Newton’s Method</p>
-                <p class="u-subTxt">
-                  Repeated numerical approximation using
-
-                  \[
-                  x_{n+1}=x_n-\frac{P(x_n)}{P'(x_n)}.
-                  \]
-                </p>
-              </td>
-            </tr>
-
-          </tbody>
-
-        </table>
-      </div>
-
-
-      <div class="p-ai_mod">
-
-        <h2 class="p-ai_ttl"><span>AI Assistant’s Notes and Inferences</span></h2>
-
-        <p class="p-ai_def u-mBtm10">
-          The central value of this project is not simply that Newton’s method was implemented correctly.
-          More importantly,
-          <b>the algorithm was turned into an experimental system for observing the dynamics of repeated numerical approximation</b>.
-        </p>
-
-        <ul class="p-ai_txt">
-
-          <li>
-            Reiji’s stated purpose was to understand Newton’s method by observing its behavior rather than only learning the formula.
-            This shifts the activity from carrying out a prescribed numerical procedure to investigating how an iterative process behaves under changing conditions.
-          </li>
-
-          <li>
-            The decision to build the simulator emerged directly from a limitation encountered during manual calculation.
-            Repeated calculations quickly became impractical when many initial values and different functions were to be compared.
-            Implementing the process in Desmos therefore allowed the same mathematical rule to become an experimental object that could be manipulated repeatedly.
-          </li>
-
-          <li>
-            The displayed sequence
-
-            \[
-            x_0,x_1,x_2,\ldots,x_{32}
-            \]
-
-            effectively treats Newton’s method as an iterated map.
-            A root corresponds to a fixed point of this iteration, while other starting values may produce long transients, large jumps, or periodic behavior.
-          </li>
-
-          <li>
-            The example
-
-            \[
-            P(x)=x^3-2x+2
-            \]
-
-            is particularly significant.
-            From \(x_0=0\), Newton’s method produces the exact periodic orbit
-
-            \[
-            0\rightarrow1\rightarrow0\rightarrow1\rightarrow\cdots.
-            \]
-
-            This demonstrates directly that Newton’s method is not guaranteed to converge to a root from every starting value.
-          </li>
-
-          <li>
-            Reiji also explored how changing the initial value around this example altered the observed behavior.
-            His observation of an approximate boundary near \(0.133333\ldots\) should be understood as an experimentally observed transition within the range he tested, rather than as a formally proved mathematical boundary.
-          </li>
-
-          <li>
-            His use of the phrase “chaotic-looking” is also important to interpret carefully.
-            The simulator clearly reveals irregular and highly sensitive-looking numerical behavior, especially when an iteration approaches a point where the derivative is small.
-            However, the project does not attempt to establish chaos in the formal dynamical-systems sense.
-          </li>
-
-          <li>
-            The trigonometric example
-
-            \[
-            P(x)=\sin(x)+\frac12\sin(2x)
-            \]
-
-            makes another structural feature of Newton’s method visible.
-
-            At
-
-            \[
-            x=-\frac{\pi}{3},
-            \]
-
-            the derivative is zero.
-            Because \(P'(x)\) appears in the denominator of Newton’s formula, the next iteration is undefined at the exact point and can become extremely large for nearby values where the derivative is very small.
-          </li>
-
-          <li>
-            The case beginning from
-
-            \[
-            x_0=-1.6
-            \]
-
-            is also useful because the project intentionally does not infer a final outcome from only 32 observed iterations.
-            At the 32nd step the estimate is far from the root, but the simulator as configured does not determine from that fact alone whether later iterations would converge, enter a periodic cycle, or exhibit another form of behavior.
-            Preserving that uncertainty is consistent with the exploratory nature of the work.
-          </li>
-
-          <li>
-            For a project created at age 10, a particularly notable feature is the transition from a textbook numerical method to questions about iteration, initial-value dependence, periodic orbits, derivative singularities, and the visual behavior of an algorithm.
-            These questions connect naturally with ideas that are later formalized in numerical analysis and dynamical systems.
-          </li>
-
-        </ul>
-
-        <p class="p-ai_def">
-          In summary, this simulator transforms Newton’s method from a static formula into something that can be experimented with.
-          By varying functions and initial estimates and observing the sequence of generated points, the project investigates not only when the method succeeds in finding a root, but also what the iteration itself can do when convergence is not immediate or straightforward.
-        </p>
-
-      </div>
-
-    </section>
-  </main>
-
-
-  <footer>
-
-    <div class="footer-categories_outer">
-
-      <dl class="footer-categories_wrap">
-
-        <dt>Categories</dt>
-
-        <dd>
-          <ul class="footer-categories">
-            <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-            <li><a href="/performance/">Performance and Interpretation</a></li>
-            <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-            <li><a href="/composition/">Composition and Microtonality</a></li>
-            <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-            <li><a href="/tools/">Apps and Experimental Tools</a></li>
-          </ul>
-        </dd>
-
-      </dl>
-
-    </div>
-
-    <p class="copy">&copy; 2026 Reiji. All rights reserved.</p>
-
-  </footer>
-
-  <script src="../js/common.js" defer></script>
-
+</div></details></section></div></div><section class="bound29 relatedAF" id="linksAF" data-place="part-linksAF" tabindex="-1"><h2>Related entries</h2><p class="sectionLead29">Try another rule or starting point and follow the pattern it produces.</p><div class="relatedGrid"><a href="/math-physics/2026-03-23_a_1_mandelbrot-julia-point-orbit-correspondence.html" data-go="37" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/49-7c62a4b4.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-03-23">March 23, 2026</time><h3>Two sets, one orbit</h3><p>What happens to an orbit when the starting point moves?</p></a><a href="/math-physics/2025-11-17_01_mandelbrot-julia-parameter-explorer.html" data-go="34" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/101-de00548b.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-11-17">November 17, 2025</time><h3>Polygons in an orbit</h3><p>Change the exponent, initial value and iteration count in Desmos. Watch how the points form polygons.</p></a><a href="/math-physics/2026-03-02_01_dolphin-fractal-linear-quadratic-variant.html" data-go="35" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/26-6fb7bc72.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-03-02">March 2, 2026</time><h3>Dolphin Fractal</h3><p>Reiji expected the dolphin shape to repeat. As he zoomed in, the outline gave way to long bands of colour.</p></a></div><div class="lowNavAF"><a href="/mathematics/#archive" data-go="mathematics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Mathematics</span></a></div></section></article>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"gallery":[["fig112","Polynomial Used for Observing Newton’s Method","Polynomial Used for Observing Newton’s Method"],["fig113","Iteration from x₀ = -0.54","Iteration from x₀ = -0.54"],["fig114","Iteration from x₀ = 2.086","Iteration from x₀ = 2.086"],["fig115","A Distant 32nd Iteration from x₀ = -1.6","A Distant 32nd Iteration from x₀ = -1.6"],["fig116","Exploring a Trigonometric Function with Infinitely Many Roots","Exploring a Trigonometric Function with Infinitely Many Roots"],["77","Whiteboard Calculations and Sketches","Whiteboard Calculations and Sketches"]],"area":"mathematics","hero":"77","images":{"77":["/assets/plates/77-a8cc2aef.webp","/images/20260801_a_6.png"],"fig112":["/assets/plates/fig112-bfe9775a.webp","/images/20260801_a_1.png"],"fig113":["/assets/plates/fig113-ac068a86.webp","/images/20260801_a_2.png"],"fig114":["/assets/plates/fig114-e069a3a8.webp","/images/20260801_a_3.png"],"fig115":["/assets/plates/fig115-1f85ee43.webp","/images/20260801_a_4.png"],"fig116":["/assets/plates/fig116-6794cf58.webp","/images/20260801_a_5.png"]}}</script>
 </body>
 </html>

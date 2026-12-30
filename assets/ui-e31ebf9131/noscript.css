@@ -1,0 +1,8 @@
+/* Read and navigate with JavaScript turned off. */
+#app :is(.menubtn,.filters,.filterctrl,.areaControls,.available,.more29,.returnSlot,.copyAN,.plateMoves,.search29,.clockAF,.waveAF,[data-listen],[data-do="ag-notes"],.modelist,[data-order],button[data-to]){display:none!important}
+#app .listenAF audio{display:block!important;width:100%}
+#app :is(button[data-zoom],.displayPhoto){cursor:default}
+#app .listenAF{display:block}
+#app .contentsAF a,#app .mobileIndex a{display:block}
+#app .articleAF .fromSource{overflow-wrap:anywhere}
+#app .articleAF .fromSource math[display=block]{overflow:auto}

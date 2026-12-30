@@ -1,389 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="tuning">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tuning and Structural Exploration</title>
-<meta name="description" content="An index of tuning and structural explorations, including custom scales, just intonation experiments, and overtone-based geometries. Each entry reflects a unique inquiry into the architecture of sound." />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuning &amp; Musical Structure · reiji-lab.org</title>
+<meta name="description" content="How far apart should notes be? Reiji explores scales and harmony through the music he writes, the notation he uses and the keyboards he designs.">
 <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
 
-<!-- MathJax 読み込み（head内 or bodyの最後） -->
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8BWCJ4H4HD');
-</script>
-
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/archive.js"></script>
 </head>
-<body>
-  <header class="p-sub_head">
-<div class="p-headline_bg">
-    <div class="p-top_mainTtl"><span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound & Structure</span></div>
-</div>
-  </header>
-
-  <main>
-<nav class="breadcrumb">
-<ul class="breadcrumb_inner">
-  <li><a href="/">Home</a> &gt; </li>
-  <li><span>Tuning and Structural Exploration</span></li>
-</ul>
-</nav>
-
-<div class="p-title_bg">
-<div class="p-title_bg_inner">
-      <h1 class="p-wide_ttl_head"><span>Tuning and Structural Exploration</span></h1>
-</div>
-</div>
-
-    <section id="main_contents">
-      <ul class="p-cont_list">
-<li>
-  <a href="2026-12-03_01_reiji-tuning-system-05.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/20261203_a_thumb.png"
-             class="list_img"
-             alt="Reiji's handwritten Euler lattice sketch for RTS-05">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">December 3, 2026</span>
-      <span class="p-cont_listTtl">
-        Reiji Tuning System 05 (RTS-05) and Reiji Exact Audio Engine (REAE) — 7-Limit Just Intonation and Certified Audio Synthesis
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10 at the time of publication) conceived a
-        143-key, three-octave 7-limit just-intonation keyboard
-        supporting 25 tonalities and five diminished seventh
-        chords without tuning switches.
-        This research led to the Reiji Exact Audio Engine (REAE),
-        which uses exact rational phase representation and
-        certified interval evaluation to determine the final
-        binary32 rounding of a finite Fourier synthesis model.
-        The article presents the mathematical foundations,
-        verification results, and remaining limitations,
-        together with DOI-registered technical reports and
-        open-source software released under the Apache License 2.0.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li>
-  <a href="2026-10-14_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-3.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/thumb_1014_1.png"
-             class="list_img"
-             alt="Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">October 14, 2026</span>
-      <span class="p-cont_listTtl">
-        Independent Knee-Lever Pitch Switching in a Python Just-Intonation Keyboard v1.3 Referencing Tanaka Shōhei’s Organ
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10) develops version 1.3 of his Python just-intonation keyboard, referencing Tanaka Shōhei’s just-intonation organ. This update separates the previously combined pitch-ratio switching function into two independent controls, corresponding to the organ’s central and left knee levers. A newly introduced O-key control allows harmonic-seventh-related pitch ratios to be selected independently of the existing P-key system, improving harmonic relationships in certain passages without altering the underlying ratios. The update also introduces frequency-based audio caching to avoid redundant sound generation.
-      </span>
-    </span>
-  </a>
-</li>
-
-
-<li>
-  <a href="2026-08-31_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-2.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/20260831_a_thumb.png"
-             class="list_img"
-             alt="Timbre Design and Performance-Range Expansion in a Python Just-Intonation Keyboard v1.2 Referencing Tanaka Shōhei’s Just-Intonation Organ">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">August 31, 2026</span>
-      <span class="p-cont_listTtl">
-        Timbre Design and Performance-Range Expansion in a Python Just-Intonation Keyboard v1.2 Referencing Tanaka Shōhei’s Just-Intonation Organ
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10) develops version 1.2 of a Python just-intonation keyboard referencing Tanaka Shōhei’s just-intonation organ. This update adds reed-organ-like timbre design using individually weighted harmonic components, phase differences, light nonlinear processing, attack echo, and octave shifting from -2 to +2 octaves. The expanded version is tested through a short performance of the Bourrée theme from J. S. Bach’s BWV 996.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li>
-  <a href="2026-05-04_01_python-just-intonation-keyboard-tanaka-shohei-organ.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/20260504_a_thumb.png"
-             class="list_img"
-             alt="Implementation and Performance Trial of a Python Just-Intonation Keyboard Referencing Tanaka Shōhei’s Just-Intonation Organ">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">May 4, 2026</span>
-      <span class="p-cont_listTtl">
-        Implementation and Performance Trial of a Python Just-Intonation Keyboard Referencing Tanaka Shōhei’s Just-Intonation Organ
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10) implements a Python just-intonation keyboard referencing Tanaka Shōhei’s just-intonation organ. Unlike the previous Desmos version, this version links the on-screen keyboard to the PC keyboard for performance, while also displaying each tone’s ratio, frequency, and cent value. A P-key switching function reproduces part of the organ’s pitch-ratio switching mechanism.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li>
-  <a href="2026-04-25_01_just-intonation-organ-keyboard-desmos-waveform-visualization.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/20260425_a_thumb.png"
-             class="list_img"
-             alt="A Desmos Prototype for a Just-Intonation Keyboard with Waveform Visualization, Referencing Tanaka Shōhei’s “Broad-Sense Just Intonation” Organ">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">April 25, 2026</span>
-      <span class="p-cont_listTtl">
-        A Desmos Prototype for a Just-Intonation Keyboard with Waveform Visualization, Referencing Tanaka Shōhei’s “Broad-Sense Just Intonation” Organ
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10) implements a just-intonation keyboard in Desmos, referencing Tanaka Shōhei’s “broad-sense just intonation” organ. Each key plays a ratio-based pitch and displays its sine wave relative to C. A switching button changes selected keys to alternate just-intonation ratios, while added harmonics make wolf intervals, beating, and muddy intervals easier to hear and observe.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li>
-  <a href="2026-03-02_01_standing-wave-harmonics-1-20-phase-alignment-cycles.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/20260302_b_thumb.png"
-             class="list_img"
-             alt="Standing-Wave Harmonics (1–20) — Phase Alignment + Sawtooth Composite (Desmos)">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">March 2, 2026</span>
-      <span class="p-cont_listTtl">
-        Standing-Wave Harmonics (1–20) — Phase Alignment + Sawtooth Composite (Desmos)
-      </span>
-      <span class="p-cont_listTxt">
-        Reiji (age 10) overlays 20 standing-wave harmonics, sin(nx)cos(nt) for n=1..20, and explores when patterns visually align as time t changes (e.g., t=π, π/3, 3π/5). He also adds a 1/n-weighted composite wave that forms a sawtooth-like curve, letting the overall motion be observed as a single evolving waveform.
-      </span>
-    </span>
-  </a>
-</li>
-
-
-<li>
-  <a href="2026-01-20_01_3d-lissajous-edo-triads.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/thumb_20260120_a.png"
-             class="list_img"
-             alt="Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">January 20, 2026</span>
-      <span class="p-cont_listTtl">
-        Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos
-      </span>
-      <span class="p-cont_listTxt">
-        A Desmos 3D experiment that visualizes triads in any EDO (1–1200) as a 3D Lissajous curve while playing the three tones with selectable overtones (1–128). “Closeness” to simple just ratios is explored through curve simplicity/closure and audible beating between partials.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li>
-  <a href="2025-12-07_01_iv-as-dominant-11limit-just-scale.html">
-    <span class="p-cont_listImgWrap">
-      <span class="p-cont_listImg">
-        <img src="../images/thumb_20251207_1.png"
-             class="list_img"
-             alt="IV as Dominant — An 11-limit 9-note Just Scale (V tones included, no V triad)">
-      </span>
-    </span>
-    <span class="p-cont_listCont">
-      <span class="p-cont_listDate">December 7, 2025</span>
-      <span class="p-cont_listTtl">
-        IV as Dominant — An 11-limit 9-note Just Scale (V Tones Included, No V Triad)
-      </span>
-      <span class="p-cont_listTxt">
-        An 11-limit 9-note just-intonation scale that keeps the tones of V but avoids the V triad,
-        allowing IV to act as a dominant. Two coexisting “C–E” pairs and the 63/33 tone create subtle
-        shifts between Just and Pythagorean major chords and controllable vibrato-like beating.
-      </span>
-    </span>
-  </a>
-</li>
-
-<li><a href="2025-10-13_01_53edo-decay-and-lissajous-visualization.html">
-<span class="p-cont_listImgWrap">
-  <span class="p-cont_listImg">
-    <img src="../images/thumb_20251013_a.png" class="list_img" alt="53-EDO Decay Function and Lissajous Visualization — Harmonic Interaction and Temporal Damping">
-  </span>
-</span>
-<span class="p-cont_listCont">
-  <span class="p-cont_listDate">October 13, 2025</span>
-  <span class="p-cont_listTtl">53-EDO Decay Function and Lissajous Visualization — Harmonic Interaction and Temporal Damping</span>
-  <span class="p-cont_listTxt">
-    A Desmos-based experiment combining 53-EDO sound synthesis with a sigmoid decay function and Lissajous visualization.
-    It models overtone damping and microtonal alignment, revealing how harmonic phase relationships change across 53-EDO steps.
-  </span>
-</span>
-</a></li>
-
-<li><a href="2025-08-05_01_pure-just-tuning.html">
-<span class="p-cont_listImgWrap">
-  <span class="p-cont_listImg"><img src="../images/thumb_0805_1.png" class="list_img" alt="Pure Just Tuning — Complete Harmonic Modulation with 8 Notes"></span>
-</span>
-<span class="p-cont_listCont">
-  <span class="p-cont_listDate">August 5, 2025</span>
-  <span class="p-cont_listTtl">Pure Just Tuning — Complete Harmonic Modulation with 8 Notes</span>
-  <span class="p-cont_listTxt">
-    A structural redefinition of just intonation enabling full modulation. This system integrates ratios like 11/8 and 13/8 in a logarithmic scale-space, employing a cyclic alternation of fifths and fourths to maintain harmonic continuity across key shifts.
-  </span>
-</span>
-</a></li>
-
-        <li><a href="2025-07-28_01_lissajous_dynamic_harmony.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0728_1.png" class="list_img" alt="Dynamic Harmony and Lissajous Curves — Visualizing Relationships Between Equal Temperaments"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">July 28, 2025</span>
-<span class="p-cont_listTtl">Dynamic Harmony and Lissajous Curves — Visualizing Relationships Between Equal Temperaments</span>
-<span class="p-cont_listTxt">This work presents a system that dynamically links sound and visuals using Lissajous curves. The parametric function \((\sin At, \cos Bt)\) is used, where A is fixed at 1, and B is defined as \(B = \sqrt[a]{\pi}^n\). This construction allows the...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-13_01_theory_CustomScale_phi125.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0513_1.png" class="list_img" alt="Designing a Custom Scale Incorporating φ³ and 125/32"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 13, 2025</span>
-<span class="p-cont_listTtl">Designing a Custom Scale Incorporating φ³ and 125/32</span>
-<span class="p-cont_listTxt">This document presents an experimental tuning system that incorporates both the irrational ratio φ³ (the cube of the golden ratio) and the just intonation ratio 125/32, which corresponds to a pure major third. Drawing inspiration from the...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-08_02_theory_Subdivided15-OvertoneNotation.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0508_2.png" class="list_img" alt="Subdividing the 15/4 Interval: Microtonal Notation and Performance-Tunable Deviations"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 8, 2025</span>
-<span class="p-cont_listTtl">Subdividing the 15/4 Interval: Microtonal Notation and Performance-Tunable Deviations</span>
-<span class="p-cont_listTxt">This project explores a notational and structural approach to dividing the 15/4 just interval into equal steps of 15, 10, and 5, inspired by Bohlen–Pierce concepts but diverging from it in tuning and application. Each subdivision is notated...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-08_01_theory_OvertoneGeometry.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0508_1.png" class="list_img" alt="Spatial Mapping of Just Intonation in Overtone Dimensions"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 8, 2025</span>
-<span class="p-cont_listTtl">Spatial Mapping of Just Intonation in Overtone Dimensions</span>
-<span class="p-cont_listTxt">This record explores a geometric approach to understanding pitch relationships in just intonation. It visualizes three overtone series—3rd (perfect fifths), 5th (major thirds), and 11th (undecimal intervals)—as spatial axes, representing...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-07_01_theory_CommaPumpExploration.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0507_1.png" class="list_img" alt="Exploring the Structure of Comma Pumps in 72-EDO"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 7, 2025</span>
-<span class="p-cont_listTtl">Exploring the Structure of Comma Pumps in 72-EDO</span>
-<span class="p-cont_listTxt">This record documents an experimental attempt to construct a comma pump within the 72-tone equal temperament (72-TET) system. Based on pure intervals such as 3/2, 4/3, and 5/4, the piece explores how small discrepancies—known as...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-06_01_theory_JustIntonationExperiment.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0506_1.png" class="list_img" alt="Just Intonation Experiment: 28-Tone Design Compatible with 12 Major Keys"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 6, 2025</span>
-<span class="p-cont_listTtl">Just Intonation Experiment: 28-Tone Design Compatible with 12 Major Keys</span>
-<span class="p-cont_listTxt">This work presents an experimental tuning system based on just intonation, constructed using 28 pitches selected from Euler’s Tonnetz lattice (Euler lattice). The system aims to maintain compatibility with all 12 major chords while...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-05_01_scale_8EDO_SpecialScale.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0505_1.png" class="list_img" alt="Special Scale Design Matching 8-EDO"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 5, 2025</span>
-<span class="p-cont_listTtl">Special Scale Design Matching 8-EDO</span>
-<span class="p-cont_listTxt">This work presents a special heptatonic (7-tone) scale carefully constructed to align with most tones in the 8-EDO system (eight equal divisions of the octave). Through both sketch and Terpstra Keyboard visualization, it reveals...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-04_02_scale_EDO.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0504_2.png" class="list_img" alt="n-EDO Ruler (Equal Temperament Scale Ruler)"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 4, 2025</span>
-<span class="p-cont_listTtl">n-EDO Ruler (Equal Temperament Scale Ruler)</span>
-<span class="p-cont_listTxt">This record presents a hand-drawn sketch of a "ruler" that visually aligns various equal divisions of the octave (EDO) on a single line. With 7-EDO at the far left and 5-EDO at the far right, a number of intermediate...</span>
-</span>
-        </a></li>
-
-        <li><a href="/tuning-and-structure/2025-05-04_01_scale_phi-TE.html">
-<span class="p-cont_listImgWrap">
-<span class="p-cont_listImg"><img src="../images/thumb_0504_1.png" class="list_img" alt="Phi-Based Temperament (φ-TE)"></span>
-</span>
-<span class="p-cont_listCont">
-<span class="p-cont_listDate">May 4, 2025</span>
-<span class="p-cont_listTtl">Phi-Based Temperament (φ-TE)</span>
-<span class="p-cont_listTxt">This document records the construction of a unique temperament, φ-TE (Phi-Based Equal Temperament), based on the irrational number φ (the golden ratio), using the Terpstra Keyboard WebApp. Each pitch interval in this scale is...</span>
-</span>
-        </a></li>
-
-      </ul>
-    </section>
-
-  </main>
-
-<footer>
-<div class="footer-categories_outer">
-  <dl class="footer-categories_wrap">
-    <dt>Categories</dt>
-    <dd>
-    <ul class="footer-categories">
-      <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-      <li><a href="/performance/">Performance and Interpretation</a></li>
-      <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-      <li><a href="/composition/">Composition and Microtonality</a></li>
-      <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-      <li><a href="/tools/">Apps and Experimental Tools</a></li>
-    </ul>
-    </dd>
-  </dl>
-</div>
-  <p class="copy">&copy; 2025 Reiji. All rights reserved.</p>
-</footer>
-
-<script src="../js/common.js" defer></script>
-
+<body data-page="tuning">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="current" aria-current="page">Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/tuning-and-structure/" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="current" aria-current="page">Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><div class="front29 subjectPage subject-tuning"><div class="areaHero"><div class="areaCopy"><h1>Tuning &amp; Musical Structure</h1><p class="sectionLead29">How far apart should notes be? Reiji explores scales and harmony through the music he writes, the notation he uses and the keyboards he designs.</p><button data-to="archive" class="toArchive"><svg width="15" height="26" viewBox="0 0 15 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 1v23M1 17.5l6.5 6.5 6.5-6.5"/></svg><span>Browse all 34 entries</span></button></div>
+ <button class="areaImage c-tuning" data-zoom="writing" aria-label="View full image · Reiji’s hand-drawn sequence of pitch ratios"><img class="" alt="Reiji’s hand-drawn sequence of pitch ratios" src="/assets/plates/writing-e6461c10.webp" decoding="async" draggable="false"><span><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m4 0h6v6m0 4v6h-6m-4 0H3v-6"/></svg></span></button></div>
+ <section class="bound29 trail"><div class="sectionIntro29"><h2>Laying out a keyboard</h2><p class="sectionLead29">Compare a 28-note sketch, a 143-key instrument and a keyboard that switches between pitches.</p></div><div class="trailGrid"><article class="trailItem"><a href="/tuning-and-structure/2025-05-06_01_theory_JustIntonationExperiment.html" data-go="43" class="pathLink image-43" ><div class="plate29"><img class="" alt="" src="/assets/plates/6-0ce70c84.webp" decoding="async" draggable="false"></div><div class="workcopy29"><time class="date29" datetime="2025-05-06">May 6, 2025</time><h3>A keyboard with 28 notes</h3><p>Reiji chose 28 notes from an Euler lattice to play twelve major triads while keeping small differences in pitch.</p></div></a></article><article class="trailItem"><a href="/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html" data-go="70" class="pathLink image-70" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/86-d6c847be.webp" decoding="async" draggable="false"></div><div class="workcopy29"><time class="date29" datetime="2026-12-03">December 3, 2026</time><h3>RTS-05 &amp; REAE</h3><p>The keyboard gives each pitch its own place. The audio engine keeps the ratios exact until the final rounding step.</p></div></a></article><article class="trailItem"><a href="/tuning-and-structure/2026-10-14_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-3.html" data-go="63" class="pathLink image-63" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/174-28b90a2a.webp" decoding="async" draggable="false"></div><div class="workcopy29"><time class="date29" datetime="2026-10-14">October 14, 2026</time><h3>Just intonation organ v1.3</h3><p>Reiji assigned the organ’s two knee levers to the P and O keys, then played chords to hear how the seventh changed.</p></div></a></article></div></section>
+ <section class="bound29 archive" id="archive" tabindex="-1"><div class="sectionIntro29"><h2>All Entries</h2><p class="sectionLead29">Follow a tuning from a hand-drawn scale to a composition or a performance.</p><button class="search29" type="button" aria-label="Search and filter these entries" data-lookup aria-expanded="false" aria-controls="refine"><i class="glass" aria-hidden="true"></i><span>Search & filters</span></button></div>
+ <div class="areaControls">
+ <div id="refine" hidden><label class="findWord"><span>Search these entries</span><input id="q" type="search" value="" placeholder="Title or keyword"></label>
+ <label><span>Section</span><select data-filter="part"><option value="" selected>All</option><option value="1" >Scales & notation</option><option value="2" >Composition & arrangement</option><option value="3" >Listening & harmony</option><option value="4" >Keyboard design</option><option value="5" >Harmony in performance</option></select></label>
+ <label><span>Activity</span><select data-filter="act"><option value="" selected>All</option><option value="P" >Performances</option><option value="W" >Creative Works</option><option value="R" >Explorations & Research</option><option value="U" >Tools & Instruments</option></select></label>
+ <label><span>Related theme</span><select data-filter="t"><option value="" selected>All</option><option value="1" >Musical Interpretation</option><option value="2" >Melody, Arrangement & Improvisation</option><option value="3" >Mathematics & Geometry</option><option value="5" >Tuning, Harmony & Notation</option><option value="6" >Waves, Harmonics & Timbre</option><option value="7" >Instruments & Interfaces</option></select></label>
+ <label><span>Year</span><select data-filter="year"><option value="" selected>All</option><option value="2026" >2026</option><option value="2025" >2025</option><option value="nd" >Undated</option></select></label>
+ <button class="clearStudy" data-resetstudy>Reset</button>
+ </div>
+ <div class="readBar">
+ <div class="orderChoices" role="group" aria-label="Arrange entries"><button data-order="" aria-controls="results" aria-pressed="true">By subject</button><button data-order="new" aria-controls="results" aria-pressed="false">Newest first</button><button data-order="old" aria-controls="results" aria-pressed="false">Oldest first</button><button data-order="title" aria-controls="results" aria-pressed="false">By title</button></div>
+ <label class="summaries"><input type="checkbox" id="summaries" aria-controls="results" checked><span>Show summaries</span></label>
+ </div></div><div id="results"><div class="reader29 summariesOn">
+ <div class="tocRail"><div class="tocInner" id="readingOrder" tabindex="-1">
+ <div class="tocTitle"><span role="status" aria-atomic="true">Contents<span class="tocTotal">34 entries</span></span></div>
+ <nav aria-label="Jump to a section"><button class="jumpChapter" data-to="chapter-0" aria-controls="chapter-0" aria-label="Scales &amp; notation, 7 entries"><span>Scales &amp; notation</span><span class="tocCount">7</span></button><button class="jumpChapter" data-to="chapter-1" aria-controls="chapter-1" aria-label="Composition &amp; arrangement, 5 entries"><span>Composition &amp; arrangement</span><span class="tocCount">5</span></button><button class="jumpChapter" data-to="chapter-2" aria-controls="chapter-2" aria-label="Listening &amp; harmony, 6 entries"><span>Listening &amp; harmony</span><span class="tocCount">6</span></button><button class="jumpChapter" data-to="chapter-3" aria-controls="chapter-3" aria-label="Keyboard design, 5 entries"><span>Keyboard design</span><span class="tocCount">5</span></button><button class="jumpChapter" data-to="chapter-4" aria-controls="chapter-4" aria-label="Harmony in performance, 11 entries"><span>Harmony in performance</span><span class="tocCount">11</span></button></nav>
+ <button class="backToOrder" data-to="archive"><span aria-hidden="true">↑</span> Back to sort & search</button></div></div><div class="chapterSet">
+ <section class="bookPart" id="chapter-0" aria-labelledby="chapter-title-0" tabindex="-1">
+   <div class="partTitle"><h3 id="chapter-title-0">Scales &amp; notation</h3><span class="orderHint">Newest first</span><button data-to="archive" aria-label="Back to contents" class="smallUp"><span aria-hidden="true">↑</span></button></div>
+   <p class="chapterLead">How do you write down a pitch that falls between two piano keys?</p>
+   <div class="entryRun"><article data-record="49" class="areaItem"><a href="/tuning-and-structure/2025-08-05_01_pure-just-tuning.html" data-go="49" class="entry29 entry29-49" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/126-712e36d4.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-08-05">August 5, 2025</time></div><h4>Pure Just Tuning</h4><p>An eight-note scale made of rational ratios tests the possibilities for changing key.</p></div></a></article><article data-record="47" class="areaItem"><a href="/tuning-and-structure/2025-05-13_01_theory_CustomScale_phi125.html" data-go="47" class="entry29 entry29-47" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/17-08398093.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-13">May 13, 2025</time></div><h4>A scale built from φ³ and 125/32</h4><p>A sketch places divisions into 28, 11 and 3 parts along a single line.</p></div></a></article><article data-record="46" class="areaItem"><a href="/tuning-and-structure/2025-05-08_02_theory_Subdivided15-OvertoneNotation.html" data-go="46" class="entry29 entry29-46" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/12-552474ff.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-08">May 8, 2025</time></div><h4>Writing the interval 15/4</h4><p>Reiji combined microtonal notation and cent values to tell performers where to place each pitch.</p></div></a></article><article data-record="44" class="areaItem"><a href="/tuning-and-structure/2025-05-07_01_theory_CommaPumpExploration.html" data-go="44" class="entry29 entry29-44" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/9-6dd77727.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-07">May 7, 2025</time></div><h4>A comma in 72 divisions</h4><p>Across 32 measures Reiji compared the interval he wanted with the steps the notation could represent.</p></div></a></article><article data-record="42" class="areaItem"><a href="/tuning-and-structure/2025-05-05_01_scale_8EDO_SpecialScale.html" data-go="42" class="entry29 entry29-42" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/3-bb1086aa.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-05">May 5, 2025</time></div><h4>Seven notes in eight steps</h4><p>Seven chosen notes leave one position unused. A dotted line marks it in the drawing.</p></div></a></article><article data-record="40" class="areaItem"><a href="/tuning-and-structure/2025-05-04_01_scale_phi-TE.html" data-go="40" class="entry29 entry29-40" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/2-e65e118d.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-04">May 4, 2025</time></div><h4>The golden ratio as a scale</h4><p>Reiji used the golden ratio to divide the octave and mapped the steps to a coloured keyboard.</p></div></a></article><article data-record="41" class="areaItem"><a href="/tuning-and-structure/2025-05-04_02_scale_EDO.html" data-go="41" class="entry29 entry29-41" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/0-8673cbc7.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-04">May 4, 2025</time></div><h4>A ruler for equal divisions</h4><p>A hand-drawn ruler compares the fourths, fifths and approximate thirds in different equal divisions of the octave.</p></div></a></article></div>
+ </section><section class="bookPart" id="chapter-1" aria-labelledby="chapter-title-1" tabindex="-1">
+   <div class="partTitle"><h3 id="chapter-title-1">Composition &amp; arrangement</h3><span class="orderHint">Newest first</span><button data-to="archive" aria-label="Back to contents" class="smallUp"><span aria-hidden="true">↑</span></button></div>
+   <p class="chapterLead">From the clash of two marimbas to birdsong passed between wind instruments.</p>
+   <div class="entryRun"><article data-record="26" class="areaItem"><a href="/performance/2026-07-12_performance_BWV565_piano_arrangement.html" data-go="26" class="entry29 entry29-26" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/152-5c8533a5.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-07-12">Recorded July 12, 2026</time></div><h4>Toccata and Fugue in D Minor, BWV 565, Arranged for Solo Piano</h4><p>How can one pianist play an organ work written for two hands and feet? Reiji changed the register of individual voices in his solo arrangement.</p></div></a></article><article data-record="27" class="areaItem"><a href="/performance/2025-11-15_01_improvisation_BWV1087_Canon1.html" data-go="27" class="entry29 entry29-27" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/185-14787458.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-11-15">Recorded November 15, 2025</time></div><h4>Improvisation on a canon <span class="bwv">BWV 1087</span></h4><p>Reiji takes a motif from the first of Bach’s Fourteen Canons and improvises over a repeating harmony.</p></div></a></article><article data-record="25" class="areaItem"><a href="/performance/2025-07-21_14_performance_bwv106_sonatina.html" data-go="25" class="entry29 entry29-25" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/20-304bdf76.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-06-22">Recorded June 22, 2025</time></div><h4>Sonatina for solo piano <span class="bwv">BWV 106</span></h4><p>Working from a 1768 copy, Reiji divided the parts between two hands, keeping as many lines as he could. Follow the bass in his score.</p></div></a></article><article data-record="29" class="areaItem"><a href="/composition/2025-05-12_01_composition_Birdsong.html" data-go="29" class="entry29 entry29-29" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/15-1d32a251.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-12">May 12, 2025</time></div><h4>Translating Birdsong into Music</h4><p>How finely can a group of wind players follow a bird’s pitch? Reiji chose 24 steps to the octave and shared the calls across the ensemble.</p></div></a></article><article data-record="28" class="areaItem"><a href="/composition/2025-05-10_01_theory_QuarterToneClashMelody.html" data-go="28" class="entry29 entry29-28" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/14-95020425.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-10">May 10, 2025</time></div><h4>A Cheerful Melody</h4><p>Two marimba parts meet a quarter tone apart. Reiji liked the cheerful quality of that friction. Follow the second line in bar 7.</p></div></a></article></div>
+ </section><section class="bookPart" id="chapter-2" aria-labelledby="chapter-title-2" tabindex="-1">
+   <div class="partTitle"><h3 id="chapter-title-2">Listening &amp; harmony</h3><span class="orderHint">Newest first</span><button data-to="archive" aria-label="Back to contents" class="smallUp"><span aria-hidden="true">↑</span></button></div>
+   <p class="chapterLead">Listen for beats between notes and follow their shapes on a graph.</p>
+   <div class="entryRun"><article data-record="52" class="areaItem"><a href="/tuning-and-structure/2026-01-20_01_3d-lissajous-edo-triads.html" data-go="52" class="entry29 entry29-52" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/115-c8a81748.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-01-20">January 20, 2026</time></div><h4>Three pitches in space</h4><p>Three notes produce a three-dimensional path. Reiji compared the projected curves with the beats he heard.</p></div></a></article><article data-record="51" class="areaItem"><a href="/tuning-and-structure/2025-12-07_01_iv-as-dominant-11limit-just-scale.html" data-go="51" class="entry29 entry29-51" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/106-ec018304.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-12-07">December 7, 2025</time></div><h4>When IV leads home</h4><p>A nine-note scale gives IV a dominant function. In one example, Reiji deliberately brings out the beats.</p></div></a></article><article data-record="50" class="areaItem"><a href="/tuning-and-structure/2025-10-13_01_53edo-decay-and-lissajous-visualization.html" data-go="50" class="entry29 entry29-50" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/97-057c4704.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-10-13">October 13, 2025</time></div><h4>A decaying tone in 53-EDO</h4><p>In a Desmos model, the amplitude and decay of the first thirteen harmonics shape a piano-like tone.</p></div></a></article><article data-record="48" class="areaItem"><a href="/tuning-and-structure/2025-07-28_01_lissajous_dynamic_harmony.html" data-go="48" class="entry29 entry29-48" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/21-d4306c1b.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-07-28">July 28, 2025</time></div><h4>Two notes, one curve</h4><p>Hold one note at 440 Hz. Move the other and watch the Lissajous figure change as the interval shifts.</p></div></a></article><article data-record="54" class="areaItem"><a href="/tools/2025-05-26_01_app_TET_EarTraining.html" data-go="54" class="entry29 entry29-54" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/19-c6570284.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-26">May 26, 2025</time></div><h4>Making the ear trainer</h4><p>One pitch can belong to several equal temperaments. Testing the first version changed the way the program checks answers.</p></div></a></article><article data-record="55" class="areaItem"><a href="/tools/ear-training/" data-go="55" class="entry29 entry29-55" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/151-ead0e052.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><span class="date29">Web app · 日本語</span></div><h4>TET ear trainer</h4><p>Choose the divisions to compare, play a sine tone and identify the tuning systems that can produce it.</p></div></a></article></div>
+ </section><section class="bookPart" id="chapter-3" aria-labelledby="chapter-title-3" tabindex="-1">
+   <div class="partTitle"><h3 id="chapter-title-3">Keyboard design</h3><span class="orderHint">Newest first</span><button data-to="archive" aria-label="Back to contents" class="smallUp"><span aria-hidden="true">↑</span></button></div>
+   <p class="chapterLead">Compare keyboard layouts and ways of switching between pitches.</p>
+   <div class="entryRun"><article data-record="70" class="areaItem"><a href="/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html" data-go="70" class="entry29 entry29-70" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/86-d6c847be.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-12-03">December 3, 2026</time></div><h4>RTS-05 &amp; REAE: A 143-Key Keyboard and Its Audio Engine</h4><p>The hand-drawn lattice shows how neighbouring keys can give a player a choice of subtly different pitches.</p></div></a></article><article data-record="63" class="areaItem"><a href="/tuning-and-structure/2026-10-14_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-3.html" data-go="63" class="entry29 entry29-63" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/174-28b90a2a.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-10-14">October 14, 2026</time></div><h4>Just Intonation Organ v1.3: Two Keyboard Controls</h4><p>Two controls, P and O, change the choice of pitches while preserving the existing ratios.</p></div></a></article><article data-record="61" class="areaItem"><a href="/tuning-and-structure/2026-05-04_01_python-just-intonation-keyboard-tanaka-shohei-organ.html" data-go="61" class="entry29 entry29-61" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/61-d6b31472.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-05-04">May 4, 2026</time></div><h4>Just Intonation Organ v1.0: A Python Keyboard</h4><p>The first Python version displays ratios, frequencies and cents. Hear the theme from BWV 691.</p></div></a></article><article data-record="43" class="areaItem"><a href="/tuning-and-structure/2025-05-06_01_theory_JustIntonationExperiment.html" data-go="43" class="entry29 entry29-43" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/6-0ce70c84.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-06">May 6, 2025</time></div><h4>A 28-note keyboard</h4><p>Reiji selected 28 pitches from an Euler lattice, keeping comma differences while fitting twelve major triads.</p></div></a></article><article data-record="71" class="areaItem"><a href="/tools/reiji-tuning-system-05/overview/" data-go="71" class="entry29 entry29-71" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/136-992e251b.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><span class="date29">Web app · 日本語</span></div><h4>Reiji Tuning System 05</h4><p>Play a three-octave keyboard with 143 keys. Compare note names, ratios and the display of the synthesis calculation.</p></div></a></article></div>
+ </section><section class="bookPart" id="chapter-4" aria-labelledby="chapter-title-4" tabindex="-1">
+   <div class="partTitle"><h3 id="chapter-title-4">Harmony in performance</h3><span class="orderHint">Newest first</span><button data-to="archive" aria-label="Back to contents" class="smallUp"><span aria-hidden="true">↑</span></button></div>
+   <p class="chapterLead">Follow changes of key and the movement of individual voices in Bach.</p>
+   <div class="entryRun"><article data-record="23" class="areaItem"><a href="/performance/2026-10-09_performance_BWV787_sinfonia1.html" data-go="23" class="entry29 entry29-23" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/173-f3ed36b2.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2026-10-09">Recorded October 9, 2026</time> <span class="instrument29">Piano</span></div><h4>Sinfonia No. 1 <span class="bwv">BWV 787</span></h4><p>In this piano performance Reiji follows the subject through fragments and inversions. He counted about 24 appearances.</p></div></a></article><article data-record="18" class="areaItem"><a href="/performance/2025-12-21_01_performance_WTC1-01_Prelude_BWV846.html" data-go="18" class="entry29 entry29-18" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/177-e74c9f9f.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-12-21">Recorded December 21, 2025</time></div><h4>Prelude in C major <span class="bwv">BWV 846</span></h4><p>How should the note in bar 28 be heard? Reiji reads it as G-flat and relates the spelling to the chord colour.</p></div></a></article><article data-record="3" class="areaItem"><a href="/performance/2025-09-23_01_performance_Invention3.html" data-go="3" class="entry29 entry29-3" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/170-22458878.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-09-23">Recorded September 23, 2025</time></div><h4>Invention No. 3 <span class="bwv">BWV 774</span></h4><p>Long notes, trills and deceptive cadences led Reiji to compare these phrases with those in No. 4.</p></div></a></article><article data-record="5" class="areaItem"><a href="/performance/2025-07-21_01_performance_Invention5.html" data-go="5" class="entry29 entry29-5" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/153-7bd29471.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-07-09">Recorded July 9, 2025</time></div><h4>Invention No. 5 <span class="bwv">BWV 776</span></h4><p>The left hand holds a note in bars 12–14 while the harmony around it changes.</p></div></a></article><article data-record="9" class="areaItem"><a href="/performance/2025-07-21_05_performance_Invention9.html" data-go="9" class="entry29 entry29-9" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/162-0932f4c8.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-06-19">Recorded June 19, 2025</time></div><h4>Invention No. 9 <span class="bwv">BWV 780</span></h4><p>Listen for the harmony moving in twos against the three beats of the bar.</p></div></a></article><article data-record="11" class="areaItem"><a href="/performance/2025-07-21_07_performance_Invention11.html" data-go="11" class="entry29 entry29-11" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/164-86a54fb8.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-06-05">Recorded June 5, 2025</time></div><h4>Invention No. 11 <span class="bwv">BWV 782</span></h4><p>In bar 10 Reiji brings the hands together, then chooses which notes should linger.</p></div></a></article><article data-record="12" class="areaItem"><a href="/performance/2025-07-21_08_performance_Invention12.html" data-go="12" class="entry29 entry29-12" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/165-c8df7e5b.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-05-16">Recorded May 16, 2025</time></div><h4>Invention No. 12 <span class="bwv">BWV 783</span></h4><p>Reiji softened notes where he heard a large pitch discrepancy and used the pedal to spread the resonance.</p></div></a></article><article data-record="10" class="areaItem"><a href="/performance/2025-07-21_06_performance_Invention10.html" data-go="10" class="entry29 entry29-10" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/163-41eef242.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-02-08">Recorded February 8, 2025</time></div><h4>Invention No. 10 <span class="bwv">BWV 781</span></h4><p>Each bar becomes a unit of harmony. Listen for how one sound gives way to the next.</p></div></a></article><article data-record="7" class="areaItem"><a href="/performance/2025-07-21_03_performance_Invention7.html" data-go="7" class="entry29 entry29-7" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/160-7aedd34a.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-02-03">Recorded February 3, 2025</time></div><h4>Invention No. 7 <span class="bwv">BWV 778</span></h4><p>In bars 13–15 a dominant chord holds off the return home. Listen for the restraint in the playing.</p></div></a></article><article data-record="13" class="areaItem"><a href="/performance/2025-07-21_09_performance_Invention13.html" data-go="13" class="entry29 entry29-13" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/166-d03c2a70.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-01-24">Recorded January 24, 2025</time></div><h4>Invention No. 13 <span class="bwv">BWV 784</span></h4><p>The diminished seventh comes forward in one passage and dissolves into the texture in another.</p></div></a></article><article data-record="4" class="areaItem"><a href="/performance/2025-05-06_03_performance_Invention4.html" data-go="4" class="entry29 entry29-4" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/143-ee15734a.webp" decoding="async" draggable="false"></div><div class="entrytext29"><div class="entryStamp"><time class="date29" datetime="2025-01-20">Recorded January 20, 2025</time></div><h4>Invention No. 4 <span class="bwv">BWV 775</span></h4><p>Follow the bass through the key changes and the whole-tone scale in bars 29–33.</p></div></a></article></div>
+ </section>
+ <div class="bottomReturn"><button data-to="archive">↑　Back to all entries</button></div></div></div></div></section><nav class="areaEnd category29" aria-label="Explore other categories"><div class="bound29 nextSet"><a href="/acoustics/" data-go="acoustics" class="cLink major29 c-acoustics" aria-label="Sound &amp; Acoustics"><div class="plate29 cArt"><img loading="lazy" class="" alt="Standing waves of the first twenty harmonics" src="/assets/plates/waves-fed6c253.webp" decoding="async" draggable="false"></div><h3 class="cName"><span>Sound &amp; Acoustics</span><svg class="catLine" width="100%" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="0" x2="100%" y1="10" y2="10"/><svg x="100%" overflow="visible"><path d="M-8 3l7 7-7 7"/></svg></svg></h3></a><a href="/mathematics/" data-go="mathematics" class="cLink major29 c-mathematics" aria-label="Mathematics"><div class="plate29 cArt"><img loading="lazy" class="" alt="A detail from the Dolphin Fractal" src="/assets/plates/26-6fb7bc72.webp" decoding="async" draggable="false"></div><h3 class="cName"><span>Mathematics</span><svg class="catLine" width="100%" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="0" x2="100%" y1="10" y2="10"/><svg x="100%" overflow="visible"><path d="M-8 3l7 7-7 7"/></svg></svg></h3></a><a href="/performance/" data-go="performance" class="cLink major29 c-performance" aria-label="Instruments &amp; Performance"><div class="plate29 cArt"><img loading="lazy" class="" alt="Reiji reaching for a stop on the Garnier organ" src="/assets/plates/54-5d76548f.webp" decoding="async" draggable="false"></div><h3 class="cName"><span>Instruments &amp; Performance</span><svg class="catLine" width="100%" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="0" x2="100%" y1="10" y2="10"/><svg x="100%" overflow="visible"><path d="M-8 3l7 7-7 7"/></svg></svg></h3></a></div></nav></div>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="current" aria-current="page">Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"catalog":{"page":"tuning","lang":"en","indexURL":"/entries/","db":[{"i":70,"url":"/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05.html","date":"2026-12-03","act":"RUD","t":[7,5,6],"img":128,"files":[],"thumb":86,"title":["RTS-05 & REAE","RTS-05 と REAE"],"blurb":["A 143-key layout raises a second question. How can a pitch ratio remain exact through synthesis, up to the final rounding step?","143鍵で音程比を配置すると、次の問いが生じた。音の合成で、最後に丸める直前まで比をどう正確に扱えるか。"],"eq":"\u003cmath display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\">\u003cmrow>\u003cmi>r\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsup>\u003cmn>2\u003c/mn>\u003cmi>a\u003c/mi>\u003c/msup>\u003cmsup>\u003cmn>3\u003c/mn>\u003cmi>b\u003c/mi>\u003c/msup>\u003cmsup>\u003cmn>5\u003c/mn>\u003cmi>c\u003c/mi>\u003c/msup>\u003cmsup>\u003cmn>7\u003c/mn>\u003cmi>d\u003c/mi>\u003c/msup>\u003cmo>,\u003c/mo>\u003cmtext>(a, b, c, d) ∈ ℤ⁴\u003c/mtext>\u003c/mrow>\u003c/math>","jp":"/tuning-and-structure/2026-12-03_01_reiji-tuning-system-05-ja.html"},{"i":63,"url":"/tuning-and-structure/2026-10-14_01_python-just-intonation-keyboard-tanaka-shohei-organ-v1-3.html","date":"2026-10-14","act":"RUD","t":[7],"img":174,"video":"https://youtu.be/b7-JpVuswQc","files":["/script/tanakaOrgan_v1_3.py"],"thumb":174,"title":["Just intonation organ v1.3","純正調鍵盤 v1.3"],"blurb":["Two controls, P and O, change the choice of pitches while preserving the existing ratios.","音程比を保ちながら、膝板に対応する二系統をPとOの操作に分けた。試奏で切り替えを確かめる。"]},{"i":23,"url":"/performance/2026-10-09_performance_BWV787_sinfonia1.html","date":"2026-10-09","act":"P","t":[1,2],"img":173,"video":"https://youtu.be/WsefTDQMD8Q","files":[],"thumb":173,"title":["Sinfonia No. 1","シンフォニア 第1番"],"blurb":["In this piano performance Reiji follows the subject through fragments and inversions. He counted about 24 appearances.","ピアノで弾くにあたり、断片や反行を含めて主題が約24回現れると数えた。第7小節付近の断片が次の主題をつなぐ。"],"bwv":787},{"i":26,"url":"/performance/2026-07-12_performance_BWV565_piano_arrangement.html.html","date":"2026-07-12","act":"PW","t":[2,1],"img":152,"video":"https://youtu.be/UDjvHwrK-yA","files":[],"thumb":152,"title":["Toccata & Fugue in D minor","トッカータとフーガ ニ短調"],"blurb":["How can one pianist play an organ work written for two hands and feet? Reiji changed the register of individual voices in his solo arrangement.","手と足で弾くオルガン曲を、ピアノの両手でどう弾くか。禮司は声部ごとに音域を選び直し、独奏用に編曲して演奏した。"],"bwv":565},{"i":61,"url":"/tuning-and-structure/2026-05-04_01_python-just-intonation-keyboard-tanaka-shohei-organ.html","date":"2026-05-04","act":"RUD","t":[7,5],"img":61,"video":"https://youtu.be/OX3BrL7nWG0","files":["/script/TanakaOrgan_v1_0.py"],"thumb":61,"title":["Just intonation organ v1.0","純正調鍵盤 v1.0"],"blurb":["The first Python version displays ratios, frequencies and cents. Hear the theme from BWV 691.","PCのキーで弾き、比、周波数、セントを表示する。試奏はBWV 691の主題。"]},{"i":52,"url":"/tuning-and-structure/2026-01-20_01_3d-lissajous-edo-triads.html","date":"2026-01-20","act":"R","t":[6,5,3],"img":115,"files":[],"ref":"https://www.desmos.com/3d/evpjsc2hxn","thumb":115,"title":["Three pitches in space","三音の立体曲線"],"blurb":["Three notes produce a three-dimensional path. Reiji compared the projected curves with the beats he heard.","三音でできる立体曲線を平面に投影し、その形と聞こえるうなりを比べた。"]},{"i":18,"url":"/performance/2025-12-21_01_performance_WTC1-01_Prelude_BWV846.html","date":"2025-12-21","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=u_wN7UvUelE","files":[],"thumb":177,"title":["Prelude in C major","前奏曲 ハ長調"],"blurb":["How should the note in bar 28 be heard? Reiji reads it as G-flat and relates the spelling to the chord colour.","第28小節の音を変ト音と読む。音の綴りと和音の働きから音色を考えた。"],"bwv":846},{"i":51,"url":"/tuning-and-structure/2025-12-07_01_iv-as-dominant-11limit-just-scale.html","date":"2025-12-07","act":"RD","t":[5,6],"img":106,"files":["/data/just.scl"],"thumb":106,"title":["When IV leads home","IVから主和音へ"],"blurb":["A nine-note scale gives IV a dominant function. In one example, Reiji deliberately brings out the beats.","九音の音階でIVに属和音の働きを持たせる。うなりを意図して響かせる例も示した。"]},{"i":27,"url":"/performance/2025-11-15_01_improvisation_BWV1087_Canon1.html","date":"2025-11-15","act":"PW","t":[2,5],"img":185,"video":"https://www.youtube.com/watch?v=qvbgD6oYhjc","files":[],"thumb":185,"title":["Improvisation on a canon","カノンの動機による即興"],"blurb":["Reiji takes a motif from the first of Bach’s Fourteen Canons and improvises over a repeating harmony.","バッハの《14のカノン》第1番の動機に、繰り返す和声を付けてその場で即興した。"],"bwv":1087},{"i":50,"url":"/tuning-and-structure/2025-10-13_01_53edo-decay-and-lissajous-visualization.html","date":"2025-10-13","act":"R","t":[6,5],"img":97,"files":[],"ref":"https://www.desmos.com/calculator/1a66580034","thumb":97,"title":["A decaying tone in 53-EDO","53平均律と減衰する音"],"blurb":["In a Desmos model, the amplitude and decay of the first thirteen harmonics shape a piano-like tone.","第13倍音までの振幅と減衰を設定し、ピアノに似た音が時間とともに変わる様子を図にした。"]},{"i":3,"url":"/performance/2025-09-23_01_performance_Invention3.html","date":"2025-09-23","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=Nwzpff9eOtU","files":[],"thumb":170,"title":["Invention No. 3","インヴェンション 第3番"],"blurb":["Long notes, trills and deceptive cadences led Reiji to compare these phrases with those in No. 4.","長い音をトリルにできる箇所や偽終止に目を向け、第4番と聴き比べた。"],"bwv":774},{"i":49,"url":"/tuning-and-structure/2025-08-05_01_pure-just-tuning.html","date":"2025-08-05","act":"RD","t":[5],"img":126,"files":["/data/pure-just-tuning.scl"],"thumb":126,"title":["Pure Just Tuning","純正律の八音"],"blurb":["An eight-note scale made of rational ratios tests the possibilities for changing key.","有理数比による八音で調を移す試み。二度の関係と音のつながりを図で示す。"]},{"i":48,"url":"/tuning-and-structure/2025-07-28_01_lissajous_dynamic_harmony.html","date":"2025-07-28","act":"R","t":[6,5],"img":21,"files":[],"ref":"https://www.desmos.com/calculator/ed9e7fef5c","thumb":21,"title":["Two notes, one curve","二音とリサージュ図形"],"blurb":["Hold one note at 440 Hz. Move the other and watch the Lissajous figure change as the interval shifts.","片方の音を440 Hzに保ち、もう片方を動かして、音程とリサージュ図形の変化を聴き比べる。"]},{"i":5,"url":"/performance/2025-07-21_01_performance_Invention5.html","date":"2025-07-09","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=ccJeGFS2Lpw","files":[],"thumb":153,"title":["Invention No. 5","インヴェンション 第5番"],"blurb":["The left hand holds a note in bars 12–14 while the harmony around it changes.","第12〜14小節で左手の音を保ち、その周りで和声が変化する様子を際立たせる。"],"bwv":776},{"i":25,"url":"/performance/2025-07-21_14_performance_bwv106_sonatina.html","date":"2025-06-22","act":"PWD","t":[2,1],"img":20,"video":"https://www.youtube.com/watch?v=BreOUDfKAvQ","files":["/musescore/2025-07-21_14_bwv106_sonatina.mscz"],"thumb":20,"title":["Sonatina for solo piano","ソナティーナ ピアノ独奏編曲"],"blurb":["Working from a 1768 copy, Reiji divided the parts between two hands, keeping as many lines as he could. Follow the bass in his score.","1768年の写譜資料をもとに、声部をできるだけ残して両手に配した。本人の編曲譜で低音の位置を追える。"],"bwv":106},{"i":9,"url":"/performance/2025-07-21_05_performance_Invention9.html","date":"2025-06-19","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=EWItIye6TMw","files":[],"thumb":162,"title":["Invention No. 9","インヴェンション 第9番"],"blurb":["Listen for the harmony moving in twos against the three beats of the bar.","三拍子の曲の中で、和声は二拍ずつ移るように感じて弾いた。"],"bwv":780},{"i":11,"url":"/performance/2025-07-21_07_performance_Invention11.html","date":"2025-06-05","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=uS9DV6_BSKo","files":[],"thumb":164,"title":["Invention No. 11","インヴェンション 第11番"],"blurb":["In bar 10 Reiji brings the hands together, then chooses which notes should linger.","第10小節で両手の音を合わせ、どの響きを残すか考えた。"],"bwv":782},{"i":54,"url":"/tools/2025-05-26_01_app_TET_EarTraining.html","date":"2025-05-26","act":"UR","t":[5],"img":19,"files":[],"thumb":19,"title":["Making the ear trainer","聴音アプリの制作記"],"blurb":["One pitch can belong to several equal temperaments. Testing the first version changed the way the program checks answers.","一つの音が複数の平均律に含まれる。最初の試聴で気づいたこの例外から、正答の判定方法を見直した。"]},{"i":12,"url":"/performance/2025-07-21_08_performance_Invention12.html","date":"2025-05-16","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=a1GHgsQeNEA","files":[],"thumb":165,"title":["Invention No. 12","インヴェンション 第12番"],"blurb":["Reiji softened notes where he heard a large pitch discrepancy and used the pedal to spread the resonance.","転調ごとに音程比を概算し、ずれを強く感じる音を弱く弾いた。"],"bwv":783},{"i":47,"url":"/tuning-and-structure/2025-05-13_01_theory_CustomScale_phi125.html","date":"2025-05-13","act":"R","t":[5,3],"img":17,"files":[],"thumb":17,"title":["A scale built from φ³ and 125/32","φ³と125/32を使う音階"],"blurb":["A sketch places divisions into 28, 11 and 3 parts along a single line.","1から125/32を経てφ³へ至る一本の線に、28分割、11分割、全体の3分割を書き入れた。"]},{"i":29,"url":"/composition/2025-05-12_01_composition_Birdsong.html","date":"2025-05-12","act":"WD","t":[2,5],"img":15,"files":["/musescore/2025-05-12_01_composition_Birdsong.mscz","/audio/2025-05-12_01_composition_Birdsong.mp3"],"thumb":15,"title":["Translating Birdsong into Music","鳥のさえずりを音楽に移す"],"blurb":["How finely can a group of wind players follow a bird’s pitch? Reiji chose 24 steps to the octave and shared the calls across the ensemble.","鳥の声の高さを、管楽器の合奏でどこまで追えるか。オクターブを24分割し、声の動きを楽器の間に散らした。"]},{"i":28,"url":"/composition/2025-05-10_01_theory_QuarterToneClashMelody.html","date":"2025-05-10","act":"WD","t":[2,5],"img":14,"files":["/musescore/2025-05-10_01_theory_QuarterToneClashMelody.mscz","/audio/2025-05-10_01_theory_QuarterToneClashMelody.mp3"],"thumb":14,"title":["A Cheerful Melody","四分音の衝突から生まれた明るい旋律"],"blurb":["Two marimba parts meet a quarter tone apart. Reiji liked the cheerful quality of that friction. Follow the second line in bar 7.","マリンバの二声部を四分音ずらして重ねる。本人にはその摩擦が陽気に響いた。第7小節で別の線が加わる。"]},{"i":46,"url":"/tuning-and-structure/2025-05-08_02_theory_Subdivided15-OvertoneNotation.html","date":"2025-05-08","act":"R","t":[5],"img":12,"files":[],"thumb":12,"title":["Writing the interval 15/4","15/4を分割して記す"],"blurb":["Reiji combined microtonal notation and cent values to tell performers where to place each pitch.","微分音記号とセント値を併記し、15/4を等分したときの音の位置を奏者に伝える。"]},{"i":44,"url":"/tuning-and-structure/2025-05-07_01_theory_CommaPumpExploration.html","date":"2025-05-07","act":"RD","t":[5],"img":9,"files":["/musescore/2025-05-07_01_theory_CommaPumpExploration_v1.mscz"],"thumb":9,"title":["A comma in 72 divisions","72分割でコンマを記譜する"],"blurb":["Across 32 measures Reiji compared the interval he wanted with the steps the notation could represent.","32小節の譜面で、狙った音程と記譜できる刻みの差がどう積み重なるかを考えた。"]},{"i":43,"url":"/tuning-and-structure/2025-05-06_01_theory_JustIntonationExperiment.html","date":"2025-05-06","act":"R","t":[5,7],"img":6,"files":[],"thumb":6,"title":["A 28-note keyboard","コンマを残す28音の鍵盤"],"blurb":["Reiji selected 28 pitches from an Euler lattice, keeping comma differences while fitting twelve major triads.","オイラー格子から28音を選び、コンマ差を保ちながら12の長三和音を配置する。"]},{"i":42,"url":"/tuning-and-structure/2025-05-05_01_scale_8EDO_SpecialScale.html","date":"2025-05-05","act":"R","t":[5],"img":3,"files":[],"thumb":3,"title":["Seven notes in eight steps","8分割に重なる七音"],"blurb":["Seven chosen notes leave one position unused. A dotted line marks it in the drawing.","八つの位置から七音を選ぶ。手描きの図では、残った一音を点線で示した。"]},{"i":40,"url":"/tuning-and-structure/2025-05-04_01_scale_phi-TE.html","date":"2025-05-04","act":"R","t":[5,3],"img":2,"files":[],"thumb":2,"title":["The golden ratio as a scale","黄金比と音階"],"blurb":["Reiji used the golden ratio to divide the octave and mapped the steps to a coloured keyboard.","黄金比を使ってオクターブを区切り、約741.64セントの刻みを鍵盤に割り当てた。"]},{"i":41,"url":"/tuning-and-structure/2025-05-04_02_scale_EDO.html","date":"2025-05-04","act":"R","t":[5],"img":0,"files":[],"thumb":0,"title":["A ruler for equal divisions","n-EDO定規"],"blurb":["A hand-drawn ruler compares the fourths, fifths and approximate thirds in different equal divisions of the octave.","オクターブの分割数を変え、四度・五度の向きや三度の近似を手描きの定規で比べる。"]},{"i":10,"url":"/performance/2025-07-21_06_performance_Invention10.html","date":"2025-02-08","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=EBACzuFVWn4","files":[],"thumb":163,"title":["Invention No. 10","インヴェンション 第10番"],"blurb":["Each bar becomes a unit of harmony. Listen for how one sound gives way to the next.","一小節を和声のまとまりとして捉え、次の小節に響きを渡す。"],"bwv":781},{"i":7,"url":"/performance/2025-07-21_03_performance_Invention7.html","date":"2025-02-03","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=5qOR_Bfp1jo","files":[],"thumb":160,"title":["Invention No. 7","インヴェンション 第7番"],"blurb":["In bars 13–15 a dominant chord holds off the return home. Listen for the restraint in the playing.","第13〜15小節で属和音が続く。主和音へ戻るまで、音を抑えて弾いた。"],"bwv":778},{"i":13,"url":"/performance/2025-07-21_09_performance_Invention13.html","date":"2025-01-24","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=kdGDmBaWj7Q","files":[],"thumb":166,"title":["Invention No. 13","インヴェンション 第13番"],"blurb":["The diminished seventh comes forward in one passage and dissolves into the texture in another.","減七和音を前に出す箇所と、周囲に溶かす箇所を弾き分ける。"],"bwv":784},{"i":4,"url":"/performance/2025-05-06_03_performance_Invention4.html","date":"2025-01-20","act":"P","t":[1,5],"video":"https://www.youtube.com/watch?v=BK_fR9EbFRY","files":[],"thumb":143,"title":["Invention No. 4","インヴェンション 第4番"],"blurb":["Follow the bass through the key changes and the whole-tone scale in bars 29–33.","調が移るたびに低音を取り出した。第29〜33小節には全音音階が現れる。"],"bwv":775},{"i":55,"url":"/apps/tet_app/tet_app.html","date":"","act":"U","t":[5],"img":19,"files":[],"thumb":151,"title":["TET ear trainer","平均律の聴き分け"],"blurb":["Choose the divisions to compare, play a sine tone and identify the tuning systems that can produce it.","比較する分割数を選び、正弦波を一音聴く。どの平均律から出せる音かを考える。"]},{"i":71,"url":"/tools/reiji-tuning-system-05/","date":"","act":"U","t":[7,5],"img":136,"files":[],"thumb":136,"title":["Reiji Tuning System 05","Reiji Tuning System 05"],"blurb":["Play a three-octave keyboard with 143 keys. Compare note names, ratios and the display of the synthesis calculation.","3オクターブ143鍵の試作楽器。音名と比を見ながら弾き、波形や計算精度の表示を確かめる。"]}],"areas":{"tuning":{"picks":[[43,6,["A keyboard with 28 notes","コンマを残す28音の鍵盤"],["Reiji chose 28 notes from an Euler lattice to play twelve major triads while keeping small differences in pitch.","オイラー格子から28音を選び、コンマの差を残したまま12の長三和音を弾けるように鍵を配置した。"]],[70,86,["RTS-05 & REAE","RTS-05とREAE"],["The keyboard gives each pitch its own place. The audio engine keeps the ratios exact until the final rounding step.","25の調を弾くための143鍵を設計。音の合成では、最後に丸める直前まで周波数比を正確に保った。"]],[63,174,["Just intonation organ v1.3","純正調鍵盤 v1.3"],["Reiji assigned the organ’s two knee levers to the P and O keys, then played chords to hear how the seventh changed.","純正調オルガンの二つの膝レバーを、PキーとOキーで再現。自然七度を含む和音を弾き比べた。"]]]}},"chapters":{"tuning":[[["Scales & notation","音階と記譜"],[40,41,42,44,46,47,49],["How do you write down a pitch that falls between two piano keys?","鍵盤と鍵盤のあいだにある音を、どう書き表すか。"]],[["Composition & arrangement","作曲・編曲・即興"],[28,29,25,27,26],["From the clash of two marimbas to birdsong passed between wind instruments.","マリンバの二声を四分音ずらす。鳥の声を、管楽器から管楽器へ渡す。"]],[["Listening & harmony","聴き分けと和声"],[54,55,48,50,51,52],["Listen for beats between notes and follow their shapes on a graph.","音の重なりに耳を澄まし、うなりと図形の変化を比べます。"]],[["Keyboard design","鍵盤の設計"],[43,61,63,70,71],["Compare keyboard layouts and ways of switching between pitches.","音ごとに鍵を置く方法と、同じ鍵で音を切り替える方法を比べます。"]],[["Harmony in performance","演奏と楽曲分析"],[3,4,5,7,9,10,11,12,13,18,23],["Follow changes of key and the movement of individual voices in Bach.","バッハの演奏で、転調の前後や一つひとつの声部を追います。"]]]},"recent29":{"23":[["J. S. Bach: Sinfonia No. 1 in C Major, BWV 787","J. S. バッハ　シンフォニア 第1番 ハ長調 BWV 787"]],"24":[["J. S. Bach: Sinfonia No. 2 in C Minor, BWV 788","J. S. バッハ　シンフォニア 第2番 ハ短調 BWV 788"]],"26":[["Toccata and Fugue in D Minor, BWV 565, Arranged for Solo Piano","トッカータとフーガ ニ短調 BWV 565｜ピアノ独奏編曲"]],"38":[["From Four Dimensions to a 3D Model of the 120-Cell","四次元から三次元へ｜正120胞体の造形"]],"39":[["Newton’s Method: When an Iteration Loops","ニュートン法の反復と周期"]],"57":[["Harmonic Synth 24: Mixing Overtones and Drawing Waveforms","Harmonic Synth 24｜倍音の合成と波形の描画"],["Draw a waveform, mix up to 24 partials and record the result. The guide also introduces two piano rolls.","波形を描き、最大24成分を混ぜて録音する。二つのピアノロールの使い方も紹介。"]],"61":[["Just Intonation Organ v1.0: A Python Keyboard","純正調鍵盤 v1.0｜Pythonによる試作"]],"62":[["Just Intonation Organ v1.2: Octave Shift and Timbre","純正調鍵盤 v1.2｜音域の拡張と音色の調整"]],"63":[["Just Intonation Organ v1.3: Two Keyboard Controls","純正調鍵盤 v1.3｜二つの切り替え操作"]],"70":[["RTS-05 & REAE: A 143-Key Keyboard and Its Audio Engine","RTS-05とREAE｜143鍵の設計と音源の検証"],["The hand-drawn lattice shows how neighbouring keys can give a player a choice of subtly different pitches.","わずかに音程が違う音を、どの鍵に割り当てるか。手描きの格子から143鍵の配置をたどる。"]]}},"images":{"writing":["/assets/plates/writing-e6461c10.webp",null]}}</script>
 </body>
 </html>

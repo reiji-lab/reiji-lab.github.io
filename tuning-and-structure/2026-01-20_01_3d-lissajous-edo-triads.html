@@ -1,314 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-page="52">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos</title>
-  <meta name="description" content="A Desmos 3D experiment by a 9-year-old (Reiji): triads built in any EDO (1–1200) are visualized as 3D Lissajous curves and played with overtones (1–128). Closeness to simple just ratios is observed through curve regularity/closure and audible beating between partials.">
-  <meta name="robots" content="noindex,follow">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" media="screen and (min-width: 1025px)" href="../css/style_pc.css">
-  <link rel="stylesheet" media="screen and (max-width: 1024px)" href="../css/style_sp.css">
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos · reiji-lab.org</title>
+<meta name="description" content="Three notes produce a three-dimensional path. Reiji compared the projected curves with the beats he heard.">
+<meta name="robots" content="noindex,follow">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BWCJ4H4HD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" href="/assets/fonts/EBGaramond-roman.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/ui-e31ebf9131/style.css">
+<noscript><link rel="stylesheet" href="/assets/ui-e31ebf9131/noscript.css"></noscript>
 
-  gtag('config', 'G-8BWCJ4H4HD');
-</script>
+<script defer src="/assets/ui-e31ebf9131/measure.js" data-id="G-8BWCJ4H4HD"></script>
+<script type="module" src="/assets/ui-e31ebf9131/site.js"></script>
+<script type="module" src="/assets/ui-e31ebf9131/article.js"></script>
 </head>
-<body>
-  <header class="p-sub_head">
-    <div class="p-headline_bg">
-      <div class="p-top_mainTtl">
-        <span class="p-mTtl_sub1">Reiji's</span> <span class="p-mTtl_sub2">Explorations</span><span class="p-mTtl_sub3">in Sound & Structure</span>
-      </div>
-    </div>
-  </header>
+<body data-page="52">
+<div id="site" class="A"><div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="top top29"><div class="wrap bar"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav aria-label="Main"><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning</a><a href="/acoustics/" data-go="acoustics" class="" >Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><div class="utils"><div class="switch29"><span aria-current="true" lang="en">EN</span><b aria-hidden="true"></b><a href="/ja/tuning-and-structure/2026-01-20_01_3d-lissajous-edo-triads.html" data-do="lang" class="lang" lang="ja" aria-label="日本語">JA</a></div><button class="menubtn" data-do="menu" aria-label="Menu" aria-haspopup="dialog"><i></i></button></div></div></header>
+<noscript><nav class="fallback"><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></noscript>
+<main tabindex="-1" id="main"><span id="main_contents"></span><article class="front29 record articleAF art-52" id="readStart" tabindex="-1"><div class="bound29 returnAF"><a href="/acoustics/#archive" data-go="acoustics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Sound &amp; Acoustics</span></a></div><div class="readerHero bound29" data-place="opening"><div class="openingAF">
+  <div class="folioAF">Acoustics   /   3D</div><h1><span>Three pitches in space</span></h1>
+  <div class="creditsAF"><span>Desmos model by Reiji</span><time datetime="2026-01-20">January 20, 2026</time></div>
+  <p class="dekAF">Three notes produce a three-dimensional path. Reiji compared the projected curves with the beats he heard.</p><div class="headActions"><div class="audioLinks"><a class="launchAL" data-tool="desmos" href="https://www.desmos.com/3d/evpjsc2hxn" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" aria-label="Try in Desmos — Three pitches in space, Opens in a new tab"><span>Try in Desmos</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><button type="button" class="readAction" data-to="plates"><span>View 6 figures</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div></div>
+ </div><div class="photoSlot"><figure class="displayAF previewAJ figure-115"><button class="displayPhoto" data-zoom="115" aria-label="Full image · YZ Projection: Second–Third Tone (B–C)"><img class="" alt="YZ Projection: Second–Third Tone (B–C)" src="/assets/plates/115-c8a81748.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span aria-live="polite">YZ Projection: Second–Third Tone (B–C)</span><span class="plateMoves"><button data-step="-1" aria-label="Previous image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><span>4 / 6</span><button data-step="1" aria-label="Next image"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(0deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></span></figcaption></figure></div></div>
+ <div class="bound29 paperAF"><aside class="sideAF"><div class="holdAF"><div class="contentsAF"><h2>Contents</h2><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Figures</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></div>
+ </div></aside>
+ <div class="stickyIndex"><details class="mobileIndex"><summary><span>Contents</span><span class="hereAF">Reiji’s notes</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></summary><nav aria-label="Contents"><a href="#words" data-to="words" aria-controls="words"><span>Reiji’s notes</span></a><a href="#plates" data-to="plates" aria-controls="plates"><span>Figures</span></a><a href="#edition" data-to="edition" aria-controls="edition"><span>Record details</span></a><a href="#comment" data-to="comment" aria-controls="comment"><span>AI commentary</span></a><a href="#linksAF" data-to="linksAF" aria-controls="linksAF"><span>Related entries</span></a></nav></details>
+ </div><div class="readingBody"><section class="docPart part-words" data-place="part-words" id="words" aria-labelledby="title-words" tabindex="-1"><h2 id="title-words">Reiji's Words and Ideas</h2><div class="fromSource"><div class="creditAF"><p>Reiji explained this in Japanese, a parent organized the text, and AI translated it into English.</p></div><ul class="legacy-p-obs_numlist">
 
-  <main>
-    <nav class="breadcrumb">
-    <ul class="breadcrumb_inner">
-      <li><a href="/">Home</a> &gt; </li>
-      <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a> &gt; </li>
-      <li><span>Variable-EDO Triads in 3D (Desmos)</span></li>
-    </ul>
-    </nav>
+<li>
+<b>What this is</b><br>
+I built a system that draws a triad in any EDO (from 1 to 1200) as a 3D animated Lissajous curve,
+and plays the corresponding three tones at the same time.
+In 3D, relationships that can be hard to see as a “triad” in 2D projections can become clearer as a spatial structure.
+The sound is linked to the visualization, so I can listen to the triad while watching the curve.
+</li>
 
-  <p class="p-cont_date">January 20, 2026</p>
+<li>
+<b>Formulas (Lissajous part)</b><br>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">(</mo><mi>sin</mi><mo>⁡</mo><mi>A</mi><mi>t</mi><mo separator="true">,</mo><mtext> </mtext><mi>cos</mi><mo>⁡</mo><mi>B</mi><mi>t</mi><mo separator="true">,</mo><mtext> </mtext><mi>sin</mi><mo>⁡</mo><mi>C</mi><mi>t</mi><mo fence="true">)</mo></mrow><annotation encoding="application/x-tex">
+\left(\sin At,\ \cos Bt,\ \sin Ct\right)
+</annotation></semantics></math>
+This is a parametric representation used to draw the 3D Lissajous curve.<span class="blockGapAJ"></span>
 
-    <div class="p-title_bg">
-      <div class="p-title_bg_inner">
-        <h1 class="p-wide_ttl_head_single">
-          Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos
-        </h1>
-      </div>
-    </div>
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>: the first tone. Since this is the root, it is fixed to 1.<br>
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math>: the second tone:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><msup><mroot><mn>2</mn><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub></mroot><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi></mrow></msub></msup></mrow><annotation encoding="application/x-tex">
+B=\sqrt[e_{do}]{2}^{s_{tep}}
+</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math>: the third tone:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><msup><mroot><mn>2</mn><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub></mroot><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi><mn>2</mn></mrow></msub></msup></mrow><annotation encoding="application/x-tex">
+C=\sqrt[e_{do}]{2}^{s_{tep2}}
+</annotation></semantics></math>
+(I keep the expressions for <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> in the same form as in Desmos.)
+</li>
+
+<li>
+<b>Formulas (tone playback)</b><br>
+Root tone:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tone</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><msub><mi>h</mi><mi>z</mi></msub><mo>⋅</mo><mrow><mo fence="true">[</mo><mn>1...</mn><msub><mi>o</mi><mrow><mi>v</mi><mi>e</mi><mi>r</mi><mi>t</mi><mi>o</mi><mi>n</mi><mi>e</mi></mrow></msub><mo fence="true">]</mo></mrow><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{tone}\left(h_{z}\cdot\left[1...o_{vertone}\right]\right)
+</annotation></semantics></math>
+Second tone:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tone</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mrow><mo fence="true">(</mo><msub><mi>h</mi><mi>z</mi></msub><mo>⋅</mo><msup><mn>2</mn><mfrac><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi></mrow></msub><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub></mfrac></msup><mo fence="true">)</mo></mrow><mo>⋅</mo><mrow><mo fence="true">[</mo><mn>1...</mn><msub><mi>o</mi><mrow><mi>v</mi><mi>e</mi><mi>r</mi><mi>t</mi><mi>o</mi><mi>n</mi><mi>e</mi></mrow></msub><mo fence="true">]</mo></mrow><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{tone}\left(\left(h_{z}\cdot2^{\frac{s_{tep}}{e_{do}}}\right)\cdot\left[1...o_{vertone}\right]\right)
+</annotation></semantics></math>
+Third tone:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">tone</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mrow><mo fence="true">(</mo><msub><mi>h</mi><mi>z</mi></msub><mo>⋅</mo><msup><mn>2</mn><mfrac><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi><mn>2</mn></mrow></msub><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub></mfrac></msup><mo fence="true">)</mo></mrow><mo>⋅</mo><mrow><mo fence="true">[</mo><mn>1...</mn><msub><mi>o</mi><mrow><mi>v</mi><mi>e</mi><mi>r</mi><mi>t</mi><mi>o</mi><mi>n</mi><mi>e</mi></mrow></msub><mo fence="true">]</mo></mrow><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{tone}\left(\left(h_{z}\cdot2^{\frac{s_{tep2}}{e_{do}}}\right)\cdot\left[1...o_{vertone}\right]\right)
+</annotation></semantics></math>
+Overtones can make small mismatches easier to hear as beating between specific partials.
+</li>
+
+<li>
+<b>Variables</b><br>
+<ul>
+<li><strong>overtone</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mrow><mi>v</mi><mi>e</mi><mi>r</mi><mi>t</mi><mi>o</mi><mi>n</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">o_{vertone}</annotation></semantics></math>): sets how many overtones are played (1–128). If it is 1, it is a single sine partial.</li>
+<li><strong>u</strong>: how far forward in time to draw (0 to <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">60\pi</annotation></semantics></math>). This helps find points where the curve almost fully closes.</li>
+<li><strong>edo</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_{do}</annotation></semantics></math>): sets the equal division of the octave (1–1200).</li>
+<li><strong>step</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{tep}</annotation></semantics></math>): which step above the root is used for the second tone.</li>
+<li><strong>step2</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">s_{tep2}</annotation></semantics></math>): which step above the root is used for the third tone.</li>
+<li><strong>h</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">h_{z}</annotation></semantics></math>): the root frequency in Hz.</li>
+</ul>
+If the system becomes heavy on a device, lowering <strong>overtone</strong> can help.
+</li>
+
+<li>
+<b>Why the projections can look different</b><br>
+For example, in 12-EDO with a C–E–G triad:
+XY shows the C–E relationship, XZ shows the C–G relationship, and YZ also relates to C–E.
+However, YZ does not necessarily look identical to XY.<span class="blockGapAJ"></span>
+
+This is because in the XY plane, it is represented by the pair
+<strong><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=\sin (y)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=\cos (x)</annotation></semantics></math></strong>,
+while in the YZ plane the roles of the axes are swapped, and the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo><mi mathvariant="normal">/</mi><mi>cos</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\sin/\cos</annotation></semantics></math> assignments or ordering changes.
+So even when the interval content is the same, the visible features can differ depending on the chosen coordinates.
+I found it interesting that “the same thing” can look different depending on how it is observed.
+</li>
+
+</ul></div></section><section class="docPart part-plates" data-place="part-plates" id="plates" aria-labelledby="title-plates" tabindex="-1"><h2 id="title-plates">Figures</h2><div class="fromSource"><div class="figureRun"><figure class="studyAF study-fig138" data-place="fig0"><button data-zoom="fig138" aria-label="Enlarge · Main View: 3D Lissajous Triad with Variable EDO"><img loading="lazy" class="" alt="Main View: 3D Lissajous Triad with Variable EDO" src="/assets/plates/fig138-ed0eaa78.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">01</span><strong>Main View: 3D Lissajous Triad with Variable EDO</strong><p>A triad drawn as <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mi>A</mi><mi>t</mi><mo separator="true">,</mo><mi>cos</mi><mo>⁡</mo><mi>B</mi><mi>t</mi><mo separator="true">,</mo><mi>sin</mi><mo>⁡</mo><mi>C</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\sin At,\cos Bt,\sin Ct)</annotation></semantics></math> while playing the corresponding tones using tone().<br>
+The curve’s closure and regularity are used as visual cues when comparing EDO triads to simple just ratios.</p></figcaption></figure><figure class="studyAF study-fig139" data-place="fig1"><button data-zoom="fig139" aria-label="Enlarge · XY Projection: Root–Second Tone (A–B)"><img loading="lazy" class="" alt="XY Projection: Root–Second Tone (A–B)" src="/assets/plates/fig139-9950321a.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">02</span><strong>XY Projection: Root–Second Tone (A–B)</strong><p>Projection onto the XY plane. When a two-tone ratio is close to a simple rational relationship,
+the curve often appears more regular.<br>
+With more overtones, small mismatches may become audible as beating between certain partials.</p></figcaption></figure><figure class="studyAF study-fig140" data-place="fig2"><button data-zoom="fig140" aria-label="Enlarge · XZ Projection: Root–Third Tone (A–C)"><img loading="lazy" class="" alt="XZ Projection: Root–Third Tone (A–C)" src="/assets/plates/fig140-e8970913.png" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">03</span><strong>XZ Projection: Root–Third Tone (A–C)</strong><p>Projection onto the XZ plane. The appearance changes with the chosen EDO and steps,
+reflecting how the third tone relates to the root in frequency ratio.</p></figcaption></figure><figure class="studyAF study-115" data-place="fig3"><button data-zoom="115" aria-label="Enlarge · YZ Projection: Second–Third Tone (B–C)"><img loading="lazy" class="" alt="YZ Projection: Second–Third Tone (B–C)" src="/assets/plates/115-c8a81748.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">04</span><strong>YZ Projection: Second–Third Tone (B–C)</strong><p>Even when the interval content is the same, projections can look different because the coordinate roles and
+the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo><mi mathvariant="normal">/</mi><mi>cos</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\sin/\cos</annotation></semantics></math> ordering can change across planes.</p></figcaption></figure><figure class="studyAF study-fig141" data-place="fig4"><button data-zoom="fig141" aria-label="Enlarge · 3D Shape: Observing How a Triad “Closes” in Space"><img loading="lazy" class="" alt="3D Shape: Observing How a Triad “Closes” in Space" src="/assets/plates/fig141-2eaeabe4.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">05</span><strong>3D Shape: Observing How a Triad “Closes” in Space</strong><p>The simultaneous relationship among the three tones (A, B, C) is examined as a 3D structure.
+A “triad” that can look overly complex in 2D can appear more simply in 3D.</p></figcaption></figure><figure class="studyAF study-fig142" data-place="fig5"><button data-zoom="fig142" aria-label="Enlarge · Parameter Example: EDO=665 Approximating Simple Just Ratios"><img loading="lazy" class="" alt="Parameter Example: EDO=665 Approximating Simple Just Ratios" src="/assets/plates/fig142-dedca417.webp" decoding="async" draggable="false"><span class="cornerAF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button><figcaption><span class="studyNo">06</span><strong>Parameter Example: EDO=665 Approximating Simple Just Ratios</strong><p>Example settings <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>d</mi><mi>o</mi></mrow></msub><mo>=</mo><mn>665</mn></mrow><annotation encoding="application/x-tex">e_{do}=665</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>214</mn></mrow><annotation encoding="application/x-tex">s_{tep}=214</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>t</mi><mi>e</mi><mi>p</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>389</mn></mrow><annotation encoding="application/x-tex">s_{tep2}=389</annotation></semantics></math> yield values like
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≈</mo><mn>1.2498929</mn></mrow><annotation encoding="application/x-tex">B\approx1.2498929</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≈</mo><mn>1.4999999</mn></mrow><annotation encoding="application/x-tex">C\approx1.4999999</annotation></semantics></math> in Desmos, close to ratios such as <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">5/4</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>.</p></figcaption></figure></div></div></section><section class="docPart part-edition" data-place="part-edition" id="edition" aria-labelledby="title-edition" tabindex="-1"><h2 id="title-edition">Record details</h2><div class="fromSource"><h3>Variable-EDO Triads in 3D — Lissajous Curves + Overtone Playback in Desmos</h3><p class="legacy-p-overview_txt">
+<b>Overview:</b><br>
+This project is a Desmos (3D) implementation by <strong>Reiji (age 9)</strong>.
+A triad built in an arbitrary equal division of the octave (<strong>EDO 1–1200</strong>) is visualized as a
+<strong>3D Lissajous curve</strong>, while the corresponding three tones are played simultaneously using Desmos
+<strong>tone()</strong> with an adjustable overtone range (<strong>1–128</strong>).<span class="blockGapAJ"></span>
+
+The goal is to observe how close an EDO triad is to simple just ratios (e.g. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">5/4</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>),
+using two linked perspectives:
+<strong>(1) visual cues</strong> such as how “regular” or “closed” the curve appears, and
+<strong>(2) auditory cues</strong> such as beating (wobbling) that can arise from mismatches between certain partials
+when overtones are enabled.<span class="blockGapAJ"></span>
+
+<b>Notes on interpretation:</b><br>
+“Closer” and “farther” are not defined here as a strict numeric error metric.
+Instead, they are treated as <em>observational signs</em>, mainly:
+(i) the curve looks more regular / closes more cleanly,
+and (ii) beating becomes less prominent.
+Also, 2D projections (XY / XZ / YZ) can look different even for the same frequency ratios,
+because the appearance depends on the chosen coordinate representation (including the role/order of
+<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\sin</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\cos</annotation></semantics></math>).
+</p><div class="legacy-p-spectbl_wrap">
+<div class="docTable" tabindex="0"><table class="legacy-p-spectbl">
+
+<tbody>
+<tr>
+<th>Output Link</th>
+<td>
+<a href="https://www.desmos.com/3d/evpjsc2hxn" class="legacy-p-speclink" target="_blank" rel="noopener noreferrer">
+Desmos 3D page (interactive)
+</a>
+</td>
+</tr>
+<tr>
+<th>Application Used</th>
+<td>
+<p class="legacy-u-bold">Desmos (3D) + tone()</p>
+<p class="legacy-u-subTxt">
+(Official site:
+<a href="https://www.desmos.com/" class="legacy-p-speclink legacy-u-sublink" target="_blank" rel="noopener noreferrer">
+https://www.desmos.com/
+</a>)
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div></div></section><section class="docPart part-comment" data-place="part-comment" id="comment" aria-labelledby="title-comment" tabindex="-1"><details class="aiFold"><summary><h2 id="title-comment">AI Assistant’s Notes and Inferences</h2><span aria-hidden="true"></span></summary><p class="noteAF">These comments accompanied the original article. They reflect the AI assistant’s interpretation.</p><div class="fromSource">
 
 
-    <section id="main_contents">
-      <p class="p-overview_txt">
-        <b>Overview:</b><br>
-        This project is a Desmos (3D) implementation by <strong>Reiji (age 9)</strong>.
-        A triad built in an arbitrary equal division of the octave (<strong>EDO 1–1200</strong>) is visualized as a
-        <strong>3D Lissajous curve</strong>, while the corresponding three tones are played simultaneously using Desmos
-        <strong>tone()</strong> with an adjustable overtone range (<strong>1–128</strong>).<br><br>
-
-        The goal is to observe how close an EDO triad is to simple just ratios (e.g. \(5/4\), \(3/2\)),
-        using two linked perspectives:
-        <strong>(1) visual cues</strong> such as how “regular” or “closed” the curve appears, and
-        <strong>(2) auditory cues</strong> such as beating (wobbling) that can arise from mismatches between certain partials
-        when overtones are enabled.<br><br>
-
-        <b>Notes on interpretation:</b><br>
-        “Closer” and “farther” are not defined here as a strict numeric error metric.
-        Instead, they are treated as <em>observational signs</em>, mainly:
-        (i) the curve looks more regular / closes more cleanly,
-        and (ii) beating becomes less prominent.
-        Also, 2D projections (XY / XZ / YZ) can look different even for the same frequency ratios,
-        because the appearance depends on the chosen coordinate representation (including the role/order of
-        \(\sin\) and \(\cos\)).
-      </p>
-
-<p class="disclaimer">
-<b>Note:</b> All content on this page is originally explained by Reiji in Japanese.
-The English version is translated by AI and structured by a parent, with Reiji's final approval.
+<p class="legacy-p-ai_def legacy-u-mBtm10">
+This system can be understood as extending the idea that
+<strong>ratios closer to simple rational numbers tend to produce Lissajous figures that close more cleanly</strong>,
+from two tones to <strong>triads (three simultaneous frequencies)</strong>.
+The overtone option strengthens perception: subtle differences that are hard to notice with a single sine
+partial can appear as <strong>audible beating</strong> between certain partials.
 </p>
 
+<ul class="legacy-p-ai_txt">
+<li>
+By increasing EDO and selecting appropriate steps, it becomes possible to approximate ratios such as <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">5/4</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math> very closely.
+In such cases one may expect a paired change: the curve looks “more orderly / more closed,” and beating becomes less prominent (or shifts in character).
+</li>
+<li>
+The observation that “XY and YZ look different” is not merely a visual quirk: it highlights how
+<strong>phase choices (sin/cos) and coordinate assignments</strong> influence what features become visible in a projection.
+</li>
+<li>
+A natural next step would be to define simple quantitative measures of “complexity” across projections
+(e.g. intersection count, periodicity, curvature statistics), and compare those against tuning parameters.
+</li>
+</ul>
 
-      <h2 class="p-wide_ttl"><span>Reiji's Words and Ideas</span></h2>
-      <ul class="p-obs_numlist">
-
-        <li>
-          <b>What this is</b><br>
-          I built a system that draws a triad in any EDO (from 1 to 1200) as a 3D animated Lissajous curve,
-          and plays the corresponding three tones at the same time.
-          In 3D, relationships that can be hard to see as a “triad” in 2D projections can become clearer as a spatial structure.
-          The sound is linked to the visualization, so I can listen to the triad while watching the curve.
-        </li>
-
-        <li>
-          <b>Formulas (Lissajous part)</b><br>
-          \[
-            \left(\sin At,\ \cos Bt,\ \sin Ct\right)
-          \]
-          This is a parametric representation used to draw the 3D Lissajous curve.<br><br>
-
-          \(A\): the first tone. Since this is the root, it is fixed to 1.<br>
-          \(B\): the second tone:
-          \[
-            B=\sqrt[e_{do}]{2}^{s_{tep}}
-          \]
-          \(C\): the third tone:
-          \[
-            C=\sqrt[e_{do}]{2}^{s_{tep2}}
-          \]
-          (I keep the expressions for \(B\) and \(C\) in the same form as in Desmos.)
-        </li>
-
-        <li>
-          <b>Formulas (tone playback)</b><br>
-          Root tone:
-          \[
-            \operatorname{tone}\left(h_{z}\cdot\left[1...o_{vertone}\right]\right)
-          \]
-          Second tone:
-          \[
-            \operatorname{tone}\left(\left(h_{z}\cdot2^{\frac{s_{tep}}{e_{do}}}\right)\cdot\left[1...o_{vertone}\right]\right)
-          \]
-          Third tone:
-          \[
-            \operatorname{tone}\left(\left(h_{z}\cdot2^{\frac{s_{tep2}}{e_{do}}}\right)\cdot\left[1...o_{vertone}\right]\right)
-          \]
-          Overtones can make small mismatches easier to hear as beating between specific partials.
-        </li>
-
-        <li>
-          <b>Variables</b><br>
-          <ul>
-            <li><strong>overtone</strong> (\(o_{vertone}\)): sets how many overtones are played (1–128). If it is 1, it is a single sine partial.</li>
-            <li><strong>u</strong>: how far forward in time to draw (0 to \(60\pi\)). This helps find points where the curve almost fully closes.</li>
-            <li><strong>edo</strong> (\(e_{do}\)): sets the equal division of the octave (1–1200).</li>
-            <li><strong>step</strong> (\(s_{tep}\)): which step above the root is used for the second tone.</li>
-            <li><strong>step2</strong> (\(s_{tep2}\)): which step above the root is used for the third tone.</li>
-            <li><strong>h</strong> (\(h_{z}\)): the root frequency in Hz.</li>
-          </ul>
-          If the system becomes heavy on a device, lowering <strong>overtone</strong> can help.
-        </li>
-
-        <li>
-          <b>Why the projections can look different</b><br>
-          For example, in 12-EDO with a C–E–G triad:
-          XY shows the C–E relationship, XZ shows the C–G relationship, and YZ also relates to C–E.
-          However, YZ does not necessarily look identical to XY.<br><br>
-
-          This is because in the XY plane, it is represented by the pair
-          <strong>\(x=\sin (y)\), \(y=\cos (x)\)</strong>,
-          while in the YZ plane the roles of the axes are swapped, and the \(\sin/\cos\) assignments or ordering changes.
-          So even when the interval content is the same, the visible features can differ depending on the chosen coordinates.
-          I found it interesting that “the same thing” can look different depending on how it is observed.
-        </li>
-
-      </ul>
-
-      <!-- Images -->
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_1.png" class="contents_img" alt="Desmos 3D view of a triad as a 3D Lissajous curve with parameters">
-        </span>
-        <p class="p-img_cp_ttl">Main View: 3D Lissajous Triad with Variable EDO</p>
-        <p class="p-img_cp_txt">
-          A triad drawn as \((\sin At,\cos Bt,\sin Ct)\) while playing the corresponding tones using tone().<br>
-          The curve’s closure and regularity are used as visual cues when comparing EDO triads to simple just ratios.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_2.png" class="contents_img" alt="XY projection of the 3D Lissajous triad">
-        </span>
-        <p class="p-img_cp_ttl">XY Projection: Root–Second Tone (A–B)</p>
-        <p class="p-img_cp_txt">
-          Projection onto the XY plane. When a two-tone ratio is close to a simple rational relationship,
-          the curve often appears more regular.<br>
-          With more overtones, small mismatches may become audible as beating between certain partials.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_3.png" class="contents_img" alt="XZ projection of the 3D Lissajous triad">
-        </span>
-        <p class="p-img_cp_ttl">XZ Projection: Root–Third Tone (A–C)</p>
-        <p class="p-img_cp_txt">
-          Projection onto the XZ plane. The appearance changes with the chosen EDO and steps,
-          reflecting how the third tone relates to the root in frequency ratio.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_4.png" class="contents_img" alt="YZ projection of the 3D Lissajous triad">
-        </span>
-        <p class="p-img_cp_ttl">YZ Projection: Second–Third Tone (B–C)</p>
-        <p class="p-img_cp_txt">
-          Even when the interval content is the same, projections can look different because the coordinate roles and
-          the \(\sin/\cos\) ordering can change across planes.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_5.png" class="contents_img" alt="3D shape showing how the triad closes in space">
-        </span>
-        <p class="p-img_cp_ttl">3D Shape: Observing How a Triad “Closes” in Space</p>
-        <p class="p-img_cp_txt">
-          The simultaneous relationship among the three tones (A, B, C) is examined as a 3D structure.
-          A “triad” that can look overly complex in 2D can appear more simply in 3D.
-        </p>
-      </div>
-
-      <div class="p-img_mod u-mTop60">
-        <span class="p-img_wrap u-bd">
-          <img src="../images/lissage3d_6.png" class="contents_img" alt="Example parameter settings in Desmos that approximate simple just ratios">
-        </span>
-        <p class="p-img_cp_ttl">Parameter Example: EDO=665 Approximating Simple Just Ratios</p>
-        <p class="p-img_cp_txt">
-          Example settings \(e_{do}=665\), \(s_{tep}=214\), \(s_{tep2}=389\) yield values like
-          \(B\approx1.2498929\) and \(C\approx1.4999999\) in Desmos, close to ratios such as \(5/4\) and \(3/2\).
-        </p>
-      </div>
-
-      <div class="p-spectbl_wrap">
-        <table class="p-spectbl">
-          <colgroup>
-            <col width="25%;">
-          </colgroup>
-          <tbody>
-            <tr>
-              <th>Output Link</th>
-              <td>
-                <a href="https://www.desmos.com/3d/evpjsc2hxn" class="p-speclink" target="_blank" rel="noopener">
-                  Desmos 3D page (interactive)
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <th>Application Used</th>
-              <td>
-                <p class="u-bold">Desmos (3D) + tone()</p>
-                <p class="u-subTxt">
-                  (Official site:
-                  <a href="https://www.desmos.com/" class="p-speclink u-sublink" target="_blank" rel="noopener">
-                    https://www.desmos.com/
-                  </a>)
-                </p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="p-ai_mod">
-        <h2 class="p-ai_ttl"><span>AI Assistant’s Notes and Inferences</span></h2>
-
-        <p class="p-ai_def u-mBtm10">
-          This system can be understood as extending the idea that
-          <strong>ratios closer to simple rational numbers tend to produce Lissajous figures that close more cleanly</strong>,
-          from two tones to <strong>triads (three simultaneous frequencies)</strong>.
-          The overtone option strengthens perception: subtle differences that are hard to notice with a single sine
-          partial can appear as <strong>audible beating</strong> between certain partials.
-        </p>
-
-        <ul class="p-ai_txt">
-          <li>
-            By increasing EDO and selecting appropriate steps, it becomes possible to approximate ratios such as \(5/4\) and \(3/2\) very closely.
-            In such cases one may expect a paired change: the curve looks “more orderly / more closed,” and beating becomes less prominent (or shifts in character).
-          </li>
-          <li>
-            The observation that “XY and YZ look different” is not merely a visual quirk: it highlights how
-            <strong>phase choices (sin/cos) and coordinate assignments</strong> influence what features become visible in a projection.
-          </li>
-          <li>
-            A natural next step would be to define simple quantitative measures of “complexity” across projections
-            (e.g. intersection count, periodicity, curvature statistics), and compare those against tuning parameters.
-          </li>
-        </ul>
-
-        <p class="p-ai_def">
-          Overall, the project tightly links <strong>ratio structure (EDO vs. simple just ratios)</strong>,
-          <strong>geometry (3D parametric curves and projections)</strong>, and <strong>listening (overtone-based beating)</strong>
-          into a single interactive experiment.
-        </p>
-      </div>
-
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-categories_outer">
-      <dl class="footer-categories_wrap">
-        <dt>Categories</dt>
-        <dd>
-          <ul class="footer-categories">
-            <li><a href="/tuning-and-structure/">Tuning and Structural Exploration</a></li>
-            <li><a href="/performance/">Performance and Interpretation</a></li>
-            <li><a href="/math-physics/">Mathematical and Physical Intuition</a></li>
-            <li><a href="/composition/">Composition and Microtonality</a></li>
-            <li><a href="/conceptual-space/">Conceptual and Spatial Inquiry</a></li>
-            <li><a href="/tools/">Apps and Experimental Tools</a></li>
-          </ul>
-        </dd>
-      </dl>
-    </div>
-    <p class="copy">&copy; 2025 Reiji. All rights reserved.</p>
-  </footer>
-
-<script src="../js/common.js" defer></script>
-
+<p class="legacy-p-ai_def">
+Overall, the project tightly links <strong>ratio structure (EDO vs. simple just ratios)</strong>,
+<strong>geometry (3D parametric curves and projections)</strong>, and <strong>listening (overtone-based beating)</strong>
+into a single interactive experiment.
+</p>
+</div></details></section></div></div><section class="bound29 relatedAF" id="linksAF" data-place="part-linksAF" tabindex="-1"><h2>Related entries</h2><p class="sectionLead29">Compare the relationships between pitches by ear, in diagrams and in the resulting waveforms.</p><div class="relatedGrid"><a href="/tuning-and-structure/2025-07-28_01_lissajous_dynamic_harmony.html" data-go="48" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/21-d4306c1b.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-07-28">July 28, 2025</time><h3>Two notes, one curve</h3><p>Hold one note at 440 Hz. Move the other and watch the Lissajous figure change as the interval shifts.</p></a><a href="/tuning-and-structure/2025-10-13_01_53edo-decay-and-lissajous-visualization.html" data-go="50" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/97-057c4704.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2025-10-13">October 13, 2025</time><h3>A decaying tone in 53-EDO</h3><p>In a Desmos model, the amplitude and decay of the first thirteen harmonics shape a piano-like tone.</p></a><a href="/tuning-and-structure/2026-03-02_01_standing-wave-harmonics-1-20-phase-alignment-cycles.html" data-go="53" class="connectedAF" ><div class="plate29"><img loading="lazy" class="" alt="" src="/assets/plates/37-cd9acef9.webp" decoding="async" draggable="false"></div><time class="date29" datetime="2026-03-02">March 2, 2026</time><h3>Twenty standing waves</h3><p>Twenty coloured waves combine, each weighted by the reciprocal of its harmonic number.</p></a></div><div class="lowNavAF"><a href="/acoustics/#archive" data-go="acoustics" class="entryBack" data-jump="archive"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(180deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Sound &amp; Acoustics</span></a></div></section></article>
+</main>
+<footer class="end29"><div class="bound29"><div class="bottomLine29"><a href="/" data-go="home" class="brand" aria-label="reiji-lab.org · Home"><img class="clef" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"><span class="brandline" aria-hidden="true"><span class="typebase"><img class="logotype" alt="" src="/assets/brand/word-46abe762.png" decoding="async" draggable="false"></span></span></a><nav><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/#categories" data-go="home" class="" data-jump="categories">Categories</a><a href="/entries/" data-go="I" class="" >All Entries</a><a href="/themes/" data-go="T" class="" >Themes</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a></nav><span class="returnSlot"><button type="button" data-do="top" title="Back to top" aria-label="Back to top"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" style="transform:rotate(-90deg)" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span>Top</span></button></span></div><div class="copyright29">© reiji-lab.org</div></div></footer>
+</div></div>
+<dialog id="light" aria-labelledby="ltitle"></dialog>
+<dialog id="nav" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Menu</h2><button data-do="close" class="close">Close　×</button></div><nav><a href="/" data-go="home" class="" >Home</a><a href="/#selected-works" data-go="home" class="" data-jump="selected-works">Selected Works</a><a href="/tuning-and-structure/" data-go="tuning" class="" >Tuning & Musical Structure</a><a href="/acoustics/" data-go="acoustics" class="" >Sound & Acoustics</a><a href="/mathematics/" data-go="mathematics" class="" >Mathematics</a><a href="/performance/" data-go="performance" class="" >Instruments & Performance</a><a href="/tools/" data-go="resources" class="" >Tools & Resources</a><a href="/about/" data-go="about" class="" >About</a><a href="/#latest" data-go="home" class="" data-jump="latest">Latest Entries</a><a href="/entries/#q" data-go="I" class="" data-aim="q">Search all entries</a></nav></dialog>
+<script type="application/json" id="page-context">{"gallery":[["fig138","Main View: 3D Lissajous Triad with Variable EDO","Main View: 3D Lissajous Triad with Variable EDO"],["fig139","XY Projection: Root–Second Tone (A–B)","XY Projection: Root–Second Tone (A–B)"],["fig140","XZ Projection: Root–Third Tone (A–C)","XZ Projection: Root–Third Tone (A–C)"],["115","YZ Projection: Second–Third Tone (B–C)","YZ Projection: Second–Third Tone (B–C)"],["fig141","3D Shape: Observing How a Triad “Closes” in Space","3D Shape: Observing How a Triad “Closes” in Space"],["fig142","Parameter Example: EDO=665 Approximating Simple Just Ratios","Parameter Example: EDO=665 Approximating Simple Just Ratios"]],"area":"acoustics","hero":"115","images":{"115":["/assets/plates/115-c8a81748.webp","/images/lissage3d_4.png"],"fig138":["/assets/plates/fig138-ed0eaa78.webp","/images/lissage3d_1.png"],"fig139":["/assets/plates/fig139-9950321a.webp","/images/lissage3d_2.png"],"fig140":["/assets/plates/fig140-e8970913.png","/images/lissage3d_3.png"],"fig141":["/assets/plates/fig141-2eaeabe4.webp","/images/lissage3d_5.png"],"fig142":["/assets/plates/fig142-dedca417.webp","/images/lissage3d_6.png"]}}</script>
 </body>
 </html>
