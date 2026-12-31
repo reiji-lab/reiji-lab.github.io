@@ -20,7 +20,7 @@ function refreshStudy(){
  scheduleContents();
  preserve()
 }
-let frameForBook=0;
+let frameForBook=0, lastChapter;
 function scheduleContents(){
  if(frameForBook||!isArea())return;
  frameForBook=requestAnimationFrame(()=>{
@@ -36,11 +36,22 @@ function scheduleContents(){
    [...nav.children].forEach((x,i)=>{
     if(i===active){if(!x.hasAttribute('aria-current'))x.setAttribute('aria-current','location')}
     else x.removeAttribute('aria-current')
-   })
+   });
+   // Reveal a new chapter only inside the rail. Respect manual scrolling and keyboard focus.
+   const item=nav.children[active];
+   if(!item || item===lastChapter)return;
+   lastChapter=item;
+   const list=nav.scrollHeight>nav.clientHeight?nav:nav.parentElement;
+   if(list.scrollHeight<=list.clientHeight || list.contains(document.activeElement))return;
+   const row=item.getBoundingClientRect(), view=list.getBoundingClientRect();
+   if(row.top<view.top || row.height>view.height)list.scrollTop+=row.top-view.top;
+   else if(row.bottom>view.bottom)list.scrollTop+=row.bottom-view.bottom;
  })
 }
 window.addEventListener('scroll',scheduleContents,{passive:true});
-window.addEventListener('resize',scheduleContents,{passive:true});
+function refitContents(){lastChapter=null;scheduleContents()}
+window.addEventListener('resize',refitContents,{passive:true});
+document.fonts.ready.then(refitContents);
 document.addEventListener('change',e=>{
  if(e.target.id!=='summaries'||!isArea())return;
  f.notes=e.target.checked;

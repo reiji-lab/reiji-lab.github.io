@@ -1301,8 +1301,47 @@ body { background:#fff }
 .reader29 .areaItem .fileActions { margin:.63em 0 0 calc(var(--thumb) + var(--pair-gap));font-size:clamp(.9rem,1.12cqw,1rem) }
 .reader29 .areaItem .fileActions a { padding-block:5px }
 .bottomReturn { display:flex;justify-content:flex-end;border-top:1px solid var(--lines);margin-top:36px;padding-top:12px }
-@media (max-height:650px) {
-  .reader29 .tocInner { position:static }
+/* Keep the count and return link in view. Only the list needs to scroll. */
+@media screen {
+  @container (width > 900px) {
+    .reader29 .tocInner {
+      --rail-gap:clamp(8px,10vh - 24px,24px);
+      display:flex;
+      flex-direction:column;
+      top:calc(var(--barheight,85px) + var(--rail-gap));
+      max-height:calc(100vh - var(--barheight,85px) - 2 * var(--rail-gap));
+      max-height:calc(100dvh - var(--barheight,85px) - 2 * var(--rail-gap));
+    }
+    .tocInner .tocTitle, .tocInner .backToOrder { flex:none }
+    .tocInner .backToOrder { align-self:flex-start;margin-top:min(17px,var(--rail-gap)) }
+    .tocInner nav {
+      min-height:0;
+      overflow-y:auto;
+      scrollbar-width:thin;
+      scrollbar-color:#b7c2c2 transparent;
+      /* Leave space for the active marker outside the text column. */
+      margin-inline:-20px -12px;
+      padding-inline:20px 12px;
+      border-bottom:0;
+    }
+    #app main .tocInner .jumpChapter:last-child { border-bottom:1px solid var(--lines) }
+    #app main .tocInner .jumpChapter:focus-visible { outline-offset:-3px }
+    @media (max-height:650px) {
+      .tocInner nav { margin-top:min(16px,var(--rail-gap)) }
+      #app main .tocInner .jumpChapter { min-height:44px;padding-block:clamp(7px,4vh - 14px,12px) }
+    }
+    /* If even one row won't fit between the controls, scroll them together. */
+    @media (max-height:300px) {
+      .reader29 .tocInner {
+        display:block;
+        overflow-y:auto;
+        margin-inline:-20px -12px;
+        padding-inline:20px 12px;
+        scrollbar-width:thin;
+      }
+      .tocInner nav { overflow:visible }
+    }
+  }
 }
 @container(max-width:1080px) {
   .subjectPage #refine:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)) }
